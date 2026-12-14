@@ -1,0 +1,43 @@
+rules_version = '2';
+
+// ============================================================================
+// กฎความปลอดภัย Firestore สำหรับระบบยืนยันสิทธิและบันทึกข้อตกลง โครงการศึกษาดูงาน 2570
+// วิธีใช้งาน: คัดลอกทั้งหมดไปวางที่ console.firebase.google.com
+//           -> Firestore Database -> Rules -> กด Publish
+//
+// ข้อกำหนดก่อนเปิดใช้งาน:
+// 1. เปิด Authentication -> Sign-in method -> Anonymous (เปิดใช้งาน)
+// 2. สร้าง Cloud Firestore Database ในโหมด Production
+// ============================================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // ------------------------------------------------------------------------
+    // โหมดพร้อมใช้งานทันที (รองรับ Anonymous Auth + รหัสผ่านเจ้าหน้าที่ในหน้าเว็บ)
+    // หมายเหตุ: หากต้องการแยกสิทธิ์ระดับ Server 100% แนะนำให้เปิด Email/Password Auth
+    // สำหรับบัญชีเจ้าหน้าที่ แล้วเปลี่ยนเงื่อนไข write ของ settings/delete เป็นตรวจ email
+    // ------------------------------------------------------------------------
+
+    match /artifacts/{appId}/public/data/satun_participants/{docId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isSignedIn();
+    }
+
+    match /artifacts/{appId}/public/data/satun_settings/{settingId} {
+      allow read: if isSignedIn();
+      allow create, update: if isSignedIn();
+      allow delete: if false;
+    }
+
+    match /artifacts/{appId}/public/data/satun_audit_logs/{logId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+  }
+}
