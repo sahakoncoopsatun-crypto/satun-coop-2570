@@ -754,19 +754,32 @@
                                             ใช้นิ้วหรือเมาส์เซ็นชื่อในกรอบนี้ (จำเป็นต้องลงนามเพื่อยืนยันความประสงค์)
                                         </div>
                                     </div>
-                                    <div class="grid grid-cols-3 gap-2 pt-1">
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
                                         <div>
                                             <label class="block text-[11px] text-slate-500 mb-0.5">วันที่ลงนาม</label>
-                                            <input type="text" id="field-signDay" onchange="renderCertifiedIdCardCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-center">
+                                            <input type="text" id="field-signDay" readonly tabindex="-1" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 font-medium text-sm text-center cursor-not-allowed">
                                         </div>
                                         <div>
                                             <label class="block text-[11px] text-slate-500 mb-0.5">เดือน</label>
-                                            <input type="text" id="field-signMonth" onchange="renderCertifiedIdCardCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-center">
+                                            <input type="text" id="field-signMonth" readonly tabindex="-1" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 font-medium text-sm text-center cursor-not-allowed">
                                         </div>
                                         <div>
                                             <label class="block text-[11px] text-slate-500 mb-0.5">พ.ศ.</label>
-                                            <input type="text" id="field-signYear" onchange="renderCertifiedIdCardCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm text-center">
+                                            <input type="text" id="field-signYear" readonly tabindex="-1" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 font-medium text-sm text-center cursor-not-allowed">
                                         </div>
+                                        <div>
+                                            <label class="block text-[11px] text-slate-500 mb-0.5">เวลา (จากระบบ)</label>
+                                            <input type="text" id="field-signTime" readonly tabindex="-1" class="w-full px-3 py-2 rounded-xl border border-blue-200 bg-blue-50 text-[#1e3a8a] font-mono font-semibold text-sm text-center cursor-not-allowed">
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500">
+                                        <span class="flex items-center gap-1">
+                                            <i class="fa-solid fa-clock text-[#1e3a8a]"></i>
+                                            วัน-เวลาลงนามดึงจากระบบอัตโนมัติ (ไม่สามารถแก้ไขได้)
+                                        </span>
+                                        <span class="font-mono text-[#1e3a8a] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md">
+                                            IP: <span id="field-signIp-display">กำลังตรวจสอบ...</span>
+                                        </span>
                                     </div>
                                 </div>
 
@@ -1867,6 +1880,13 @@
                                     <span>พ.ศ.</span>
                                     <span id="doc-signYear" class="doc-fill min-w-[48px]"></span>
                                 </div>
+                                <div id="doc-signTime-row" class="mt-0.5 flex items-baseline justify-center gap-1 text-[12.5px] text-slate-700">
+                                    <span>เวลา</span>
+                                    <span id="doc-signTime" class="doc-fill min-w-[72px]"></span>
+                                </div>
+                                <div id="doc-signIp-row" class="mt-0.5 text-[11.5px] text-slate-600 font-mono">
+                                    IP Address: <span id="doc-signIp">-</span>
+                                </div>
                             </div>
 
                             <!-- Right Column: Cooperative Officer Signature -->
@@ -2425,6 +2445,7 @@
         let urlDeepLinkApplied = false;
         let welcomePopupShownThisSession = false;
         let lastCheckedStatusMemberId = '';
+        let detectedClientIp = '';
         let verifiedMemberSessionId = null;
         let verifiedSessionNationalId = "";
         let activeModalMember = null;
@@ -3339,7 +3360,8 @@
             const day = document.getElementById('field-signDay').value.trim() || '...';
             const month = document.getElementById('field-signMonth').value.trim() || '........';
             const year = document.getElementById('field-signYear').value.trim() || '2569';
-            const dateLine = `วันที่ ${day} เดือน ${month} พ.ศ. ${year}`;
+            const timeStr = (document.getElementById('field-signTime')?.value || '').trim();
+            const dateLine = timeStr ? `วันที่ ${day} เดือน ${month} พ.ศ. ${year} เวลา ${timeStr}` : `วันที่ ${day} เดือน ${month} พ.ศ. ${year}`;
 
             ctx.save();
             const centerX = (targetW * 0.45) + offsetX;
@@ -3381,6 +3403,12 @@
 
             ctx.font = '13.5px Sarabun, sans-serif';
             ctx.fillText(dateLine, 0, 94);
+
+            const ipText = (document.getElementById('field-signIp-display')?.textContent || detectedClientIp || '').trim();
+            if (ipText && ipText !== 'กำลังตรวจสอบ...') {
+                ctx.font = '11.5px monospace';
+                ctx.fillText(`IP: ${ipText}`, 0, 110);
+            }
 
             ctx.restore();
 
@@ -4112,10 +4140,22 @@
             document.getElementById('field-agreeTerms').checked = false;
             document.getElementById('field-agreeDecline').checked = false;
 
-            if (m.signDay) document.getElementById('field-signDay').value = m.signDay;
-            else setDefaultSignDate();
-            if (m.signMonth) document.getElementById('field-signMonth').value = m.signMonth;
-            if (m.signYear) document.getElementById('field-signYear').value = m.signYear;
+            if (m.submittedLocked && m.signDay) {
+                document.getElementById('field-signDay').value = m.signDay;
+                document.getElementById('field-signMonth').value = m.signMonth || '';
+                document.getElementById('field-signYear').value = m.signYear || '';
+                if (document.getElementById('field-signTime')) {
+                    document.getElementById('field-signTime').value = m.signTime || '';
+                }
+                if (document.getElementById('field-signIp-display')) {
+                    document.getElementById('field-signIp-display').textContent = m.signIp || detectedClientIp || '-';
+                }
+            } else {
+                setDefaultSignDate();
+                if (document.getElementById('field-signIp-display') && detectedClientIp) {
+                    document.getElementById('field-signIp-display').textContent = detectedClientIp;
+                }
+            }
 
             const statusVal = m.status === 'declined' ? 'declined' : 'confirmed';
             const radio = document.querySelector(`input[name="participationStatus"][value="${statusVal}"]`);
@@ -4241,6 +4281,26 @@
                 }
             }
 
+            // Stamp exact real system date, time & public IP at moment of submission
+            const submitNow = new Date();
+            const realSignDay = String(submitNow.getDate());
+            const realSignMonth = THAI_MONTHS[submitNow.getMonth()];
+            const realSignYear = String(submitNow.getFullYear() + 543);
+            const realSignTime = formatThaiClockTime(submitNow);
+            const realSignIp = detectedClientIp || await fetchClientPublicIp() || 'ไม่ทราบ IP';
+            document.getElementById('field-signDay').value = realSignDay;
+            document.getElementById('field-signMonth').value = realSignMonth;
+            document.getElementById('field-signYear').value = realSignYear;
+            if (document.getElementById('field-signTime')) {
+                document.getElementById('field-signTime').value = realSignTime;
+            }
+            if (document.getElementById('field-signIp-display')) {
+                document.getElementById('field-signIp-display').textContent = realSignIp;
+            }
+            if (status === 'confirmed' && rawIdCardImageObj && !isLoadedFromSavedCertified) {
+                renderCertifiedIdCardCanvas();
+            }
+
             const signatureDataUrl = hasSignatureDrawn
                 ? (currentMemberSigDataUrl || sigCanvas.toDataURL('image/png'))
                 : (existingRecord.signatureDataUrl || '');
@@ -4276,9 +4336,12 @@
                 submittedLocked: true, // Lock after submit to prevent impersonation/tampering
                 declineReason: status === 'declined' ? document.getElementById('field-declineReason').value.trim() : '',
                 replacementHandled: status === 'declined' ? false : existingRecord.replacementHandled,
-                signDay: document.getElementById('field-signDay').value.trim(),
-                signMonth: document.getElementById('field-signMonth').value.trim(),
-                signYear: document.getElementById('field-signYear').value.trim(),
+                signDay: realSignDay,
+                signMonth: realSignMonth,
+                signYear: realSignYear,
+                signTime: realSignTime,
+                signIp: realSignIp,
+                signedAtIso: submitNow.toISOString(),
                 signatureDataUrl: signatureDataUrl,
                 certifiedIdCardDataUrl: finalCertifiedCard,
                 updatedAt: new Date().toISOString()
@@ -4290,8 +4353,8 @@
                     `สมาชิก ${recordPayload.memberId}`,
                     status === 'confirmed' ? 'ยืนยันสิทธิเข้าร่วมโครงการ' : 'แจ้งสละสิทธิการเข้าร่วม',
                     status === 'confirmed'
-                        ? `${recordPayload.fullName} ลงนามบันทึกข้อตกลงและแนบบัตร ปชช. แล้ว`
-                        : `${recordPayload.fullName} สละสิทธิ (เหตุผล: ${recordPayload.declineReason}) — รอเจ้าหน้าที่ตรวจสอบเรียกสำรอง`
+                        ? `${recordPayload.fullName} ลงนามบันทึกข้อตกลงและแนบบัตร ปชช. แล้ว (IP: ${realSignIp})`
+                        : `${recordPayload.fullName} สละสิทธิ (เหตุผล: ${recordPayload.declineReason}) (IP: ${realSignIp}) — รอเจ้าหน้าที่ตรวจสอบเรียกสำรอง`
                 );
 
                 showToast(
@@ -4400,7 +4463,7 @@
                 statusIcon = 'fa-solid fa-circle-check text-emerald-600';
                 statusTitle = 'ยืนยันสิทธิเข้าร่วมโครงการเรียบร้อยแล้ว';
                 statusSub = m.signDay
-                    ? `บันทึกยืนยันสิทธิเมื่อวันที่ ${m.signDay} ${m.signMonth} พ.ศ. ${m.signYear}`
+                    ? `บันทึกยืนยันสิทธิเมื่อวันที่ ${m.signDay} ${m.signMonth} พ.ศ. ${m.signYear}${m.signTime ? ' เวลา ' + m.signTime : ''}`
                     : 'ระบบได้รับข้อมูลการยืนยันสิทธิของท่านเรียบร้อยแล้ว';
             } else if (m.status === 'declined') {
                 statusBg = 'bg-rose-50 border-rose-200 text-rose-900';
@@ -5600,7 +5663,7 @@
                 "เลขสมาชิกคู่ที่นั่ง", "ชื่อคู่ที่นั่ง", "สถานะคู่ที่นั่ง",
                 "เลขสมาชิกคู่ห้องพัก", "ชื่อคู่ห้องพัก", "สถานะคู่ห้องพัก", "ประเภทเตียง", "หมายเหตุที่นั่ง/ที่พัก",
                 "สถานะยืนยัน", "เหตุผลสละสิทธิ", "เรียกทดแทนใคร", "กำหนดเวลายืนยันรายบุคคล",
-                "วันที่ลงนาม", "เจ้าหน้าที่รับรอง"
+                "วันที่และเวลาลงนาม", "IP Address ผู้ลงนาม", "เจ้าหน้าที่รับรอง"
             ];
 
             const statusLabels = {
@@ -5642,7 +5705,8 @@
                 m.declineReason || '',
                 m.replacedFromName || '',
                 m.individualDeadlineAt ? formatThaiDateTime(m.individualDeadlineAt) : '',
-                m.signDay ? `${m.signDay} ${m.signMonth} ${m.signYear}` : '',
+                m.signDay ? `${m.signDay} ${m.signMonth} ${m.signYear}${m.signTime ? ' เวลา ' + m.signTime : ''}` : '',
+                m.signIp || '',
                 m.officerVerified ? 'ลงนามรับรองแล้ว' : 'ยังไม่รับรอง'
             ]);
 
@@ -5744,6 +5808,14 @@
             document.getElementById('doc-signDay').textContent = m.signDay || '';
             document.getElementById('doc-signMonth').textContent = m.signMonth || '';
             document.getElementById('doc-signYear').textContent = m.signYear || '';
+            const docSignTimeEl = document.getElementById('doc-signTime');
+            const docSignTimeRow = document.getElementById('doc-signTime-row');
+            if (docSignTimeEl) docSignTimeEl.textContent = m.signTime || '';
+            if (docSignTimeRow) docSignTimeRow.classList.toggle('hidden', !m.signTime);
+            const docSignIpEl = document.getElementById('doc-signIp');
+            const docSignIpRow = document.getElementById('doc-signIp-row');
+            if (docSignIpEl) docSignIpEl.textContent = m.signIp || '-';
+            if (docSignIpRow) docSignIpRow.classList.toggle('hidden', !m.signIp);
 
             // Member Signature Image
             const sigImg = document.getElementById('doc-signature-img');
@@ -6371,11 +6443,79 @@
         }
 
         // ==================== STATS, SETTINGS UI & REFRESH ====================
+        async function fetchClientPublicIp() {
+            if (detectedClientIp) return detectedClientIp;
+            const endpoints = [
+                async () => {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 3500);
+                    try {
+                        const r = await fetch('https://api.ipify.org?format=json', { signal: ctrl.signal });
+                        const d = await r.json();
+                        return d?.ip ? String(d.ip).trim() : '';
+                    } finally { clearTimeout(t); }
+                },
+                async () => {
+                    const ctrl = new AbortController();
+                    const t = setTimeout(() => ctrl.abort(), 3500);
+                    try {
+                        const r = await fetch('https://api64.ipify.org?format=json', { signal: ctrl.signal });
+                        const d = await r.json();
+                        return d?.ip ? String(d.ip).trim() : '';
+                    } finally { clearTimeout(t); }
+                }
+            ];
+            for (const fn of endpoints) {
+                try {
+                    const ip = await fn();
+                    if (ip) {
+                        detectedClientIp = ip;
+                        const ipEl = document.getElementById('field-signIp-display');
+                        if (ipEl && (!verifiedMemberSessionId || !(membersData.find(x => x.id === verifiedMemberSessionId)?.submittedLocked))) {
+                            ipEl.textContent = ip;
+                        }
+                        return ip;
+                    }
+                } catch {}
+            }
+            const ipEl = document.getElementById('field-signIp-display');
+            if (ipEl && ipEl.textContent === 'กำลังตรวจสอบ...') ipEl.textContent = 'ไม่ทราบ IP';
+            return '';
+        }
+
+        function formatThaiClockTime(dateObj = new Date()) {
+            const hh = String(dateObj.getHours()).padStart(2, '0');
+            const mm = String(dateObj.getMinutes()).padStart(2, '0');
+            const ss = String(dateObj.getSeconds()).padStart(2, '0');
+            return `${hh}:${mm}:${ss} น.`;
+        }
+
+        let liveSignClockTimer = null;
+
         function setDefaultSignDate() {
             const now = new Date();
-            document.getElementById('field-signDay').value = now.getDate();
-            document.getElementById('field-signMonth').value = THAI_MONTHS[now.getMonth()];
-            document.getElementById('field-signYear').value = now.getFullYear() + 543;
+            const dayEl = document.getElementById('field-signDay');
+            const monthEl = document.getElementById('field-signMonth');
+            const yearEl = document.getElementById('field-signYear');
+            const timeEl = document.getElementById('field-signTime');
+            if (dayEl) dayEl.value = now.getDate();
+            if (monthEl) monthEl.value = THAI_MONTHS[now.getMonth()];
+            if (yearEl) yearEl.value = now.getFullYear() + 543;
+            if (timeEl) timeEl.value = formatThaiClockTime(now);
+
+            if (!liveSignClockTimer) {
+                liveSignClockTimer = setInterval(() => {
+                    const activeMember = verifiedMemberSessionId
+                        ? membersData.find(x => x.id === verifiedMemberSessionId)
+                        : null;
+                    if (activeMember && activeMember.submittedLocked) return;
+                    const t = new Date();
+                    if (document.getElementById('field-signDay')) document.getElementById('field-signDay').value = t.getDate();
+                    if (document.getElementById('field-signMonth')) document.getElementById('field-signMonth').value = THAI_MONTHS[t.getMonth()];
+                    if (document.getElementById('field-signYear')) document.getElementById('field-signYear').value = t.getFullYear() + 543;
+                    if (document.getElementById('field-signTime')) document.getElementById('field-signTime').value = formatThaiClockTime(t);
+                }, 1000);
+            }
         }
 
         function updateSettingsUI() {
@@ -6994,6 +7134,7 @@
             initSignaturePad();
             initOfficerSignaturePad();
             setDefaultSignDate();
+            fetchClientPublicIp();
             checkVerifyLockout();
             applyUrlModeAndDeepLink();
 
