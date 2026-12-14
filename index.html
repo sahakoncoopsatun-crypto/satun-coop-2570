@@ -548,9 +548,9 @@
 
                                 <div class="sm:col-span-12 confirm-only-field">
                                     <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
-                                        ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน)
+                                        ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน) <span class="text-xs font-normal text-slate-400">(ดึงจากฐานข้อมูลและแก้ไขได้)</span>
                                     </label>
-                                    <input type="text" id="field-address" placeholder="เช่น 55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล"
+                                    <input type="text" id="field-address" oninput="autoFillAddressSubpartsFromField()" placeholder="เช่น xxx/x ม.x ถ.... ต.... อ.... จ.สตูล"
                                         class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
@@ -1452,7 +1452,7 @@
                             </div>
                             <input type="text" id="admin-add-affiliation" required placeholder="สังกัดหน่วยงาน" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
                             <input type="tel" id="admin-add-phone" placeholder="เบอร์โทรศัพท์ (ถ้ามี)" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
-                            <input type="text" id="admin-add-address" placeholder="ที่อยู่ (เช่น 55/1 ม.1 ต.พิมาน อ.เมืองสตูล จ.สตูล)" class="lg:col-span-10 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-address" placeholder="ที่อยู่ (เช่น xxx/x ม.x ต.... อ.... จ.สตูล)" class="lg:col-span-10 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
                             <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> เพิ่มรายชื่อ
                             </button>
@@ -2041,7 +2041,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน / ต. / อ. / จ.)</label>
-                        <input type="text" id="edit-member-address" placeholder="เช่น 55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                        <input type="text" id="edit-member-address" placeholder="เช่น xxx/x ม.x ถ.... ต.... อ.... จ.สตูล" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                     </div>
                     <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <div>
@@ -4069,7 +4069,22 @@
             }
         }
 
+        window.autoFillAddressSubpartsFromField = function() {
+            const raw = document.getElementById('field-address')?.value || '';
+            const parts = parseAddressPartsHelper(raw);
+            if (parts.subdistrict) document.getElementById('field-subdistrict').value = parts.subdistrict;
+            if (parts.district) document.getElementById('field-district').value = parts.district;
+            if (parts.province) document.getElementById('field-province').value = parts.province;
+        };
+
         function populateVerifiedForm(m) {
+            const seedFallback = DEFAULT_SEED_MEMBERS.find(s => normalizeMemberId(s.memberId) === normalizeMemberId(m.memberId));
+            const resolvedAddress = m.address || (seedFallback ? seedFallback.address : '') || '';
+            const parsedAddr = parseAddressPartsHelper(resolvedAddress);
+            const resolvedSubdistrict = m.subdistrict || parsedAddr.subdistrict || (seedFallback ? seedFallback.subdistrict : '') || '';
+            const resolvedDistrict = m.district || parsedAddr.district || (seedFallback ? seedFallback.district : '') || '';
+            const resolvedProvince = m.province || parsedAddr.province || (seedFallback ? seedFallback.province : '') || 'สตูล';
+
             document.getElementById('member-doc-id').value = m.id;
             document.getElementById('field-fullName').value = m.fullName || '';
             document.getElementById('field-age').value = m.age || calcAgeFromBirthDate(m.birthDate) || '';
@@ -4077,10 +4092,10 @@
             document.getElementById('field-affiliation').value = m.affiliation || '';
             document.getElementById('field-phone').value = m.phone || '';
             document.getElementById('field-religion').value = m.religion || 'อิสลาม';
-            document.getElementById('field-address').value = m.address || '';
-            document.getElementById('field-subdistrict').value = m.subdistrict || '';
-            document.getElementById('field-district').value = m.district || '';
-            document.getElementById('field-province').value = m.province || 'สตูล';
+            document.getElementById('field-address').value = resolvedAddress;
+            document.getElementById('field-subdistrict').value = resolvedSubdistrict;
+            document.getElementById('field-district').value = resolvedDistrict;
+            document.getElementById('field-province').value = resolvedProvince;
             document.getElementById('field-nationalId').value = formatThaiNationalId(m.nationalId || verifiedSessionNationalId || '');
             document.getElementById('field-boardingPoint').value = m.boardingPoint || 'สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด';
             document.getElementById('field-medicalInfo').value = m.medicalInfo || '';
