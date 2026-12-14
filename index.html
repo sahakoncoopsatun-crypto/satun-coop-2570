@@ -123,6 +123,19 @@
     <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
+    <!-- Simulation Sandbox Mode Sticky Banner -->
+    <div id="simulation-mode-banner" class="hidden bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-prompt">
+            <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-flask"></i></span>
+                <span><strong>โหมดจำลองข้อมูล (Sandbox Mode):</strong> ข้อมูลทั้งหมดในหน้านี้เป็นข้อมูลทดสอบ <strong>ไม่บันทึกลงฐานข้อมูลจริง</strong></span>
+            </div>
+            <button type="button" onclick="exitSimulationMode()" class="px-3.5 py-1 rounded-lg bg-white text-orange-700 hover:bg-orange-50 font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
+                <i class="fa-solid fa-rotate-left"></i> ออกจากโหมดจำลอง (กลับข้อมูลจริง)
+            </button>
+        </div>
+    </div>
+
     <!-- Header Banner -->
     <header class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] text-white shadow-lg no-print">
         <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
@@ -1669,6 +1682,85 @@
                     </div>
                 </div>
 
+                <!-- 3.3 Simulation & Sandbox Testing Module -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-100">
+                        <div>
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
+                                <i class="fa-solid fa-flask text-amber-500"></i>
+                                หมวดจำลองข้อมูลและทดสอบระบบ (Sandbox Mode — ปลอดภัย ไม่กระทบข้อมูลจริง)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                จำลองรายชื่อสมาชิกทดสอบ 12 ราย ครบทุกสถานการณ์ (ยืนยันแล้ว / รอลงนาม / พ้นกำหนด / สละสิทธิ / จับคู่ / คิวสำรอง) เพื่อทดสอบทุกระบบก่อนเปิดใช้งานจริง
+                            </p>
+                        </div>
+                        <span id="sim-status-pill" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-slate-100 text-slate-600 whitespace-nowrap">
+                            สถานะ: ข้อมูลจริง (Production)
+                        </span>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-enter-sim" onclick="enterSimulationMode()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-play"></i> เปิดโหมดจำลองข้อมูล (12 รายชื่อครบทุกสถานะ)
+                        </button>
+                        <button type="button" id="btn-sim-confirm-more" onclick="simulateRandomConfirmations()" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-user-check"></i> จำลองยืนยันสิทธิเพิ่ม +2 ราย
+                        </button>
+                        <button type="button" id="btn-sim-overdue" onclick="simulateRoundCloseOverdue()" class="hidden px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-hourglass-end"></i> จำลองปิดรอบหลัก + ผู้พ้นกำหนด
+                        </button>
+                        <button type="button" id="btn-sim-reset" onclick="resetSimulationData()" class="hidden px-3.5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-prompt font-medium text-xs transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-arrows-rotate"></i> รีเซ็ตชุดจำลอง
+                        </button>
+                        <button type="button" id="btn-exit-sim" onclick="exitSimulationMode()" class="hidden px-4 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left"></i> ออกจากโหมดจำลอง (คืนค่าฐานข้อมูลจริง)
+                        </button>
+                    </div>
+
+                    <!-- Simulation Quick Guide & Test Accounts (shown while in Sandbox) -->
+                    <div id="sim-guide-box" class="hidden p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-3 text-xs">
+                        <div class="font-prompt font-bold text-amber-900 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i>
+                            บัญชีสมาชิกจำลองพร้อมทดสอบ (คลิกปุ่มด้านขวาเพื่อกรอกทดสอบหน้ายืนยันสิทธิทันที):
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800"><code>T004</code> นางสาวทดสอบ รอยืนยัน <span class="text-amber-700">(รอดำเนินการ • มีคำขอจับคู่จาก T003)</span></div>
+                                    <div class="text-[11px] font-mono text-slate-500">ปชช: 1-9199-00000-04-8</div>
+                                </div>
+                                <button type="button" onclick="quickTestSimMember('T004', '1-9199-00000-04-8')" class="px-2.5 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-[11px] whitespace-nowrap">
+                                    ทดสอบยืนยัน
+                                </button>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800"><code>T008</code> นายจำลอง ผูกบัตรใหม่ <span class="text-sky-700">(ทดสอบผูกเลข ปชช. ครั้งแรก)</span></div>
+                                    <div class="text-[11px] font-mono text-slate-500">ปชช ทดสอบ: 1-9199-00000-08-1</div>
+                                </div>
+                                <button type="button" onclick="quickTestSimMember('T008', '1-9199-00000-08-1')" class="px-2.5 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-[11px] whitespace-nowrap">
+                                    ทดสอบยืนยัน
+                                </button>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800"><code>T001</code> นายสมชาย ทดสอบระบบ <span class="text-emerald-700">(ยืนยันแล้ว + จับคู่ 2 ฝ่าย + A4 ครบ)</span></div>
+                                    <div class="text-[11px] font-mono text-slate-500">ปชช: 1-9199-00000-01-3</div>
+                                </div>
+                                <button type="button" onclick="quickTestSimMember('T001', '1-9199-00000-01-3')" class="px-2.5 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-prompt text-[11px] whitespace-nowrap">
+                                    ดูผลยืนยัน
+                                </button>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-white border border-amber-200 flex items-center justify-between gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800"><code>T005</code> พ้นกำหนด • <code>T006</code> สละสิทธิ • <code>T009-T012</code> สำรอง #1-#4</div>
+                                    <div class="text-[11px] text-slate-500">เลื่อนขึ้นบนสุดของแท็บเจ้าหน้าที่เพื่อทดสอบ <strong>ตัดสิทธิ์</strong> และ <strong>อนุมัติเรียกสำรอง</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 3.5 Firebase Cloud Database Connection Panel -->
                 <div class="bg-white rounded-2xl shadow-sm border border-sky-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
@@ -2108,6 +2200,38 @@
                             <input type="text" id="edit-member-pairingNote" placeholder="หมายเหตุเพิ่มเติม..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
                         </div>
                     </div>
+                    <!-- Admin ID Card Upload on Behalf of Member -->
+                    <div class="sm:col-span-2 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                                <i class="fa-solid fa-id-card text-blue-600"></i>
+                                รูปสำเนาบัตรประจำตัวประชาชน (เจ้าหน้าที่อัปโหลดแทนสมาชิกได้)
+                            </label>
+                            <div class="flex items-center gap-1.5">
+                                <input type="file" id="edit-member-idCardFile" accept="image/*" class="hidden" onchange="handleAdminEditIdCardUpload(event)">
+                                <button type="button" onclick="document.getElementById('edit-member-idCardFile').click()" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-[11px] font-prompt font-semibold transition flex items-center gap-1">
+                                    <i class="fa-solid fa-upload"></i> เลือกรูป / ถ่ายรูปบัตร
+                                </button>
+                                <button type="button" id="btn-edit-clear-idcard" onclick="clearAdminEditIdCard()" class="hidden px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-prompt font-medium transition">
+                                    <i class="fa-solid fa-trash-can mr-0.5"></i> ลบรูป
+                                </button>
+                            </div>
+                        </div>
+
+                        <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer select-none">
+                            <input type="checkbox" id="edit-member-auto-stamp" checked onchange="renderAdminEditIdCardPreview()" class="w-3.5 h-3.5 rounded accent-[#1e3a8a]">
+                            <span>ประทับข้อความรับรองสำเนาถูกต้องอัตโนมัติ (ติ๊กออกหากรูปบัตรมีลายเซ็นรับรองด้วยปากกาอยู่แล้ว)</span>
+                        </label>
+
+                        <div id="edit-member-idcard-empty" class="py-4 text-center rounded-xl border border-dashed border-blue-300 bg-white/80 text-xs text-slate-400">
+                            <i class="fa-regular fa-image mr-1"></i> ยังไม่มีรูปสำเนาบัตรประชาชนในระบบ — กดปุ่ม "เลือกรูป / ถ่ายรูปบัตร" ด้านบนเพื่ออัปโหลดแทนสมาชิก
+                        </div>
+                        <div id="edit-member-idcard-preview-wrap" class="hidden space-y-1">
+                            <img id="edit-member-idcard-preview" src="" alt="ตัวอย่างสำเนาบัตรประชาชน" class="w-full max-h-60 object-contain rounded-xl border border-blue-200 bg-white p-1">
+                            <div id="edit-member-idcard-status" class="text-[11px] text-emerald-700 font-prompt text-center"></div>
+                        </div>
+                    </div>
+
                     <div class="sm:col-span-2">
                         <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
                             <input type="checkbox" id="edit-member-locked" class="w-4 h-4 rounded text-[#1e3a8a]">
@@ -2446,6 +2570,8 @@
         let welcomePopupShownThisSession = false;
         let lastCheckedStatusMemberId = '';
         let detectedClientIp = '';
+        let isSimulationMode = false;
+        let simRealBackup = null;
         let verifiedMemberSessionId = null;
         let verifiedSessionNationalId = "";
         let activeModalMember = null;
@@ -2947,6 +3073,7 @@
 
         // ==================== LOCAL STORAGE FALLBACK & AUDIT LOGS ====================
         function saveToLocalStorage() {
+            if (isSimulationMode) return; // Never overwrite real local data in Sandbox Mode
             try {
                 localStorage.setItem(STORAGE_KEYS.MEMBERS, JSON.stringify(membersData));
                 localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(projectSettings));
@@ -5229,6 +5356,11 @@
                         <td class="py-2.5 px-3 text-xs text-slate-600">
                             <div class="font-mono text-[11px]">ปชช: ${escapeHtml(maskNationalId(m.nationalId))}</div>
                             <div class="text-[11px] text-slate-500">เกิด: ${escapeHtml(formatBirthDateThai(m.birthDate))}</div>
+                            <div class="mt-0.5">
+                                ${m.certifiedIdCardDataUrl
+                                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-prompt"><i class="fa-solid fa-id-card"></i> มีรูปบัตรแล้ว</span>`
+                                    : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-400 text-[10px] font-prompt"><i class="fa-regular fa-id-card"></i> ยังไม่มีรูปบัตร</span>`}
+                            </div>
                         </td>
                         <td class="py-2.5 px-3 whitespace-nowrap">
                             <div>${statusHtml}${lockTag}</div>
@@ -5354,10 +5486,125 @@
             }
         };
 
+        let adminEditRawIdCardImg = null;
+        let adminEditCertifiedIdCardUrl = '';
+        let adminEditIdCardChanged = false;
+
+        function updateAdminEditIdCardUI(dataUrl, statusText = '') {
+            const emptyBox = document.getElementById('edit-member-idcard-empty');
+            const previewWrap = document.getElementById('edit-member-idcard-preview-wrap');
+            const previewImg = document.getElementById('edit-member-idcard-preview');
+            const statusEl = document.getElementById('edit-member-idcard-status');
+            const clearBtn = document.getElementById('btn-edit-clear-idcard');
+
+            if (dataUrl) {
+                if (previewImg) previewImg.src = dataUrl;
+                if (emptyBox) emptyBox.classList.add('hidden');
+                if (previewWrap) previewWrap.classList.remove('hidden');
+                if (clearBtn) clearBtn.classList.remove('hidden');
+                if (statusEl) statusEl.textContent = statusText || 'พบรูปสำเนาบัตรประชาชนในระบบแล้ว';
+            } else {
+                if (previewImg) previewImg.src = '';
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                if (previewWrap) previewWrap.classList.add('hidden');
+                if (clearBtn) clearBtn.classList.add('hidden');
+                if (statusEl) statusEl.textContent = '';
+            }
+        }
+
+        window.handleAdminEditIdCardUpload = function(event) {
+            const file = event.target?.files?.[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast("กรุณาเลือกไฟล์รูปภาพ (JPG / PNG) เท่านั้น", "warning");
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const img = new Image();
+                img.onload = () => {
+                    adminEditRawIdCardImg = img;
+                    adminEditIdCardChanged = true;
+                    renderAdminEditIdCardPreview();
+                    showToast("โหลดรูปบัตรประชาชนเรียบร้อยแล้ว กด 'บันทึกการแก้ไข' เพื่อบันทึกลงระบบ", "success");
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        };
+
+        window.renderAdminEditIdCardPreview = function() {
+            if (!adminEditRawIdCardImg) return;
+            const canvas = document.createElement('canvas');
+            const targetW = 640;
+            const ratio = adminEditRawIdCardImg.height / adminEditRawIdCardImg.width;
+            const targetH = Math.round(targetW * ratio);
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(adminEditRawIdCardImg, 0, 0, targetW, targetH);
+
+            const autoStamp = !!document.getElementById('edit-member-auto-stamp')?.checked;
+            if (autoStamp) {
+                const fullName = (document.getElementById('edit-member-fullName')?.value || '').trim() || 'สมาชิกสหกรณ์ฯ';
+                const now = new Date();
+                const dateLine = `วันที่ ${now.getDate()} เดือน ${THAI_MONTHS[now.getMonth()]} พ.ศ. ${now.getFullYear() + 543} เวลา ${formatThaiClockTime(now)}`;
+                const ipText = detectedClientIp ? `IP: ${detectedClientIp} (อัปโหลดโดยเจ้าหน้าที่)` : '(อัปโหลดโดยเจ้าหน้าที่สหกรณ์ฯ)';
+
+                ctx.save();
+                ctx.translate(targetW * 0.48, targetH * 0.56);
+                ctx.rotate(-14 * Math.PI / 180);
+                ctx.strokeStyle = '#1e3a8a';
+                ctx.fillStyle = '#1e3a8a';
+                ctx.lineWidth = 1.6;
+                ctx.textAlign = 'center';
+
+                const lineHalfW = 245;
+                ctx.beginPath(); ctx.moveTo(-lineHalfW, -20); ctx.lineTo(lineHalfW, -20); ctx.stroke();
+                ctx.font = 'bold 14px Sarabun, sans-serif';
+                ctx.fillText('ใช้สำหรับทำประกันการเดินทาง โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 เท่านั้น', 0, -4);
+                ctx.beginPath(); ctx.moveTo(-lineHalfW, 4); ctx.lineTo(lineHalfW, 4); ctx.stroke();
+                ctx.font = 'bold 16px Sarabun, sans-serif';
+                ctx.fillText('สำเนาถูกต้อง', 0, 26);
+                ctx.font = 'bold 14.5px Sarabun, sans-serif';
+                ctx.fillText(`( ${fullName} )`, 0, 54);
+                ctx.font = '13px Sarabun, sans-serif';
+                ctx.fillText(dateLine, 0, 74);
+                ctx.font = '11px monospace';
+                ctx.fillText(ipText, 0, 90);
+                ctx.restore();
+            }
+
+            adminEditCertifiedIdCardUrl = canvas.toDataURL('image/jpeg', 0.78);
+            updateAdminEditIdCardUI(
+                adminEditCertifiedIdCardUrl,
+                autoStamp
+                    ? 'พร้อมบันทึก (ประทับข้อความรับรองสำเนาอัตโนมัติแล้ว — กดบันทึกการแก้ไขด้านล่าง)'
+                    : 'พร้อมบันทึก (ไม่ประทับข้อความซ้ำ — กดบันทึกการแก้ไขด้านล่าง)'
+            );
+        };
+
+        window.clearAdminEditIdCard = function() {
+            adminEditRawIdCardImg = null;
+            adminEditCertifiedIdCardUrl = '';
+            adminEditIdCardChanged = true;
+            updateAdminEditIdCardUI('', '');
+            showToast("ลบรูปสำเนาบัตรออกแล้ว (กด 'บันทึกการแก้ไข' เพื่อยืนยัน)", "info");
+        };
+
         window.openAdminEditModal = function(docId) {
             if (!isAdminAuthenticated) return;
             const m = membersData.find(x => x.id === docId);
             if (!m) return;
+
+            adminEditRawIdCardImg = null;
+            adminEditCertifiedIdCardUrl = m.certifiedIdCardDataUrl || '';
+            adminEditIdCardChanged = false;
+            const stampCb = document.getElementById('edit-member-auto-stamp');
+            if (stampCb) stampCb.checked = true;
+            updateAdminEditIdCardUI(adminEditCertifiedIdCardUrl, adminEditCertifiedIdCardUrl ? 'แสดงรูปสำเนาบัตรประชาชนที่บันทึกไว้ในระบบ' : '');
 
             document.getElementById('edit-member-docId').value = m.id;
             document.getElementById('edit-member-tier').value = m.tier || 'primary';
@@ -5443,12 +5690,16 @@
                 roomPartnerName: editRoomObj ? editRoomObj.fullName : '',
                 roomTypePref: document.getElementById('edit-member-roomTypePref').value,
                 pairingNote: document.getElementById('edit-member-pairingNote').value.trim(),
+                certifiedIdCardDataUrl: adminEditIdCardChanged ? adminEditCertifiedIdCardUrl : (existing.certifiedIdCardDataUrl || ''),
                 submittedLocked: document.getElementById('edit-member-locked').checked,
                 updatedAt: new Date().toISOString()
             };
 
             await persistMemberRecord(docId, updated);
-            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${updated.status}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}`);
+            const idCardAuditNote = adminEditIdCardChanged
+                ? (adminEditCertifiedIdCardUrl ? ', อัปโหลดรูปบัตร ปชช. แทนสมาชิก' : ', ลบรูปบัตร ปชช.')
+                : '';
+            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${updated.status}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}${idCardAuditNote}`);
             closeAdminEditModal();
             showToast("บันทึกการแก้ไขข้อมูลสมาชิกเรียบร้อยแล้ว", "success");
         };
@@ -7118,6 +7369,390 @@
                     showToast("สลับกลับสู่โหมดออฟไลน์ (LocalStorage) แล้ว", "info");
                 }
             );
+        };
+
+        // ==================== SIMULATION / SANDBOX TESTING ENGINE ====================
+        function makeSimSignatureDataUrl(labelText) {
+            const c = document.createElement('canvas');
+            c.width = 280;
+            c.height = 90;
+            const ctx = c.getContext('2d');
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(32, 58);
+            ctx.bezierCurveTo(60, 18, 92, 76, 125, 42);
+            ctx.bezierCurveTo(155, 16, 195, 70, 245, 36);
+            ctx.stroke();
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'italic 12px Sarabun, sans-serif';
+            ctx.fillText(labelText || 'ลายเซ็นจำลอง', 70, 78);
+            return c.toDataURL('image/png');
+        }
+
+        function makeSimCertifiedCardDataUrl(fullName, day, month, year, timeStr, ip) {
+            const c = document.createElement('canvas');
+            c.width = 560;
+            c.height = 350;
+            const ctx = c.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 560, 350);
+            grad.addColorStop(0, '#eff6ff');
+            grad.addColorStop(1, '#dbeafe');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 560, 350);
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(8, 8, 544, 334);
+            ctx.fillStyle = '#1e3a8a';
+            ctx.font = 'bold 18px Prompt, sans-serif';
+            ctx.fillText('บัตรประจำตัวประชาชน (ข้อมูลจำลองสำหรับทดสอบระบบ)', 26, 42);
+            ctx.font = '15px Sarabun, sans-serif';
+            ctx.fillStyle = '#1e293b';
+            ctx.fillText(`ชื่อ-สกุล: ${fullName}`, 26, 86);
+            ctx.fillText('จังหวัดสตูล • เอกสารทดสอบโหมด Sandbox', 26, 114);
+
+            // Watermark
+            ctx.save();
+            ctx.translate(280, 200);
+            ctx.rotate(-14 * Math.PI / 180);
+            ctx.strokeStyle = '#1e3a8a';
+            ctx.fillStyle = '#1e3a8a';
+            ctx.lineWidth = 1.5;
+            ctx.textAlign = 'center';
+            ctx.beginPath(); ctx.moveTo(-210, -18); ctx.lineTo(210, -18); ctx.stroke();
+            ctx.font = 'bold 12.5px Sarabun, sans-serif';
+            ctx.fillText('ใช้สำหรับทำประกันการเดินทาง โครงการศึกษาดูงานสหกรณ์ ประจำปี 2570 เท่านั้น', 0, -3);
+            ctx.beginPath(); ctx.moveTo(-210, 4); ctx.lineTo(210, 4); ctx.stroke();
+            ctx.font = 'bold 14px Sarabun, sans-serif';
+            ctx.fillText('สำเนาถูกต้อง (จำลอง)', 0, 26);
+            ctx.font = 'bold 13px Sarabun, sans-serif';
+            ctx.fillText(`( ${fullName} )`, 0, 52);
+            ctx.font = '12px Sarabun, sans-serif';
+            ctx.fillText(`วันที่ ${day} เดือน ${month} พ.ศ. ${year} เวลา ${timeStr}`, 0, 70);
+            ctx.font = '11px monospace';
+            ctx.fillText(`IP: ${ip}`, 0, 86);
+            ctx.restore();
+            return c.toDataURL('image/jpeg', 0.75);
+        }
+
+        function buildSimulatedMembersDataset() {
+            const now = new Date();
+            const day = String(now.getDate());
+            const month = THAI_MONTHS[now.getMonth()];
+            const year = String(now.getFullYear() + 543);
+            const pastDeadline = toLocalDatetimeInputValue(new Date(Date.now() - 4 * 3600 * 1000));
+            const futureDeadline = toLocalDatetimeInputValue(new Date(Date.now() + 48 * 3600 * 1000));
+            const officerSig = makeSimSignatureDataUrl('จนท.สหกรณ์ฯ (จำลอง)');
+
+            const base = (overrides) => ({
+                id: `sim_${overrides.memberId}`,
+                round: 1,
+                refYear: '60',
+                tier: 'primary',
+                queueOrder: 1,
+                memberId: 'T001',
+                fullName: 'นายทดสอบ ระบบ',
+                birthDate: '1980-05-15',
+                age: '46',
+                affiliation: 'โรงพยาบาลสตูล',
+                phone: '081-000-0001',
+                religion: 'อิสลาม',
+                address: '99/1 ถ.ทดสอบ ต.พิมาน อ.เมืองสตูล จ.สตูล',
+                subdistrict: 'พิมาน',
+                district: 'เมืองสตูล',
+                province: 'สตูล',
+                nationalId: '',
+                boardingPoint: 'สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด',
+                medicalInfo: 'ไม่มี',
+                emergencyContact: 'ญาติทดสอบ 089-000-0000',
+                seatPartnerMemberId: '',
+                seatPartnerName: '',
+                roomPartnerMemberId: '',
+                roomPartnerName: '',
+                roomTypePref: 'ไม่ระบุ / ตามที่สหกรณ์จัดให้',
+                pairingNote: '',
+                status: 'pending',
+                submittedLocked: false,
+                signDay: '',
+                signMonth: '',
+                signYear: '',
+                signTime: '',
+                signIp: '',
+                signatureDataUrl: '',
+                certifiedIdCardDataUrl: '',
+                officerVerified: false,
+                officerSignDate: '',
+                officerSignatureDataUrl: '',
+                individualDeadlineAt: '',
+                declineReason: '',
+                replacementHandled: false,
+                replacedFromMemberId: '',
+                replacedFromName: '',
+                updatedAt: now.toISOString(),
+                ...overrides
+            });
+
+            return [
+                base({
+                    round: 1, queueOrder: 1, memberId: 'T001', fullName: 'นายสมชาย ทดสอบระบบ',
+                    nationalId: '1-9199-00000-01-3', birthDate: '1975-03-12', age: '51',
+                    affiliation: 'ข้าราชการโรงพยาบาลสตูล', phone: '081-111-0001',
+                    address: '101/1 ถ.บุรีวานิช ต.พิมาน อ.เมืองสตูล จ.สตูล', subdistrict: 'พิมาน', district: 'เมืองสตูล',
+                    seatPartnerMemberId: 'T002', seatPartnerName: 'นางสาววิภา ทดสอบคู่',
+                    roomPartnerMemberId: 'T002', roomPartnerName: 'นางสาววิภา ทดสอบคู่',
+                    roomTypePref: 'เตียงคู่ (Twin - 2 เตียงแยก)',
+                    status: 'confirmed', submittedLocked: true,
+                    signDay: day, signMonth: month, signYear: year, signTime: '09:15:20 น.', signIp: '203.150.10.25',
+                    signatureDataUrl: makeSimSignatureDataUrl('สมชาย ทดสอบ'),
+                    certifiedIdCardDataUrl: makeSimCertifiedCardDataUrl('นายสมชาย ทดสอบระบบ', day, month, year, '09:15:20 น.', '203.150.10.25'),
+                    officerVerified: true, officerSignDate: `${day} ${month} ${year}`, officerSignatureDataUrl: officerSig
+                }),
+                base({
+                    round: 1, queueOrder: 2, memberId: 'T002', fullName: 'นางสาววิภา ทดสอบคู่',
+                    nationalId: '1-9199-00000-02-1', birthDate: '1982-08-20', age: '44',
+                    affiliation: 'ข้าราชการ สสจ.สตูล', phone: '081-111-0002', religion: 'พุทธ',
+                    address: '22/5 ถ.ยาตราสวัสดี ต.คลองขุด อ.เมืองสตูล จ.สตูล', subdistrict: 'คลองขุด', district: 'เมืองสตูล',
+                    seatPartnerMemberId: 'T001', seatPartnerName: 'นายสมชาย ทดสอบระบบ',
+                    roomPartnerMemberId: 'T001', roomPartnerName: 'นายสมชาย ทดสอบระบบ',
+                    roomTypePref: 'เตียงคู่ (Twin - 2 เตียงแยก)',
+                    status: 'confirmed', submittedLocked: true,
+                    signDay: day, signMonth: month, signYear: year, signTime: '09:22:45 น.', signIp: '203.150.10.26',
+                    signatureDataUrl: makeSimSignatureDataUrl('วิภา ทดสอบ'),
+                    certifiedIdCardDataUrl: makeSimCertifiedCardDataUrl('นางสาววิภา ทดสอบคู่', day, month, year, '09:22:45 น.', '203.150.10.26'),
+                    officerVerified: false
+                }),
+                base({
+                    round: 1, queueOrder: 3, memberId: 'T003', fullName: 'นายอับดุล ทดสอบจับคู่',
+                    nationalId: '1-9199-00000-03-0', birthDate: '1985-11-04', age: '41',
+                    affiliation: 'ข้าราชการโรงพยาบาลละงู', phone: '081-111-0003',
+                    address: '88 ม.4 ต.กำแพง อ.ละงู จ.สตูล', subdistrict: 'กำแพง', district: 'ละงู',
+                    seatPartnerMemberId: 'T004', seatPartnerName: 'นางสาวทดสอบ รอยืนยัน',
+                    roomPartnerMemberId: 'T004', roomPartnerName: 'นางสาวทดสอบ รอยืนยัน',
+                    status: 'confirmed', submittedLocked: true,
+                    signDay: day, signMonth: month, signYear: year, signTime: '09:40:10 น.', signIp: '49.228.55.14',
+                    signatureDataUrl: makeSimSignatureDataUrl('อับดุล ทดสอบ'),
+                    certifiedIdCardDataUrl: makeSimCertifiedCardDataUrl('นายอับดุล ทดสอบจับคู่', day, month, year, '09:40:10 น.', '49.228.55.14')
+                }),
+                base({
+                    round: 1, queueOrder: 4, memberId: 'T004', fullName: 'นางสาวทดสอบ รอยืนยัน',
+                    nationalId: '1-9199-00000-04-8', birthDate: '1988-02-19', age: '38',
+                    affiliation: 'ข้าราชการโรงพยาบาลควนกาหลง', phone: '081-111-0004',
+                    address: '55 ม.2 ต.ควนกาหลง อ.ควนกาหลง จ.สตูล', subdistrict: 'ควนกาหลง', district: 'ควนกาหลง',
+                    status: 'pending', individualDeadlineAt: futureDeadline
+                }),
+                base({
+                    round: 2, queueOrder: 5, memberId: 'T005', fullName: 'นายจำลอง พ้นกำหนดเวลา',
+                    nationalId: '1-9199-00000-05-6', birthDate: '1978-06-30', age: '48',
+                    affiliation: 'ข้าราชการโรงพยาบาลท่าแพ', phone: '081-111-0005',
+                    address: '12 ม.3 ต.ท่าแพ อ.ท่าแพ จ.สตูล', subdistrict: 'ท่าแพ', district: 'ท่าแพ',
+                    status: 'pending', individualDeadlineAt: pastDeadline
+                }),
+                base({
+                    round: 2, queueOrder: 6, memberId: 'T006', fullName: 'นางสาวจำลอง สละสิทธิ',
+                    nationalId: '1-9199-00000-06-4', birthDate: '1984-09-14', age: '42',
+                    affiliation: 'ข้าราชการโรงพยาบาลทุ่งหว้า', phone: '081-111-0006',
+                    address: '77 ม.1 ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล', subdistrict: 'ทุ่งหว้า', district: 'ทุ่งหว้า',
+                    status: 'declined', submittedLocked: true, declineReason: 'ติดภารกิจราชการด่วนในช่วงวันเดินทาง (ข้อมูลจำลอง)',
+                    signDay: day, signMonth: month, signYear: year, signTime: '10:05:00 น.', signIp: '171.96.40.12'
+                }),
+                base({
+                    round: 2, queueOrder: 7, memberId: 'T007', fullName: 'นายทดสอบ หมดเขตรอบแรก',
+                    nationalId: '1-9199-00000-07-2', birthDate: '1979-12-01', age: '47',
+                    affiliation: 'ข้าราชการ รพ.มะนัง', phone: '081-111-0007',
+                    address: '30 ม.3 ต.นิคมพัฒนา อ.มะนัง จ.สตูล', subdistrict: 'นิคมพัฒนา', district: 'มะนัง',
+                    status: 'expired', submittedLocked: true
+                }),
+                base({
+                    round: 2, queueOrder: 8, memberId: 'T008', fullName: 'นายจำลอง ผูกบัตรใหม่',
+                    nationalId: '', birthDate: '1990-04-10', age: '36',
+                    affiliation: 'ข้าราชการ สสอ.เมือง', phone: '081-111-0008',
+                    address: '45 ม.6 ต.คลองขุด อ.เมืองสตูล จ.สตูล', subdistrict: 'คลองขุด', district: 'เมืองสตูล',
+                    status: 'pending'
+                }),
+                base({
+                    round: 2, tier: 'waitlist', queueOrder: 1, memberId: 'T009', fullName: 'นางสาวสำรอง ลำดับหนึ่ง',
+                    nationalId: '1-9199-00000-09-9', birthDate: '1987-07-21', age: '39',
+                    affiliation: 'ข้าราชการโรงพยาบาลสตูล', phone: '081-111-0009',
+                    address: '19 ม.1 ต.บ้านควน อ.เมืองสตูล จ.สตูล', subdistrict: 'บ้านควน', district: 'เมืองสตูล'
+                }),
+                base({
+                    round: 2, tier: 'waitlist', queueOrder: 2, memberId: 'T010', fullName: 'นายสำรอง ลำดับสอง',
+                    nationalId: '', birthDate: '1983-01-18', age: '43',
+                    affiliation: 'ข้าราชการ สสอ.ละงู', phone: '081-111-0010',
+                    address: '112 ม.4 ต.ปากน้ำ อ.ละงู จ.สตูล', subdistrict: 'ปากน้ำ', district: 'ละงู'
+                }),
+                base({
+                    round: 2, tier: 'waitlist', queueOrder: 3, memberId: 'T011', fullName: 'นางสำรอง ลำดับสาม',
+                    nationalId: '', birthDate: '1976-10-08', age: '50',
+                    affiliation: 'ข้าราชการบำนาญโรงพยาบาลสตูล', phone: '081-111-0011',
+                    address: '8/3 ถ.สตูลธานี ต.พิมาน อ.เมืองสตูล จ.สตูล', subdistrict: 'พิมาน', district: 'เมืองสตูล'
+                }),
+                base({
+                    round: 2, tier: 'waitlist', queueOrder: 4, memberId: 'T012', fullName: 'นายสำรอง ลำดับสี่',
+                    nationalId: '', birthDate: '1991-05-29', age: '35',
+                    affiliation: 'ข้าราชการโรงพยาบาลควนโดน', phone: '081-111-0012',
+                    address: '66 ม.2 ต.ควนโดน อ.ควนโดน จ.สตูล', subdistrict: 'ควนโดน', district: 'ควนโดน'
+                })
+            ];
+        }
+
+        function updateSimulationModeUI() {
+            const banner = document.getElementById('simulation-mode-banner');
+            const pill = document.getElementById('sim-status-pill');
+            const guide = document.getElementById('sim-guide-box');
+            const btnEnter = document.getElementById('btn-enter-sim');
+            const btnExit = document.getElementById('btn-exit-sim');
+            const btnMore = document.getElementById('btn-sim-confirm-more');
+            const btnOverdue = document.getElementById('btn-sim-overdue');
+            const btnReset = document.getElementById('btn-sim-reset');
+
+            if (banner) banner.classList.toggle('hidden', !isSimulationMode);
+            if (guide) guide.classList.toggle('hidden', !isSimulationMode);
+            if (btnEnter) btnEnter.classList.toggle('hidden', isSimulationMode);
+            if (btnExit) btnExit.classList.toggle('hidden', !isSimulationMode);
+            if (btnMore) btnMore.classList.toggle('hidden', !isSimulationMode);
+            if (btnOverdue) btnOverdue.classList.toggle('hidden', !isSimulationMode);
+            if (btnReset) btnReset.classList.toggle('hidden', !isSimulationMode);
+
+            if (pill) {
+                pill.className = isSimulationMode
+                    ? 'px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-amber-100 text-amber-800 whitespace-nowrap'
+                    : 'px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-slate-100 text-slate-600 whitespace-nowrap';
+                pill.textContent = isSimulationMode ? 'สถานะ: โหมดจำลองข้อมูล (Sandbox)' : 'สถานะ: ข้อมูลจริง (Production)';
+            }
+        }
+
+        window.enterSimulationMode = function() {
+            if (!isAdminAuthenticated) return;
+            if (isSimulationMode) return;
+
+            // Safely pause Firestore listeners & snapshot real state in memory
+            clearFirestoreListeners();
+            simRealBackup = {
+                wasCloudMode: isCloudMode,
+                members: JSON.parse(JSON.stringify(membersData)),
+                settings: JSON.parse(JSON.stringify(projectSettings)),
+                logs: JSON.parse(JSON.stringify(auditLogs))
+            };
+
+            isSimulationMode = true;
+            isCloudMode = false; // Guarantees ZERO writes to real Firestore
+            clearVerifiedMemberSession();
+
+            membersData = buildSimulatedMembersDataset();
+            projectSettings = {
+                ...projectSettings,
+                primaryQuota: 8,
+                regMode: 'force_open',
+                replacementWindowHours: 48
+            };
+            auditLogs = [
+                {
+                    id: 'sim_log_1',
+                    timestamp: new Date().toISOString(),
+                    actor: 'โหมดจำลอง (Sandbox)',
+                    action: 'เริ่มจำลองข้อมูลทดสอบ 12 รายชื่อ',
+                    detail: 'ข้อมูลในโหมดจำลองถูกแยกอิสระจากฐานข้อมูลจริง Firestore 100%'
+                }
+            ];
+
+            updateStorageBadge('Sandbox (โหมดจำลองข้อมูล)', false);
+            updateSimulationModeUI();
+            refreshAllUI();
+            showToast("เปิดโหมดจำลองข้อมูลแล้ว (12 รายชื่อครบทุกสถานะ • ไม่กระทบฐานข้อมูลจริง)", "warning");
+        };
+
+        window.resetSimulationData = function() {
+            if (!isSimulationMode) return;
+            clearVerifiedMemberSession();
+            membersData = buildSimulatedMembersDataset();
+            projectSettings.regMode = 'force_open';
+            projectSettings.primaryQuota = 8;
+            refreshAllUI();
+            showToast("รีเซ็ตข้อมูลจำลองกลับเป็นค่าเริ่มต้นทั้ง 12 รายชื่อแล้ว", "info");
+        };
+
+        window.simulateRandomConfirmations = async function() {
+            if (!isSimulationMode) return;
+            const pendingPrimary = membersData.filter(m => m.tier !== 'waitlist' && m.status === 'pending');
+            if (pendingPrimary.length === 0) {
+                showToast("ไม่มีสมาชิกตัวจริงสถานะรอดำเนินการเหลือให้จำลองแล้ว", "info");
+                return;
+            }
+            const targets = pendingPrimary.slice(0, 2);
+            const now = new Date();
+            const day = String(now.getDate());
+            const month = THAI_MONTHS[now.getMonth()];
+            const year = String(now.getFullYear() + 543);
+            const timeStr = formatThaiClockTime(now);
+
+            targets.forEach((m, i) => {
+                const fakeIp = `110.168.${20 + i}.${100 + Math.floor(Math.random() * 90)}`;
+                m.status = 'confirmed';
+                m.submittedLocked = true;
+                m.signDay = day;
+                m.signMonth = month;
+                m.signYear = year;
+                m.signTime = timeStr;
+                m.signIp = fakeIp;
+                m.signatureDataUrl = makeSimSignatureDataUrl(m.fullName);
+                m.certifiedIdCardDataUrl = makeSimCertifiedCardDataUrl(m.fullName, day, month, year, timeStr, fakeIp);
+                m.updatedAt = now.toISOString();
+            });
+            await addAuditLog('โหมดจำลอง', 'จำลองสมาชิกยืนยันสิทธิเพิ่ม', `จำลองยืนยันสิทธิให้ ${targets.map(t => t.fullName).join(', ')}`);
+            refreshAllUI();
+            showToast(`จำลองยืนยันสิทธิเพิ่ม ${targets.length} รายเรียบร้อยแล้ว`, "success");
+        };
+
+        window.simulateRoundCloseOverdue = async function() {
+            if (!isSimulationMode) return;
+            const closedTime = toLocalDatetimeInputValue(new Date(Date.now() - 2 * 3600 * 1000));
+            projectSettings.regMode = 'auto';
+            projectSettings.regCloseAt = closedTime;
+            membersData.forEach(m => {
+                if (m.tier !== 'waitlist' && m.status === 'pending') {
+                    m.individualDeadlineAt = '';
+                }
+            });
+            await addAuditLog('โหมดจำลอง', 'จำลองปิดรอบหลัก', 'ตั้งเวลารอบหลักให้ปิดแล้ว เพื่อให้ทดสอบการตัดสิทธิ์และเรียกสำรองทดแทน');
+            refreshAllUI();
+            showToast("จำลองปิดรอบหลักแล้ว! เลื่อนขึ้นบนสุดของหน้าเจ้าหน้าที่เพื่อทดสอบกด 'ตรวจและตัดสิทธิ์ผู้พ้นกำหนด'", "warning");
+        };
+
+        window.quickTestSimMember = function(memberId, nationalId) {
+            if (!isSimulationMode) return;
+            clearVerifiedMemberSession();
+            switchTab('form');
+            const midEl = document.getElementById('verify-memberId');
+            const nidEl = document.getElementById('verify-nationalId');
+            if (midEl) midEl.value = memberId;
+            if (nidEl) nidEl.value = nationalId;
+            showToast(`กรอกข้อมูลจำลองของ ${memberId} ให้แล้ว กดปุ่ม "ตรวจสอบตัวตนและเปิดแบบฟอร์ม" ได้เลยครับ`, "info");
+        };
+
+        window.exitSimulationMode = function() {
+            if (!isSimulationMode) return;
+            isSimulationMode = false;
+            clearVerifiedMemberSession();
+
+            if (simRealBackup) {
+                isCloudMode = simRealBackup.wasCloudMode;
+                membersData = simRealBackup.members;
+                projectSettings = simRealBackup.settings;
+                auditLogs = simRealBackup.logs;
+                simRealBackup = null;
+            }
+
+            updateSimulationModeUI();
+            if (isCloudMode && db && currentUser) {
+                updateStorageBadge(`Firebase: ${activeFirebaseConfig?.projectId || 'Cloud'}`, true);
+                subscribeToFirestore();
+            } else {
+                updateStorageBadge("LocalStorage (ออฟไลน์)", false);
+                refreshAllUI();
+            }
+            showToast("ออกจากโหมดจำลองและคืนค่าฐานข้อมูลจริงเรียบร้อยแล้ว", "success");
         };
 
         async function initSystem() {
