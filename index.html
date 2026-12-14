@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ระบบยืนยันสิทธิและบันทึกข้อตกลง โครงการศึกษาดูงานสหกรณ์ 2570 | สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</title>
+    <link id="app-favicon" rel="icon" type="image/png" href="./logo-coop.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Sarabun & Prompt -->
@@ -15,7 +16,7 @@
     <style>
         body {
             font-family: 'Sarabun', sans-serif;
-            background-color: #f0f4f8;
+            background-color: #eff6ff;
             color: #1e293b;
         }
         h1, h2, h3, h4, .font-prompt {
@@ -109,10 +110,10 @@
             height: 6px;
         }
         ::-webkit-scrollbar-track {
-            background: #f1f5f9;
+            background: #eff6ff;
         }
         ::-webkit-scrollbar-thumb {
-            background: #94a3b8;
+            background: #60a5fa;
             border-radius: 9999px;
         }
     </style>
@@ -123,40 +124,33 @@
     <div id="toast-container" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Header Banner -->
-    <header class="bg-gradient-to-r from-[#0f294a] via-[#133863] to-[#0f5132] text-white shadow-lg no-print">
+    <header class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] text-white shadow-lg no-print">
         <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
             <div class="flex flex-col md:flex-row items-center justify-between gap-4">
                 <div class="flex items-center gap-4 text-center md:text-left">
-                    <!-- Cooperative Emblem SVG -->
-                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1.5 shadow-md flex-shrink-0 flex items-center justify-center">
-                        <svg viewBox="0 0 120 120" class="w-full h-full">
-                            <circle cx="60" cy="60" r="56" fill="none" stroke="#0f294a" stroke-width="3"/>
-                            <circle cx="60" cy="60" r="46" fill="none" stroke="#0f294a" stroke-width="1.5"/>
-                            <path d="M60 28 L60 82 M53 33 L67 33 M55 43 L65 43" stroke="#0f294a" stroke-width="4" stroke-linecap="round"/>
-                            <path d="M60 26 C55 20, 65 16, 60 12 C66 17, 65 22, 60 26 Z" fill="#0f294a"/>
-                            <path d="M58 34 C42 28, 30 34, 24 44 C34 43, 44 43, 56 41" fill="none" stroke="#0f294a" stroke-width="2.5"/>
-                            <path d="M62 34 C78 28, 90 34, 96 44 C86 43, 76 43, 64 41" fill="none" stroke="#0f294a" stroke-width="2.5"/>
-                            <path d="M60 76 C46 72, 46 60, 60 56 C72 52, 72 42, 60 39" fill="none" stroke="#0f294a" stroke-width="2.5"/>
-                            <path d="M60 76 C74 72, 74 60, 60 56 C48 52, 48 42, 60 39" fill="none" stroke="#0f294a" stroke-width="2.5"/>
-                            <text x="60" y="96" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#0f294a" font-family="Sarabun">สอ.สธ.สตูล</text>
-                        </svg>
+                    <!-- Official Cooperative Emblem -->
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-lg ring-2 ring-amber-300/70 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                        <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-full h-full object-contain">
                     </div>
                     <div>
                         <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
                             <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-prompt">
                                 สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด
                             </span>
-                            <span id="storage-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-prompt text-sky-100">
+                            <span id="storage-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-prompt text-blue-100">
                                 <i class="fa-solid fa-database text-[10px]"></i> กำลังเชื่อมต่อ...
                             </span>
+                            <button type="button" onclick="openAnnouncementPopup(true)" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-400/25 hover:bg-amber-400/40 border border-amber-300/50 text-[11px] font-prompt text-amber-100 transition">
+                                <i class="fa-solid fa-bell text-[10px]"></i> ประกาศแจ้งเตือน
+                            </button>
                         </div>
                         <h1 class="text-lg sm:text-2xl font-bold tracking-tight leading-snug">
                             ระบบยืนยันสิทธิและบันทึกข้อตกลงแนบท้ายฯ
                         </h1>
-                        <p class="text-xs sm:text-sm text-sky-100 mt-0.5">
+                        <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
                             โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 • ระหว่างวันที่ 8 - 15 มกราคม 2570
                         </p>
-                        <p class="text-xs text-emerald-200 mt-0.5">
+                        <p class="text-xs text-amber-200 mt-0.5">
                             <i class="fa-solid fa-location-dot mr-1"></i> ณ สหกรณ์ออมทรัพย์สาธารณสุขลำพูน จำกัด
                         </p>
                     </div>
@@ -165,9 +159,9 @@
                 <!-- Live Stats Box -->
                 <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-2.5">
                     <div class="text-center px-2 border-r border-white/20">
-                        <div class="text-[11px] text-sky-200 font-prompt">ตัวจริง / โควตา</div>
+                        <div class="text-[11px] text-blue-200 font-prompt">ตัวจริง / โควตา</div>
                         <div class="text-xl sm:text-2xl font-bold font-prompt text-white">
-                            <span id="header-total-count">0</span><span class="text-xs font-normal text-sky-200">/<span id="header-quota-count">0</span></span>
+                            <span id="header-total-count">0</span><span class="text-xs font-normal text-blue-200">/<span id="header-quota-count">0</span></span>
                         </div>
                     </div>
                     <div class="text-center px-2 border-r border-white/20">
@@ -197,22 +191,22 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <nav id="main-nav-bar" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <nav id="main-nav-bar" class="bg-white border-b border-blue-200/80 sticky top-0 z-30 shadow-sm no-print">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex overflow-x-auto gap-1 sm:gap-2 py-2">
-                <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#0f294a] text-white shadow-md">
+                <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#1e3a8a] text-white shadow-md">
                     <i class="fa-solid fa-file-signature"></i>
                     <span>1. ยืนยันสิทธิ &amp; บันทึกข้อตกลง</span>
                 </button>
-                <button onclick="switchTab('status')" id="tab-btn-status" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a]">
+                <button onclick="switchTab('status')" id="tab-btn-status" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a]">
                     <i class="fa-solid fa-magnifying-glass-chart"></i>
                     <span>2. ตรวจสอบสถานะการยืนยันสิทธิ</span>
                 </button>
-                <button onclick="switchTab('list')" id="tab-btn-list" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a]">
+                <button onclick="switchTab('list')" id="tab-btn-list" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a]">
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span>3. ประกาศรายชื่อผู้มีสิทธิ</span>
                 </button>
-                <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] relative">
+                <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a] relative">
                     <i class="fa-solid fa-user-shield"></i>
                     <span>4. เจ้าหน้าที่สหกรณ์ฯ / ผู้ดูแลระบบ</span>
                     <span id="admin-alert-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-600 text-white">0</span>
@@ -231,7 +225,7 @@
             <div id="confirm-direct-link-banner" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sky-900 shadow-sm flex items-start gap-3">
                 <i class="fa-solid fa-link text-sky-600 text-lg mt-0.5"></i>
                 <div class="text-xs sm:text-sm">
-                    <div id="confirm-direct-link-title" class="font-prompt font-bold text-[#0f294a]">เข้าใช้งานผ่านลิงก์ยืนยันสิทธิอย่างเป็นทางการ</div>
+                    <div id="confirm-direct-link-title" class="font-prompt font-bold text-[#1e3a8a]">เข้าใช้งานผ่านลิงก์ยืนยันสิทธิอย่างเป็นทางการ</div>
                     <p id="confirm-direct-link-desc" class="text-slate-600 mt-0.5">กรุณากรอกเลขประจำตัวประชาชน 13 หลักเพื่อยืนยันตัวตนและบันทึกข้อตกลงเข้าร่วมโครงการ</p>
                 </div>
             </div>
@@ -242,13 +236,13 @@
                     <i class="fa-solid fa-key"></i>
                 </div>
                 <div class="max-w-lg mx-auto space-y-1.5">
-                    <h3 class="text-lg font-bold font-prompt text-[#0f294a]">หน้ายืนยันสิทธิเปิดให้เข้าผ่านลิงก์ที่สหกรณ์ฯ แจ้งเท่านั้น</h3>
+                    <h3 class="text-lg font-bold font-prompt text-[#1e3a8a]">หน้ายืนยันสิทธิเปิดให้เข้าผ่านลิงก์ที่สหกรณ์ฯ แจ้งเท่านั้น</h3>
                     <p class="text-sm text-slate-600">
                         เจ้าหน้าที่สหกรณ์ฯ กำหนดให้สมาชิกเข้ายืนยันสิทธิผ่านลิงก์เฉพาะที่ส่งให้ทางไลน์หรือหนังสือแจ้ง หากท่านต้องการตรวจสอบสถานะของตนเอง สามารถกดปุ่มด้านล่างได้ทันที
                     </p>
                 </div>
                 <div class="flex flex-wrap justify-center gap-2.5 pt-2">
-                    <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
+                    <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass-chart"></i> ไปหน้าตรวจสอบสถานะการยืนยันสิทธิ
                     </button>
                 </div>
@@ -271,9 +265,9 @@
 
             <!-- Step 1: Anti-Impersonation Member Identity Verification Gate -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-gradient-to-r from-slate-50 to-sky-50/60 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="bg-gradient-to-r from-blue-50/80 to-blue-50/50 px-5 sm:px-6 py-4 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h2 class="text-base sm:text-lg font-bold text-[#0f294a] flex items-center gap-2">
+                        <h2 class="text-base sm:text-lg font-bold text-[#1e3a8a] flex items-center gap-2">
                             <i class="fa-solid fa-shield-halved text-emerald-600"></i>
                             ขั้นตอนที่ 1 : ยืนยันตัวตนสมาชิก (ป้องกันการยืนยันสิทธิแทน)
                         </h2>
@@ -300,8 +294,8 @@
                             </label>
                             <div class="relative">
                                 <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="verify-memberId" required placeholder="เช่น 001892"
-                                    class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm font-mono">
+                                <input type="text" id="verify-memberId" required placeholder="เช่น xxx"
+                                    class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm font-mono">
                             </div>
                         </div>
 
@@ -311,8 +305,8 @@
                             </label>
                             <div class="relative">
                                 <i class="fa-solid fa-address-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="verify-nationalId" required maxlength="17" placeholder="เช่น 1-9101-00289-11-8"
-                                    class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm font-mono">
+                                <input type="text" id="verify-nationalId" required maxlength="17" placeholder="เช่น x-xxxx-xxxxx-xx-x"
+                                    class="w-full pl-10 pr-3 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm font-mono">
                             </div>
                         </div>
                     </div>
@@ -322,7 +316,7 @@
                             <i class="fa-solid fa-lock text-emerald-600"></i>
                             ระบบสงวนสิทธิ์ให้เฉพาะผู้มีรายชื่อในโครงการเท่านั้น และจะล็อกข้อมูลหลังส่งเพื่อป้องกันการแก้ไขแทน
                         </p>
-                        <button type="submit" id="btn-verify-identity" class="px-6 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#163a66] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                        <button type="submit" id="btn-verify-identity" class="px-6 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
                             <i class="fa-solid fa-user-check"></i>
                             <span>ตรวจสอบตัวตนและเปิดแบบฟอร์ม</span>
                         </button>
@@ -344,7 +338,7 @@
             <div id="member-pairing-manage-card" class="hidden bg-white rounded-2xl shadow-sm border border-indigo-200 overflow-hidden">
                 <div class="bg-gradient-to-r from-indigo-50 to-sky-50 px-5 sm:px-6 py-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                        <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                             <i class="fa-solid fa-people-arrows text-indigo-600"></i>
                             จัดการจับคู่ที่นั่งเดินทาง และคู่ห้องพัก (ที่นอน) ของท่าน
                         </h3>
@@ -360,13 +354,13 @@
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <!-- Manage Seat Partner -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
-                            <label class="block text-xs sm:text-sm font-prompt font-semibold text-[#0f294a]">
+                            <label class="block text-xs sm:text-sm font-prompt font-semibold text-[#1e3a8a]">
                                 <i class="fa-solid fa-chair text-sky-600 mr-1"></i> คู่ที่นั่งเดินทาง (รถบัส / เครื่องบิน)
                             </label>
                             <div class="flex gap-2">
-                                <input type="text" id="manage-seatPartnerId" placeholder="กรอกเลขสมาชิกเพื่อน (เช่น 002104) หรือเว้นว่าง"
+                                <input type="text" id="manage-seatPartnerId" placeholder="กรอกเลขสมาชิกเพื่อน (เช่น xxx) หรือเว้นว่าง"
                                     oninput="lookupPartnerInManageCard('seat')"
-                                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm outline-none focus:border-[#0f294a]">
+                                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm outline-none focus:border-[#1e3a8a]">
                                 <button type="button" onclick="lookupPartnerInManageCard('seat')" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-prompt font-medium whitespace-nowrap">
                                     ดึงชื่อ
                                 </button>
@@ -380,7 +374,7 @@
                         <!-- Manage Room Partner -->
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
-                                <label class="block text-xs sm:text-sm font-prompt font-semibold text-[#0f294a]">
+                                <label class="block text-xs sm:text-sm font-prompt font-semibold text-[#1e3a8a]">
                                     <i class="fa-solid fa-bed text-indigo-600 mr-1"></i> คู่ห้องพัก / ที่นอน
                                 </label>
                                 <button type="button" onclick="copyManageSeatToRoom()" class="text-[11px] font-prompt px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition">
@@ -388,9 +382,9 @@
                                 </button>
                             </div>
                             <div class="flex gap-2">
-                                <input type="text" id="manage-roomPartnerId" placeholder="กรอกเลขสมาชิกเพื่อน (เช่น 002104) หรือเว้นว่าง"
+                                <input type="text" id="manage-roomPartnerId" placeholder="กรอกเลขสมาชิกเพื่อน (เช่น xxx) หรือเว้นว่าง"
                                     oninput="lookupPartnerInManageCard('room')"
-                                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm outline-none focus:border-[#0f294a]">
+                                    class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white font-mono text-sm outline-none focus:border-[#1e3a8a]">
                                 <button type="button" onclick="lookupPartnerInManageCard('room')" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-prompt font-medium whitespace-nowrap">
                                     ดึงชื่อ
                                 </button>
@@ -405,7 +399,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-medium text-slate-700 mb-1">ความต้องการเตียงนอน / ห้องพัก</label>
-                            <select id="manage-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#0f294a]">
+                            <select id="manage-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#1e3a8a]">
                                 <option value="ไม่ระบุ / ตามที่สหกรณ์จัดให้">ไม่ระบุ / ตามที่สหกรณ์จัดให้</option>
                                 <option value="เตียงคู่ (Twin - 2 เตียงแยก)">เตียงคู่ (Twin - 2 เตียงแยก)</option>
                                 <option value="เตียงเดี่ยว (Double - 1 เตียงใหญ่)">เตียงเดี่ยว (Double - 1 เตียงใหญ่)</option>
@@ -414,7 +408,7 @@
                         <div>
                             <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
                             <input type="text" id="manage-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
-                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#0f294a]">
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#1e3a8a]">
                         </div>
                     </div>
 
@@ -431,7 +425,7 @@
                 <form id="agreement-form" onsubmit="submitAgreementForm(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="bg-slate-50 px-5 sm:px-8 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <div>
-                            <h2 class="text-base sm:text-lg font-bold text-[#0f294a]">
+                            <h2 class="text-base sm:text-lg font-bold text-[#1e3a8a]">
                                 ขั้นตอนที่ 2 : แบบฟอร์มบันทึกข้อตกลงแนบท้ายโครงการศึกษาดูงานฯ ประจำปี 2570
                             </h2>
                             <p class="text-xs text-slate-500">กรุณาตรวจสอบและกรอกข้อมูลให้ครบถ้วน เพื่อจัดทำบันทึกข้อตกลงและทำประกันการเดินทาง</p>
@@ -446,7 +440,7 @@
 
                         <!-- Decision Choice -->
                         <div class="bg-sky-50/70 border border-sky-200 rounded-2xl p-4 sm:p-5">
-                            <label class="block text-sm font-prompt font-semibold text-[#0f294a] mb-3">
+                            <label class="block text-sm font-prompt font-semibold text-[#1e3a8a] mb-3">
                                 ความประสงค์ในการเข้าร่วมโครงการ <span class="text-rose-500">*</span>
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -494,7 +488,7 @@
 
                         <!-- Section 1: Member Info -->
                         <div>
-                            <h3 class="text-sm sm:text-base font-bold text-[#0f294a] border-l-4 border-emerald-600 pl-3 mb-4">
+                            <h3 class="text-sm sm:text-base font-bold text-[#1e3a8a] border-l-4 border-emerald-600 pl-3 mb-4">
                                 ส่วนที่ 1 : ข้อมูลสมาชิกตามบันทึกข้อตกลงแนบท้ายฯ
                             </h3>
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
@@ -504,7 +498,7 @@
                                     </label>
                                     <input type="text" id="field-fullName" required placeholder="เช่น นายสมชาย ใจดี"
                                         oninput="renderCertifiedIdCardCanvas()"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-3">
@@ -512,7 +506,7 @@
                                         อายุ (ปี) <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="number" id="field-age" required min="18" max="99" placeholder="เช่น 45"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-3">
@@ -528,7 +522,7 @@
                                         สังกัด (หน่วยงาน/โรงพยาบาล/รพ.สต.) <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="text" id="field-affiliation" required placeholder="เช่น โรงพยาบาลสตูล"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-4">
@@ -536,7 +530,7 @@
                                         เบอร์โทรติดต่อ <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="tel" id="field-phone" required placeholder="เช่น 081-234-5678"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-3 confirm-only-field">
@@ -544,7 +538,7 @@
                                         ศาสนา <span class="text-rose-500">*</span>
                                     </label>
                                     <select id="field-religion" required
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm bg-white">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm bg-white">
                                         <option value="อิสลาม">อิสลาม</option>
                                         <option value="พุทธ">พุทธ</option>
                                         <option value="คริสต์">คริสต์</option>
@@ -557,7 +551,7 @@
                                         ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน)
                                     </label>
                                     <input type="text" id="field-address" placeholder="เช่น 55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-4 confirm-only-field">
@@ -565,7 +559,7 @@
                                         ตำบล <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="text" id="field-subdistrict" required placeholder="เช่น คลองขุด"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-4 confirm-only-field">
@@ -573,7 +567,7 @@
                                         อำเภอ <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="text" id="field-district" required placeholder="เช่น เมืองสตูล"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-4 confirm-only-field">
@@ -581,14 +575,14 @@
                                         จังหวัด <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="text" id="field-province" required value="สตูล"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
                             </div>
                         </div>
 
                         <!-- Section 2: Travel Insurance & Logistics -->
                         <div id="travel-details-section">
-                            <h3 class="text-sm sm:text-base font-bold text-[#0f294a] border-l-4 border-sky-600 pl-3 mb-4">
+                            <h3 class="text-sm sm:text-base font-bold text-[#1e3a8a] border-l-4 border-sky-600 pl-3 mb-4">
                                 ส่วนที่ 2 : ข้อมูลสำหรับทำประกันการเดินทางและการจัดการเดินทาง
                             </h3>
                             <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
@@ -605,7 +599,7 @@
                                         จุดขึ้นรถ / จุดนัดพบเดินทาง
                                     </label>
                                     <select id="field-boardingPoint"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm bg-white">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm bg-white">
                                         <option value="สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด">สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</option>
                                         <option value="ท่าอากาศยานนานาชาติหาดใหญ่">ท่าอากาศยานนานาชาติหาดใหญ่</option>
                                         <option value="โรงพยาบาลละงู">โรงพยาบาลละงู</option>
@@ -618,7 +612,7 @@
                                         โรคประจำตัว / ยาประจำตัว / ประวัติแพ้ยา-แพ้อาหาร
                                     </label>
                                     <input type="text" id="field-medicalInfo" placeholder="ระบุโรคประจำตัว หรือพิมพ์ 'ไม่มี'"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
 
                                 <div class="sm:col-span-6">
@@ -626,7 +620,7 @@
                                         ชื่อและเบอร์โทรผู้ติดต่อกรณีฉุกเฉิน (ญาติ/ผู้รับผลประโยชน์ประกัน) <span class="text-rose-500">*</span>
                                     </label>
                                     <input type="text" id="field-emergencyContact" required placeholder="เช่น นางสมหญิง ใจดี (ภรรยา) 089-999-8888"
-                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                                 </div>
                             </div>
 
@@ -634,7 +628,7 @@
                             <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
-                                        <h4 class="text-sm font-prompt font-bold text-[#0f294a] flex items-center gap-2">
+                                        <h4 class="text-sm font-prompt font-bold text-[#1e3a8a] flex items-center gap-2">
                                             <i class="fa-solid fa-people-arrows text-indigo-600"></i>
                                             จับคู่ที่นั่งเดินทาง &amp; คู่ห้องพัก / ที่นอน (ไม่บังคับ — เว้นว่างได้หากให้สหกรณ์ฯ จัดให้)
                                         </h4>
@@ -651,9 +645,9 @@
                                             <i class="fa-solid fa-chair text-sky-600 mr-1"></i> เลขสมาชิกคู่ที่นั่งเดินทาง
                                         </label>
                                         <div class="flex gap-2">
-                                            <input type="text" id="field-seatPartnerId" placeholder="เช่น 002104 (เว้นว่างได้)"
+                                            <input type="text" id="field-seatPartnerId" placeholder="เช่น xxx (เว้นว่างได้)"
                                                 oninput="lookupPartnerInForm('seat')"
-                                                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm outline-none focus:border-[#0f294a]">
+                                                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm outline-none focus:border-[#1e3a8a]">
                                             <button type="button" onclick="lookupPartnerInForm('seat')" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-prompt font-medium whitespace-nowrap">
                                                 ตรวจสอบชื่อ
                                             </button>
@@ -675,9 +669,9 @@
                                             </button>
                                         </div>
                                         <div class="flex gap-2">
-                                            <input type="text" id="field-roomPartnerId" placeholder="เช่น 002104 (เว้นว่างได้)"
+                                            <input type="text" id="field-roomPartnerId" placeholder="เช่น xxx (เว้นว่างได้)"
                                                 oninput="lookupPartnerInForm('room')"
-                                                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm outline-none focus:border-[#0f294a]">
+                                                class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm outline-none focus:border-[#1e3a8a]">
                                             <button type="button" onclick="lookupPartnerInForm('room')" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-prompt font-medium whitespace-nowrap">
                                                 ตรวจสอบชื่อ
                                             </button>
@@ -692,7 +686,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block text-xs font-medium text-slate-700 mb-1">ความต้องการเตียงนอน / ห้องพัก</label>
-                                        <select id="field-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#0f294a]">
+                                        <select id="field-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#1e3a8a]">
                                             <option value="ไม่ระบุ / ตามที่สหกรณ์จัดให้">ไม่ระบุ / ตามที่สหกรณ์จัดให้</option>
                                             <option value="เตียงคู่ (Twin - 2 เตียงแยก)">เตียงคู่ (Twin - 2 เตียงแยก)</option>
                                             <option value="เตียงเดี่ยว (Double - 1 เตียงใหญ่)">เตียงเดี่ยว (Double - 1 เตียงใหญ่)</option>
@@ -701,7 +695,7 @@
                                     <div>
                                         <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
                                         <input type="text" id="field-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
-                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#0f294a]">
+                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#1e3a8a]">
                                     </div>
                                 </div>
                             </div>
@@ -709,19 +703,19 @@
 
                         <!-- Section 3: Agreement Terms & Electronic Signature -->
                         <div id="agreement-terms-section" class="space-y-4">
-                            <h3 class="text-sm sm:text-base font-bold text-[#0f294a] border-l-4 border-amber-500 pl-3">
+                            <h3 class="text-sm sm:text-base font-bold text-[#1e3a8a] border-l-4 border-amber-500 pl-3">
                                 ส่วนที่ 3 : ข้อตกลงแนบท้ายและการลงลายมือชื่ออิเล็กทรอนิกส์
                             </h3>
 
                             <!-- Terms Box (Confirm Mode) -->
                             <div id="terms-confirm-box" class="bg-amber-50/60 border border-amber-200 rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-800 space-y-2.5 leading-relaxed">
-                                <p class="font-semibold text-[#0f294a]">
+                                <p class="font-semibold text-[#1e3a8a]">
                                     บันทึกข้อตกลงแนบท้าย โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐ (ระหว่างวันที่ ๘ ถึง ๑๕ มกราคม ๒๕๗๐ ณ สหกรณ์ออมทรัพย์สาธารณสุขลำพูน จำกัด)
                                 </p>
                                 <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
                                     <li>สมาชิกสหกรณ์จะดูแลทรัพย์สินของตนเอง หากเกิดสูญหายหรือเสียหาย สหกรณ์ฯ จะไม่รับผิดชอบ</li>
                                     <li>สมาชิกสหกรณ์ที่มีโรคประจำตัวควรจัดเตรียมยาที่ใช้เป็นประจำไว้ด้วยตนเอง ในกรณีที่อาจต้องเข้ารักษาตัวในสถานที่อื่น เช่น สถานพยาบาล สหกรณ์มีความจำเป็นที่จะต้องให้สมาชิกดูแลตนเอง และสหกรณ์จะดำเนินโครงการให้เสร็จสิ้นตามกำหนด</li>
-                                    <li>สมาชิกสหกรณ์ฯ ที่ยืนยันสิทธิในการเข้าร่วมโครงการภายในวันที่ <span id="form-rule-confirm-date" class="font-semibold text-[#0f294a] underline decoration-dotted">20 ธันวาคม 2569</span> หากภายหลังไม่เข้าร่วมโครงการตามวันเวลาดังกล่าว โดยไม่แจ้งภายใน <span id="form-rule-cancel-date" class="font-semibold text-[#0f294a] underline decoration-dotted">25 ธันวาคม 2569</span> ถือเสมือนว่าสมาชิกได้ใช้สิทธิในครั้งนี้แล้ว</li>
+                                    <li>สมาชิกสหกรณ์ฯ ที่ยืนยันสิทธิในการเข้าร่วมโครงการภายในวันที่ <span id="form-rule-confirm-date" class="font-semibold text-[#1e3a8a] underline decoration-dotted">20 ธันวาคม 2569</span> หากภายหลังไม่เข้าร่วมโครงการตามวันเวลาดังกล่าว โดยไม่แจ้งภายใน <span id="form-rule-cancel-date" class="font-semibold text-[#1e3a8a] underline decoration-dotted">25 ธันวาคม 2569</span> ถือเสมือนว่าสมาชิกได้ใช้สิทธิในครั้งนี้แล้ว</li>
                                     <li>การเข้าร่วมโครงการศึกษาดูงานนี้เป็นความสมัครใจของข้าพเจ้าเอง หากมีความจำเป็นต้องปรับเปลี่ยนกำหนดการในกรณีที่ไม่คาดคิดหรือภัยธรรมชาติ ให้ยึดตามมติคณะกรรมการดำเนินการเป็นที่สิ้นสุด</li>
                                 </ol>
                                 <label class="flex items-start gap-2.5 pt-2 border-t border-amber-200/80 cursor-pointer select-none">
@@ -802,7 +796,7 @@
                                             </div>
                                             <div class="text-xs font-medium text-slate-700">อัปโหลดรูปถ่ายหน้าบัตรประชาชน</div>
                                             <p class="text-[11px] text-slate-400">ระบบจะขีดเส้นคร่อม ข้อความรับรอง และลายเซ็นให้โดยอัตโนมัติ</p>
-                                            <button type="button" onclick="document.getElementById('field-idCardFile').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#0f294a] text-xs font-prompt font-medium text-slate-700 shadow-sm transition">
+                                            <button type="button" onclick="document.getElementById('field-idCardFile').click()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 hover:border-[#1e3a8a] text-xs font-prompt font-medium text-slate-700 shadow-sm transition">
                                                 <i class="fa-solid fa-upload mr-1"></i> เลือกไฟล์ภาพ / ถ่ายรูป
                                             </button>
                                         </div>
@@ -840,7 +834,7 @@
                                 <i class="fa-solid fa-shield text-emerald-600 mr-1"></i>
                                 เมื่อกดบันทึกแล้ว ข้อมูลจะถูกล็อกเพื่อความปลอดภัย หากต้องแก้ไขภายหลังกรุณาติดต่อเจ้าหน้าที่
                             </p>
-                            <button type="submit" id="btn-submit-form" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#0f294a] to-[#0f5132] hover:opacity-95 text-white font-prompt font-semibold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
+                            <button type="submit" id="btn-submit-form" class="w-full sm:w-auto px-7 py-3 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:opacity-95 text-white font-prompt font-semibold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 <span id="btn-submit-text">บันทึกยืนยันสิทธิและเปิดดูเอกสาร A4</span>
                             </button>
@@ -854,7 +848,7 @@
         <!-- ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ==================== -->
         <section id="tab-status" class="tab-content hidden space-y-6">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-gradient-to-r from-[#0f294a] to-[#174073] px-5 sm:px-6 py-5 text-white">
+                <div class="bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] px-5 sm:px-6 py-5 text-white">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold font-prompt flex items-center gap-2">
@@ -879,12 +873,12 @@
                             </label>
                             <div class="relative">
                                 <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
-                                <input type="text" id="status-check-memberId" required placeholder="กรอกเลขทะเบียนสมาชิก เช่น 55, 01486 หรือ 00061"
-                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm sm:text-base font-mono">
+                                <input type="text" id="status-check-memberId" required placeholder="กรอกเลขทะเบียนสมาชิก เช่น xxx"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm sm:text-base font-mono">
                             </div>
                         </div>
                         <div class="md:col-span-4 flex gap-2">
-                            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                                 <span>ตรวจสอบสถานะ</span>
                             </button>
@@ -922,13 +916,16 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                     <div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <h2 class="text-lg font-bold text-[#0f294a] flex items-center gap-2">
+                            <h2 class="text-lg font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
                                 ประกาศรายชื่อผู้มีสิทธิและสถานะการยืนยันสิทธิ
                             </h2>
                             <span id="roster-access-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800">
                                 เปิดสาธารณะ
                             </span>
+                            <button type="button" id="btn-toggle-admin-roster-view" onclick="toggleAdminRosterBypass()" class="hidden px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-blue-100 hover:bg-blue-200 text-[#1e3a8a] border border-blue-200 transition">
+                                <i class="fa-solid fa-eye mr-1"></i> ดูแบบเต็ม (สิทธิ์เจ้าหน้าที่)
+                            </button>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
                             แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • การเปิดดู/พิมพ์เอกสาร A4 รายบุคคลต้องยืนยันตัวตนด้วยเลขสมาชิกและเลข ปชช. 13 หลัก
@@ -937,9 +934,9 @@
 
                     <div id="roster-toolbar-controls" class="flex flex-col sm:flex-row gap-2.5">
                         <input type="text" id="list-search-input" oninput="renderMemberTable()" placeholder="ค้นหาชื่อ-สกุล หรือสังกัด..."
-                            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
+                            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
                         <select id="list-status-filter" onchange="renderMemberTable()"
-                            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#0f294a] outline-none">
+                            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#1e3a8a] outline-none">
                             <option value="all">แสดงทั้งหมด</option>
                             <option value="confirmed">ยืนยันสิทธิแล้ว</option>
                             <option value="pending">รอดำเนินการ (ตัวจริง)</option>
@@ -960,14 +957,17 @@
                         <i class="fa-solid fa-user-lock"></i>
                     </div>
                     <div class="max-w-lg mx-auto space-y-1.5">
-                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#0f294a]">สงวนสิทธิ์การดูรายชื่อรวมเฉพาะเจ้าหน้าที่สหกรณ์ฯ</h3>
+                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#1e3a8a]">สงวนสิทธิ์การดูรายชื่อรวมเฉพาะเจ้าหน้าที่สหกรณ์ฯ</h3>
                         <p class="text-xs sm:text-sm text-slate-600">
                             เพื่อคุ้มครองข้อมูลส่วนบุคคล (PDPA) สหกรณ์ฯ ปิดการแสดงตารางรายชื่อรวมต่อสาธารณะ ท่านสามารถตรวจสอบสถานะการยืนยันสิทธิเฉพาะของตนเองได้ในระบบตรวจสอบสถานะ
                         </p>
                     </div>
                     <div class="flex flex-wrap justify-center gap-2.5 pt-1">
-                        <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
+                        <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass-chart"></i> ตรวจสอบสถานะเฉพาะของฉัน
+                        </button>
+                        <button type="button" id="btn-admin-bypass-gate-1" onclick="toggleAdminRosterBypass()" class="hidden px-4 py-2.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-[#1e3a8a] font-prompt font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield"></i> เปิดดูรายชื่อด้วยสิทธิ์เจ้าหน้าที่
                         </button>
                     </div>
                 </div>
@@ -978,21 +978,26 @@
                         <i class="fa-solid fa-lock"></i>
                     </div>
                     <div>
-                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#0f294a]">กรุณากรอกรหัสผ่านเพื่อเข้าดูประกาศรายชื่อ</h3>
+                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#1e3a8a]">กรุณากรอกรหัสผ่านเพื่อเข้าดูประกาศรายชื่อ</h3>
                         <p class="text-xs sm:text-sm text-slate-500 mt-1">
                             เจ้าหน้าที่สหกรณ์ฯ กำหนดให้ต้องใช้รหัสผ่านในการเข้าถึงข้อมูลรายชื่อรวม
                         </p>
                     </div>
                     <form onsubmit="unlockRosterWithPasscode(event)" class="space-y-3 text-left">
                         <input type="password" id="roster-passcode-input" required placeholder="กรอกรหัสผ่านเข้าดูรายชื่อ"
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] outline-none text-sm font-mono text-center">
-                        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition">
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] outline-none text-sm font-mono text-center">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition">
                             <i class="fa-solid fa-unlock mr-1.5"></i> ยืนยันรหัสผ่านและเปิดดูรายชื่อ
                         </button>
                     </form>
                     <button type="button" onclick="switchTab('status')" class="text-xs text-sky-700 hover:underline font-prompt">
                         หรือไปตรวจสอบสถานะเฉพาะของตนเองโดยไม่ต้องใช้รหัสดูรายชื่อ →
                     </button>
+                    <div>
+                        <button type="button" id="btn-admin-bypass-gate-2" onclick="toggleAdminRosterBypass()" class="hidden px-4 py-2 rounded-xl bg-blue-100 hover:bg-blue-200 text-[#1e3a8a] font-prompt font-semibold text-xs transition">
+                            <i class="fa-solid fa-user-shield mr-1"></i> เปิดดูรายชื่อด้วยสิทธิ์เจ้าหน้าที่
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Responsive Table -->
@@ -1023,10 +1028,10 @@
             <!-- Admin Login Gate -->
             <div id="admin-login-gate" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-5">
                 <div class="text-center space-y-2">
-                    <div class="w-14 h-14 rounded-2xl bg-[#0f294a] text-white mx-auto flex items-center justify-center shadow-md">
-                        <i class="fa-solid fa-user-shield text-2xl"></i>
+                    <div class="w-16 h-16 rounded-full bg-white border-2 border-blue-200 p-1 mx-auto flex items-center justify-center shadow-md overflow-hidden">
+                        <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-full h-full object-contain">
                     </div>
-                    <h2 class="text-lg font-bold text-[#0f294a]">เข้าสู่ระบบเจ้าหน้าที่สหกรณ์ฯ</h2>
+                    <h2 class="text-lg font-bold text-[#1e3a8a]">เข้าสู่ระบบเจ้าหน้าที่สหกรณ์ฯ</h2>
                     <p class="text-xs text-slate-500">
                         กรุณากรอกเลขที่สมาชิกและรหัสผ่านผู้ดูแลระบบ เพื่อบริหารจัดการรายชื่อ อนุมัติเรียกลำดับสำรอง กำหนดสิทธิการเข้าถึง และลงนามรับรองเอกสาร
                     </p>
@@ -1037,7 +1042,7 @@
                         <div class="relative">
                             <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
                             <input type="text" id="admin-memberId-input" required autocomplete="username" placeholder="กรอกเลขที่สมาชิกผู้ดูแล..."
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm font-mono">
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm font-mono">
                         </div>
                     </div>
                     <div>
@@ -1045,10 +1050,10 @@
                         <div class="relative">
                             <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
                             <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="กรอกรหัสผ่านผู้ดูแลระบบ..."
-                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm">
                         </div>
                     </div>
-                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition shadow-sm">
+                    <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition shadow-sm">
                         <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบผู้ดูแล
                     </button>
                 </form>
@@ -1061,7 +1066,7 @@
             <!-- Admin Authenticated Content -->
             <div id="admin-dashboard-content" class="hidden space-y-6">
                 <!-- Admin Top Bar -->
-                <div class="bg-[#0f294a] text-white rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+                <div class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] text-white rounded-2xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 shadow-sm">
                     <div class="flex items-center gap-3">
                         <div class="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center">
                             <i class="fa-solid fa-user-tie text-lg text-emerald-300"></i>
@@ -1080,7 +1085,7 @@
                 <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-sm">
                         <div class="text-xs font-prompt text-slate-500">ตัวจริงปัจจุบัน / โควตา</div>
-                        <div class="text-2xl font-bold font-prompt text-[#0f294a] mt-1">
+                        <div class="text-2xl font-bold font-prompt text-[#1e3a8a] mt-1">
                             <span id="stat-active-primary">0</span> <span class="text-sm font-normal text-slate-400">/ <span id="stat-quota">0</span></span>
                         </div>
                     </div>
@@ -1108,7 +1113,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-amber-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-bell text-amber-500"></i>
                                 ศูนย์แจ้งเตือนสละสิทธิ / พ้นกำหนดเวลา &amp; อนุมัติเรียกลำดับสำรองถัดไป (กึ่งอัตโนมัติ)
                             </h3>
@@ -1140,7 +1145,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-clock text-emerald-600"></i>
                                 กำหนดระยะเวลาเปิด-ปิดการยืนยันสิทธิ โควตา และเวลาสำหรับสำรองที่ถูกเรียก
                             </h3>
@@ -1199,7 +1204,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-indigo-200 p-5 sm:p-6 space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-link text-indigo-600"></i>
                                 ศูนย์สร้างลิงก์ยืนยันสิทธิ / ลิงก์ตรวจสอบสถานะ &amp; กำหนดสิทธิการเข้าถึงข้อมูลรายชื่อ
                             </h3>
@@ -1303,7 +1308,7 @@
 
                         <!-- Right: Roster Access Control & Confirm Link Security -->
                         <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
-                            <div class="font-prompt font-bold text-sm text-[#0f294a] flex items-center gap-1.5">
+                            <div class="font-prompt font-bold text-sm text-[#1e3a8a] flex items-center gap-1.5">
                                 <i class="fa-solid fa-shield-halved text-emerald-600"></i>
                                 กำหนดสิทธิการเข้าถึงข้อมูลรายชื่อ &amp; ลิงก์ยืนยันสิทธิ
                             </div>
@@ -1312,7 +1317,7 @@
                                 <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
                                     ระดับการเข้าถึงหน้าประกาศรายชื่อผู้มีสิทธิ :
                                 </label>
-                                <select id="setting-roster-access-mode" onchange="toggleAccessSettingSubfields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#0f294a] outline-none">
+                                <select id="setting-roster-access-mode" onchange="toggleAccessSettingSubfields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#1e3a8a] outline-none">
                                     <option value="public">1. เปิดสาธารณะ (แสดงชื่อ-สกุลเต็มทั้งหมด)</option>
                                     <option value="masked">2. เปิดสาธารณะแบบปกปิดชื่อบางส่วน (PDPA Masking)</option>
                                     <option value="passcode">3. ต้องกรอกรหัสผ่านก่อนเข้าดูรายชื่อรวม</option>
@@ -1328,12 +1333,12 @@
                                     ตั้งรหัสผ่านเข้าดูรายชื่อ (กรณีเลือกโหมดที่ 3) :
                                 </label>
                                 <input type="text" id="setting-roster-passcode" placeholder="เช่น coop2570 (เว้นว่างหากใช้รหัสเดิม)"
-                                    class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-mono focus:border-[#0f294a] outline-none">
+                                    class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-mono focus:border-[#1e3a8a] outline-none">
                                 <p id="setting-roster-passcode-status" class="text-[11px] text-amber-700"></p>
                             </div>
 
                             <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
-                                <input type="checkbox" id="setting-allow-public-roster-print" class="mt-0.5 w-4 h-4 accent-[#0f294a]">
+                                <input type="checkbox" id="setting-allow-public-roster-print" class="mt-0.5 w-4 h-4 accent-[#1e3a8a]">
                                 <span class="text-xs text-slate-700">
                                     <strong>อนุญาตให้สาธารณะกดพิมพ์ประกาศรายชื่อ (A4)</strong>
                                     <span class="block text-[11px] text-slate-500">หากไม่ติ๊ก ปุ่มพิมพ์ประกาศรายชื่อจะแสดงเฉพาะเมื่อเจ้าหน้าที่เข้าสู่ระบบแล้ว</span>
@@ -1361,7 +1366,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" onclick="saveAccessAndLinkSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                            <button type="button" onclick="saveAccessAndLinkSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 <span>บันทึกสิทธิการเข้าถึงและการตั้งค่าลิงก์</span>
                             </button>
@@ -1373,7 +1378,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-users-gear text-sky-600"></i>
                                 บริหารจัดการรายชื่อสมาชิก นำเข้า/ส่งออก &amp; คิวสำรอง
                             </h3>
@@ -1393,6 +1398,10 @@
                                 <span>นำเข้า CSV</span>
                                 <input type="file" id="csv-import-input" accept=".csv,text/csv" class="hidden" onchange="handleCsvImport(event)">
                             </label>
+                            <button type="button" onclick="openRosterPrintModal()" class="px-3.5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-print"></i>
+                                <span>พิมพ์ประกาศ A4</span>
+                            </button>
                             <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-medium text-xs shadow-sm transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-file-excel"></i>
                                 <span>ส่งออก CSV</span>
@@ -1418,33 +1427,33 @@
                                 <div id="next-waitlist-info" class="text-sm font-bold text-slate-900 mt-0.5">กำลังโหลดข้อมูล...</div>
                             </div>
                         </div>
-                        <button type="button" onclick="promoteNextWaitlist()" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt text-xs font-medium transition whitespace-nowrap">
+                        <button type="button" onclick="promoteNextWaitlist()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-xs font-medium transition whitespace-nowrap">
                             <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i> อนุมัติเรียกสิทธิทันที
                         </button>
                     </div>
 
                     <!-- Add New Member Form -->
                     <form onsubmit="addNewMemberFromAdmin(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-                        <div class="text-xs font-prompt font-bold text-[#0f294a] flex items-center gap-1.5">
+                        <div class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
                             <i class="fa-solid fa-user-plus text-emerald-600"></i> เพิ่มรายชื่อสมาชิกใหม่ (ต้องระบุเลขสมาชิกและเลข ปชช. 13 หลัก เพื่อให้สมาชิกใช้ยืนยันตัวตนได้)
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
-                            <select id="admin-add-tier" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#0f294a] outline-none font-prompt">
+                            <select id="admin-add-tier" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#1e3a8a] outline-none font-prompt">
                                 <option value="primary">ผู้มีสิทธิตัวจริง</option>
                                 <option value="waitlist">รายชื่อสำรอง</option>
                             </select>
-                            <input type="text" id="admin-add-memberId" required placeholder="เลขสมาชิก (เช่น 003100)" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#0f294a] outline-none">
-                            <input type="text" id="admin-add-fullName" required placeholder="คำนำหน้า ชื่อ - นามสกุล" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
-                            <input type="text" id="admin-add-nationalId" required maxlength="17" placeholder="เลข ปชช. 13 หลัก" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#0f294a] outline-none">
+                            <input type="text" id="admin-add-memberId" required placeholder="เลขสมาชิก (เช่น xxx)" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-fullName" required placeholder="คำนำหน้า ชื่อ - นามสกุล" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-nationalId" required maxlength="17" placeholder="เลข ปชช. 13 หลัก" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#1e3a8a] outline-none">
                             <div class="lg:col-span-4 grid grid-cols-3 gap-1.5">
-                                <select id="admin-add-birthDay" title="วันเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#0f294a]"></select>
-                                <select id="admin-add-birthMonth" title="เดือนเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#0f294a]"></select>
-                                <select id="admin-add-birthYear" title="ปีเกิด พ.ศ. (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#0f294a]"></select>
+                                <select id="admin-add-birthDay" title="วันเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#1e3a8a]"></select>
+                                <select id="admin-add-birthMonth" title="เดือนเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#1e3a8a]"></select>
+                                <select id="admin-add-birthYear" title="ปีเกิด พ.ศ. (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#1e3a8a]"></select>
                             </div>
-                            <input type="text" id="admin-add-affiliation" required placeholder="สังกัดหน่วยงาน" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
-                            <input type="tel" id="admin-add-phone" placeholder="เบอร์โทรศัพท์ (ถ้ามี)" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
-                            <input type="text" id="admin-add-address" placeholder="ที่อยู่ (เช่น 55/1 ม.1 ต.พิมาน อ.เมืองสตูล จ.สตูล)" class="lg:col-span-10 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
-                            <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#163a66] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-1.5">
+                            <input type="text" id="admin-add-affiliation" required placeholder="สังกัดหน่วยงาน" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <input type="tel" id="admin-add-phone" placeholder="เบอร์โทรศัพท์ (ถ้ามี)" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-address" placeholder="ที่อยู่ (เช่น 55/1 ม.1 ต.พิมาน อ.เมืองสตูล จ.สตูล)" class="lg:col-span-10 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> เพิ่มรายชื่อ
                             </button>
                         </div>
@@ -1455,7 +1464,7 @@
                         <div class="text-xs font-prompt text-slate-500" id="admin-roster-summary">แสดงทั้งหมด 0 รายการ</div>
                         <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                             <input type="text" id="admin-search-input" oninput="renderAdminRosterTable()" placeholder="ค้นหาชื่อ, เลขสมาชิก, สังกัด..."
-                                class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#0f294a] outline-none">
+                                class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#1e3a8a] outline-none">
                             <select id="admin-tier-filter" onchange="renderAdminRosterTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none">
                                 <option value="all">ทุกกลุ่มและสถานะ</option>
                                 <option value="primary">เฉพาะตัวจริง</option>
@@ -1492,7 +1501,7 @@
                 <div class="bg-white rounded-2xl shadow-sm border border-indigo-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-people-arrows text-indigo-600"></i>
                                 สรุปการจับคู่ที่นั่งเดินทาง &amp; ห้องพัก (ที่นอน) ของผู้มีสิทธิ
                             </h3>
@@ -1510,7 +1519,7 @@
 
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div class="rounded-2xl border border-slate-200 overflow-hidden">
-                            <div class="bg-sky-50 px-4 py-2.5 border-b border-slate-200 font-prompt font-bold text-xs sm:text-sm text-[#0f294a] flex items-center gap-2">
+                            <div class="bg-sky-50 px-4 py-2.5 border-b border-slate-200 font-prompt font-bold text-xs sm:text-sm text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-chair text-sky-600"></i> รายการจับคู่ที่นั่งเดินทาง
                             </div>
                             <div id="admin-seat-pairing-list" class="p-3.5 space-y-2 max-h-72 overflow-y-auto text-xs">
@@ -1519,7 +1528,7 @@
                         </div>
 
                         <div class="rounded-2xl border border-slate-200 overflow-hidden">
-                            <div class="bg-indigo-50 px-4 py-2.5 border-b border-slate-200 font-prompt font-bold text-xs sm:text-sm text-[#0f294a] flex items-center gap-2">
+                            <div class="bg-indigo-50 px-4 py-2.5 border-b border-slate-200 font-prompt font-bold text-xs sm:text-sm text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-bed text-indigo-600"></i> รายการจับคู่ห้องพัก (ที่นอน)
                             </div>
                             <div id="admin-room-pairing-list" class="p-3.5 space-y-2 max-h-72 overflow-y-auto text-xs">
@@ -1531,7 +1540,7 @@
 
                 <!-- 3. Agreement Document Settings, Officer E-Signature & Admin Password -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
-                    <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2 border-b border-slate-100 pb-3">
+                    <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2 border-b border-slate-100 pb-3">
                         <i class="fa-solid fa-sliders text-emerald-600"></i>
                         ตั้งค่าข้อความในบันทึกข้อตกลง ลายเซ็นเจ้าหน้าที่ และรหัสผ่านผู้ดูแลระบบ
                     </h3>
@@ -1555,7 +1564,7 @@
                             <input type="text" id="setting-officer-name" value="นางสาวนูรีซัน บินสะมะแอ" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
                         </div>
                         <div class="flex items-end">
-                            <button type="button" onclick="saveProjectSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-2">
+                            <button type="button" onclick="saveProjectSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i>
                                 <span>บันทึกการตั้งค่าเอกสารและลายเซ็น</span>
                             </button>
@@ -1564,7 +1573,7 @@
                         <!-- Officer Electronic Signature Pad -->
                         <div class="sm:col-span-2 pt-3 border-t border-slate-200 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <label class="text-xs sm:text-sm font-prompt font-semibold text-[#0f294a]">
+                                <label class="text-xs sm:text-sm font-prompt font-semibold text-[#1e3a8a]">
                                     <i class="fa-solid fa-signature text-emerald-700 mr-1.5"></i>ลายเซ็นอิเล็กทรอนิกส์ของเจ้าหน้าที่สหกรณ์ฯ
                                 </label>
                                 <div class="flex items-center gap-2">
@@ -1592,7 +1601,7 @@
                                 <i class="fa-solid fa-key text-amber-600 mr-1"></i> เปลี่ยนรหัสผ่านเจ้าหน้าที่สหกรณ์ฯ
                             </div>
                             <div class="flex flex-col sm:flex-row gap-2 max-w-lg">
-                                <input type="password" id="setting-new-admin-pass" placeholder="กำหนดรหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#0f294a]">
+                                <input type="password" id="setting-new-admin-pass" placeholder="กำหนดรหัสผ่านใหม่ (อย่างน้อย 6 ตัวอักษร)" class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#1e3a8a]">
                                 <button type="button" onclick="changeAdminPassword()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-prompt text-xs font-semibold transition">
                                     เปลี่ยนรหัสผ่าน
                                 </button>
@@ -1601,11 +1610,57 @@
                     </div>
                 </div>
 
+                <!-- 3.2 Announcement Popup Notification Settings -->
+                <div class="bg-white rounded-2xl shadow-sm border border-blue-200 p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-blue-100">
+                        <div>
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
+                                <i class="fa-solid fa-bell text-blue-600"></i>
+                                ตั้งค่าหน้าต่าง Popup แจ้งเตือนสมาชิกเมื่อเปิดหน้าเว็บ
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                ปรับข้อความประกาศสำคัญ ช่องทางติดต่อ หรือเปิด-ปิด Popup แจ้งเตือนอัตโนมัติ (ซิงก์ทันทีทุกเครื่องผ่าน Cloud Firestore)
+                            </p>
+                        </div>
+                        <button type="button" onclick="openAnnouncementPopup(true)" class="self-start sm:self-auto px-3.5 py-1.5 rounded-xl bg-blue-100 hover:bg-blue-200 text-blue-900 font-prompt text-xs font-semibold transition flex items-center gap-1.5">
+                            <i class="fa-regular fa-eye"></i> ดูตัวอย่าง Popup
+                        </button>
+                    </div>
+
+                    <div class="space-y-3">
+                        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-blue-50/60 border border-blue-200 cursor-pointer">
+                            <input type="checkbox" id="setting-popup-enabled" class="w-4 h-4 accent-[#1e3a8a]">
+                            <span class="text-xs sm:text-sm font-prompt font-semibold text-blue-950">
+                                เปิดแสดงหน้าต่าง Popup ประกาศแจ้งเตือนอัตโนมัติเมื่อสมาชิกเปิดหน้าเว็บ
+                            </span>
+                        </label>
+
+                        <div class="grid grid-cols-1 gap-3">
+                            <div>
+                                <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">หัวข้อประกาศบน Popup :</label>
+                                <input type="text" id="setting-popup-title" placeholder="ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">ข้อความแจ้งเตือนเพิ่มเติม / หมายเหตุ / เบอร์ติดต่อเจ้าหน้าที่ :</label>
+                                <textarea id="setting-popup-message" rows="3" placeholder="เช่น กรุณายืนยันสิทธิภายในวันและเวลาที่กำหนด หากมีข้อสงสัยติดต่อฝ่ายจัดการ สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด"
+                                    class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex justify-end">
+                            <button type="button" onclick="savePopupSettings()" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-floppy-disk"></i> บันทึกการตั้งค่า Popup แจ้งเตือน
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 3.5 Firebase Cloud Database Connection Panel -->
                 <div class="bg-white rounded-2xl shadow-sm border border-sky-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-fire text-amber-500"></i>
                                 เชื่อมต่อฐานข้อมูลออนไลน์ Firebase Firestore (console.firebase.google.com)
                             </h3>
@@ -1631,10 +1686,10 @@
   messagingSenderId: "123456789",
   appId: "1:123456789:web:abcdef"
 };'
-                                class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50 focus:bg-white focus:border-[#0f294a] outline-none"></textarea>
+                                class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50 focus:bg-white focus:border-[#1e3a8a] outline-none"></textarea>
 
                             <div class="flex flex-wrap gap-2">
-                                <button type="button" onclick="connectFirebaseFromAdmin()" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
+                                <button type="button" onclick="connectFirebaseFromAdmin()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
                                     <i class="fa-solid fa-plug"></i> เชื่อมต่อและบันทึก Firebase
                                 </button>
                                 <button type="button" id="btn-sync-to-firebase" onclick="promptSyncRosterToFirebase()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
@@ -1650,7 +1705,7 @@
                         </div>
 
                         <div class="lg:col-span-5 p-4 rounded-2xl bg-sky-50/70 border border-sky-200 text-xs text-slate-700 space-y-2 leading-relaxed">
-                            <div class="font-prompt font-bold text-[#0f294a] flex items-center gap-1.5">
+                            <div class="font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
                                 <i class="fa-solid fa-circle-info text-sky-600"></i> ขั้นตอนตั้งค่าที่ console.firebase.google.com
                             </div>
                             <ol class="list-decimal list-inside space-y-1">
@@ -1667,7 +1722,7 @@
                 <!-- 4. Audit Log -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                        <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                             <i class="fa-solid fa-list-check text-slate-600"></i>
                             ประวัติการดำเนินการและเรียกคิวสำรอง (Audit Log)
                         </h3>
@@ -1691,7 +1746,7 @@
                         <i class="fa-solid fa-file-pdf"></i>
                     </span>
                     <div>
-                        <div class="font-prompt font-bold text-sm text-[#0f294a]">แบบฟอร์มบันทึกข้อตกลงและสำเนาบัตรประชาชน (A4)</div>
+                        <div class="font-prompt font-bold text-sm text-[#1e3a8a]">แบบฟอร์มบันทึกข้อตกลงและสำเนาบัตรประชาชน (A4)</div>
                         <div class="text-[11px] text-slate-500">หน้าที่ 1: บันทึกข้อตกลงแนบท้ายฯ • หน้าที่ 2: สำเนาบัตรประชาชนรับรองอิเล็กทรอนิกส์</div>
                     </div>
                 </div>
@@ -1700,7 +1755,7 @@
                         <i class="fa-solid fa-signature"></i>
                         <span id="btn-officer-verify-text">เจ้าหน้าที่วางลายเซ็นรับรอง</span>
                     </button>
-                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#183d6b] text-white font-prompt text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5">
+                    <button type="button" onclick="window.print()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-xs sm:text-sm font-medium shadow-sm transition flex items-center gap-1.5">
                         <i class="fa-solid fa-print"></i>
                         <span>พิมพ์ / บันทึก PDF</span>
                     </button>
@@ -1717,20 +1772,7 @@
                     <div>
                         <!-- Header Logo + Title -->
                         <div class="flex flex-col items-center text-center mb-3">
-                            <svg viewBox="0 0 140 140" class="w-20 h-20 mb-1.5">
-                                <circle cx="70" cy="70" r="65" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <circle cx="70" cy="70" r="53" fill="none" stroke="#111827" stroke-width="1.2"/>
-                                <path d="M70 32 L70 96 M62 38 L78 38 M64 50 L76 50" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-                                <path d="M70 29 C64 22, 76 17, 70 12 C77 18, 76 24, 70 29 Z" fill="#111827"/>
-                                <path d="M67 40 C48 33, 33 40, 26 52 C38 51, 50 51, 65 48" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M73 40 C92 33, 107 40, 114 52 C102 51, 90 51, 75 48" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M70 90 C53 85, 53 71, 70 66 C85 61, 85 49, 70 45" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M70 90 C87 85, 87 71, 70 66 C55 61, 55 49, 70 45" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path id="doc-crest-arc" d="M 22,72 A 48,48 0 0,0 118,72" fill="none"/>
-                                <text font-size="9.5" font-weight="bold" fill="#111827">
-                                    <textPath href="#doc-crest-arc" startOffset="50%" text-anchor="middle">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</textPath>
-                                </text>
-                            </svg>
+                            <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-20 h-20 object-contain mb-1.5">
                             <div class="font-bold text-[17px] leading-snug">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
                             <div class="font-bold text-[16px] leading-snug">บันทึกข้อตกลงแนบท้าย</div>
                             <div class="font-bold text-[15.5px] leading-snug">โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐</div>
@@ -1909,7 +1951,7 @@
     <div id="verify-doc-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 no-print">
         <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-prompt font-bold text-base text-[#0f294a] flex items-center gap-2">
+                <h3 class="font-prompt font-bold text-base text-[#1e3a8a] flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-emerald-600"></i>
                     ยืนยันตัวตนเพื่อเปิดเอกสาร A4
                 </h3>
@@ -1924,15 +1966,15 @@
                 <input type="hidden" id="verify-doc-target-id">
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">เลขทะเบียนสมาชิก</label>
-                    <input type="text" id="verify-doc-memberId" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:border-[#0f294a]">
+                    <input type="text" id="verify-doc-memberId" required class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:border-[#1e3a8a]">
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-slate-700 mb-1">เลขประจำตัวประชาชน 13 หลัก</label>
-                    <input type="text" id="verify-doc-nationalId" required maxlength="17" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:border-[#0f294a]">
+                    <input type="text" id="verify-doc-nationalId" required maxlength="17" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono outline-none focus:border-[#1e3a8a]">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeVerifyDocModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-xs font-prompt">ยกเลิก</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white text-xs font-prompt font-semibold">ยืนยันและเปิดเอกสาร</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt font-semibold">ยืนยันและเปิดเอกสาร</button>
                 </div>
             </form>
         </div>
@@ -1942,7 +1984,7 @@
     <div id="admin-edit-modal" class="fixed inset-0 z-[70] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto no-print">
         <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 space-y-4 my-8">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 class="font-prompt font-bold text-base text-[#0f294a] flex items-center gap-2">
+                <h3 class="font-prompt font-bold text-base text-[#1e3a8a] flex items-center gap-2">
                     <i class="fa-solid fa-user-pen text-sky-600"></i>
                     แก้ไขข้อมูลสมาชิกและสิทธิ์การเข้าร่วม (เจ้าหน้าที่)
                 </h3>
@@ -2048,14 +2090,14 @@
                     </div>
                     <div class="sm:col-span-2">
                         <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
-                            <input type="checkbox" id="edit-member-locked" class="w-4 h-4 rounded text-[#0f294a]">
+                            <input type="checkbox" id="edit-member-locked" class="w-4 h-4 rounded text-[#1e3a8a]">
                             <span>ล็อกไม่ให้สมาชิกแก้ไขแบบฟอร์มด้วยตนเอง (ติ๊กออกเพื่อปลดล็อกให้สมาชิกกรอก/แก้ไขใหม่ได้)</span>
                         </label>
                     </div>
                 </div>
                 <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
                     <button type="button" onclick="closeAdminEditModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-xs font-prompt">ยกเลิก</button>
-                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white text-xs font-prompt font-semibold">บันทึกการแก้ไข</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt font-semibold">บันทึกการแก้ไข</button>
                 </div>
             </form>
         </div>
@@ -2091,12 +2133,12 @@
                             <i class="fa-solid fa-bullhorn"></i>
                         </span>
                         <div>
-                            <div class="font-prompt font-bold text-sm sm:text-base text-[#0f294a]">พิมพ์เอกสารประกาศรายชื่อผู้เข้าร่วมโครงการ (A4)</div>
+                            <div class="font-prompt font-bold text-sm sm:text-base text-[#1e3a8a]">พิมพ์เอกสารประกาศรายชื่อผู้เข้าร่วมโครงการ (A4)</div>
                             <div class="text-[11px] text-slate-500">ปรับเลือกกลุ่มรายชื่อและข้อความหัว/ท้ายประกาศได้ก่อนสั่งพิมพ์หรือบันทึกเป็น PDF</div>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
-                        <button type="button" onclick="printRosterAnnouncement()" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                        <button type="button" onclick="printRosterAnnouncement()" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
                             <i class="fa-solid fa-print"></i>
                             <span>พิมพ์ / บันทึก PDF</span>
                         </button>
@@ -2110,7 +2152,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 text-xs">
                     <div class="sm:col-span-5">
                         <label class="block font-prompt font-semibold text-slate-700 mb-1">กลุ่มรายชื่อที่จะพิมพ์ประกาศ</label>
-                        <select id="roster-print-scope" onchange="renderRosterPrintPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:border-[#0f294a]">
+                        <select id="roster-print-scope" onchange="renderRosterPrintPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:border-[#1e3a8a]">
                             <option value="confirmed">เฉพาะผู้ยืนยันสิทธิแล้ว (ผู้เข้าร่วมโครงการ)</option>
                             <option value="primary_active">ผู้มีสิทธิตัวจริงทั้งหมด (ยืนยันแล้ว + รอดำเนินการ)</option>
                             <option value="primary_and_waitlist">ผู้มีสิทธิตัวจริง + รายชื่อสำรองทั้งหมด</option>
@@ -2120,24 +2162,24 @@
                     <div class="sm:col-span-4">
                         <label class="block font-prompt font-semibold text-slate-700 mb-1">ชื่อผู้ลงนามท้ายประกาศ</label>
                         <input type="text" id="roster-print-signer-name" oninput="renderRosterPrintPreview()" placeholder="เช่น ประธานกรรมการ / ผู้จัดการ"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-[#0f294a]">
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-[#1e3a8a]">
                     </div>
                     <div class="sm:col-span-3">
                         <label class="block font-prompt font-semibold text-slate-700 mb-1">ตำแหน่งผู้ลงนาม</label>
                         <input type="text" id="roster-print-signer-title" oninput="renderRosterPrintPreview()" value="ประธานกรรมการดำเนินการ"
-                            class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-[#0f294a]">
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 outline-none focus:border-[#1e3a8a]">
                     </div>
                     <div class="sm:col-span-12 flex flex-wrap items-center gap-4 pt-1 text-slate-700">
                         <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                            <input type="checkbox" id="roster-print-show-status" checked onchange="renderRosterPrintPreview()" class="rounded text-[#0f294a]">
+                            <input type="checkbox" id="roster-print-show-status" checked onchange="renderRosterPrintPreview()" class="rounded text-[#1e3a8a]">
                             <span>แสดงคอลัมน์สถานะ</span>
                         </label>
                         <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                            <input type="checkbox" id="roster-print-mask-id" checked onchange="renderRosterPrintPreview()" class="rounded text-[#0f294a]">
+                            <input type="checkbox" id="roster-print-mask-id" checked onchange="renderRosterPrintPreview()" class="rounded text-[#1e3a8a]">
                             <span>ปิดบังเลขสมาชิกบางส่วนตาม PDPA (เช่น 001***)</span>
                         </label>
                         <label class="flex items-center gap-1.5 cursor-pointer select-none">
-                            <input type="checkbox" id="roster-print-show-sign" checked onchange="renderRosterPrintPreview()" class="rounded text-[#0f294a]">
+                            <input type="checkbox" id="roster-print-show-sign" checked onchange="renderRosterPrintPreview()" class="rounded text-[#1e3a8a]">
                             <span>แสดงส่วนลงนามท้ายประกาศ</span>
                         </label>
                     </div>
@@ -2150,16 +2192,7 @@
                     <div>
                         <!-- Cooperative Emblem + Official Announcement Header -->
                         <div class="flex flex-col items-center text-center mb-4">
-                            <svg viewBox="0 0 140 140" class="w-16 h-16 mb-1.5">
-                                <circle cx="70" cy="70" r="65" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <circle cx="70" cy="70" r="53" fill="none" stroke="#111827" stroke-width="1.2"/>
-                                <path d="M70 32 L70 96 M62 38 L78 38 M64 50 L76 50" stroke="#111827" stroke-width="4" stroke-linecap="round"/>
-                                <path d="M70 29 C64 22, 76 17, 70 12 C77 18, 76 24, 70 29 Z" fill="#111827"/>
-                                <path d="M67 40 C48 33, 33 40, 26 52 C38 51, 50 51, 65 48" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M73 40 C92 33, 107 40, 114 52 C102 51, 90 51, 75 48" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M70 90 C53 85, 53 71, 70 66 C85 61, 85 49, 70 45" fill="none" stroke="#111827" stroke-width="2.5"/>
-                                <path d="M70 90 C87 85, 87 71, 70 66 C55 61, 55 49, 70 45" fill="none" stroke="#111827" stroke-width="2.5"/>
-                            </svg>
+                            <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-16 h-16 object-contain mb-1.5">
                             <div class="font-bold text-[17px] leading-snug">ประกาศสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
                             <div id="roster-doc-title" class="font-bold text-[15.5px] leading-snug mt-0.5">
                                 เรื่อง ประกาศรายชื่อผู้เข้าร่วมโครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐
@@ -2216,6 +2249,107 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 6: OFFICIAL ANNOUNCEMENT WELCOME POPUP ==================== -->
+    <div id="announcement-popup-modal" class="fixed inset-0 z-[85] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 no-print overflow-y-auto">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-blue-200 my-auto">
+            <!-- Purple Regal Header with Official Emblem -->
+            <div class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] px-6 py-5 text-white relative">
+                <button type="button" onclick="closeAnnouncementPopup()" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition" aria-label="ปิดหน้าต่างประกาศ">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <div class="flex items-center gap-3.5 pr-7">
+                    <div class="w-14 h-14 rounded-full bg-white p-1 shadow-md ring-2 ring-amber-300/70 flex-shrink-0 flex items-center justify-center overflow-hidden">
+                        <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-prompt mb-1">
+                            <i class="fa-solid fa-bullhorn text-[10px]"></i> ประกาศแจ้งเตือนสำคัญ
+                        </div>
+                        <h3 id="popup-announce-title" class="font-prompt font-bold text-base sm:text-lg leading-snug">
+                            ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570
+                        </h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Popup Body -->
+            <div class="p-5 sm:p-6 space-y-4 text-sm text-slate-700">
+                <!-- Live Schedule Status Pill -->
+                <div id="popup-schedule-box" class="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 space-y-1">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                            <i class="fa-solid fa-calendar-days text-blue-600"></i> กำหนดการยืนยันสิทธิรอบหลัก
+                        </span>
+                        <span id="popup-window-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800">
+                            เปิดรับยืนยันสิทธิ
+                        </span>
+                    </div>
+                    <div id="popup-schedule-text" class="text-xs sm:text-sm font-semibold text-slate-800">
+                        กำลังโหลดกำหนดเวลา...
+                    </div>
+                </div>
+
+                <!-- Custom Officer Notice -->
+                <div id="popup-custom-message-box" class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 text-xs sm:text-sm text-amber-950 whitespace-pre-line leading-relaxed">
+                    กรุณาตรวจสอบสิทธิและยืนยันการเข้าร่วมโครงการภายในวันและเวลาที่กำหนด หากพ้นกำหนดระบบจะถือว่าสละสิทธิและเรียกลำดับสำรองถัดไป
+                </div>
+
+                <!-- Preparation Checklist -->
+                <div class="space-y-1.5">
+                    <div class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check text-blue-600"></i> สิ่งที่ต้องเตรียมก่อนยืนยันสิทธิออนไลน์:
+                    </div>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-600">
+                        <li class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                            <i class="fa-solid fa-check text-blue-600"></i> เลขทะเบียนสมาชิก
+                        </li>
+                        <li class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                            <i class="fa-solid fa-check text-blue-600"></i> เลขบัตรประชาชน 13 หลัก
+                        </li>
+                        <li class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                            <i class="fa-solid fa-check text-blue-600"></i> รูปถ่ายบัตรประชาชน (ทำประกัน)
+                        </li>
+                        <li class="flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                            <i class="fa-solid fa-check text-blue-600"></i> เลขสมาชิกคู่ที่นั่ง/ที่พัก (ถ้ามี)
+                        </li>
+                    </ul>
+                </div>
+
+                <label class="flex items-center gap-2 text-xs text-slate-500 cursor-pointer select-none pt-1">
+                    <input type="checkbox" id="popup-dismiss-today" class="w-4 h-4 rounded accent-[#1e3a8a]">
+                    <span>ไม่ต้องแสดงหน้าต่างประกาศนี้อีกในวันนี้</span>
+                </label>
+
+                <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                    <button type="button" onclick="closeAnnouncementPopup(); switchTab('status');" class="sm:flex-1 py-2.5 px-4 rounded-xl bg-blue-100 hover:bg-blue-200 text-[#1e3a8a] font-prompt font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> ตรวจสอบสถานะของฉัน
+                    </button>
+                    <button type="button" onclick="closeAnnouncementPopup()" class="sm:flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:opacity-95 text-white font-prompt font-semibold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-circle-check"></i> รับทราบและเข้าสู่ระบบ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 7: ACTION RESULT NOTIFICATION POPUP ==================== -->
+    <div id="action-result-popup-modal" class="fixed inset-0 z-[95] hidden bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full p-6 text-center space-y-4 border border-blue-100">
+            <div id="result-popup-icon-wrap" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-sm">
+                <i id="result-popup-icon" class="fa-solid fa-circle-check"></i>
+            </div>
+            <div class="space-y-1.5">
+                <h3 id="result-popup-title" class="font-prompt font-bold text-lg text-[#1e3a8a]">ดำเนินการสำเร็จ</h3>
+                <p id="result-popup-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+            <div id="result-popup-actions" class="flex flex-col sm:flex-row gap-2 pt-2">
+                <button type="button" onclick="closeActionResultPopup()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition">
+                    ตกลง
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- External Firebase Config (แก้ไขค่าในไฟล์ firebase-config.js เพื่อเชื่อมต่อ Cloud ถาวร) -->
     <script src="./firebase-config.js"></script>
 
@@ -2248,6 +2382,7 @@
 
         const DEFAULT_ADMIN_MEMBER_ID = "03373";
         const DEFAULT_ADMIN_PASS_HASH = "269e022f0fcd89043fb5a64fa6d36c80aa71b0abc889c32bd45147e5e9751d77";
+        const COOP_LOGO_DATA_URL = "data:image/png;base64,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";
 
         // Global State
         let systemInitialized = false;
@@ -2276,14 +2411,19 @@
             allowPublicRosterPrint: true,
             requireConfirmLinkToken: false,
             confirmLinkToken: "",
-            publicSiteBaseUrl: "https://satun-coop-2570.vercel.app/"
+            publicSiteBaseUrl: "https://satun-coop-2570.vercel.app/",
+            popupEnabled: true,
+            popupTitle: "ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570",
+            popupMessage: "ขอให้สมาชิกผู้มีสิทธิตรวจสอบข้อมูลและยืนยันสิทธิเข้าร่วมโครงการฯ ภายในวันและเวลาที่กำหนด หากพ้นกำหนดระบบจะถือว่าสละสิทธิและดำเนินการเรียกลำดับสำรองถัดไป\n\nสอบถามเพิ่มเติม: ฝ่ายจัดการ สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด"
         };
 
         let isAdminAuthenticated = sessionStorage.getItem('satun_admin_auth') === '1';
+        let adminBypassRosterMask = false;
         let isRosterPasscodeUnlocked = sessionStorage.getItem('satun_roster_unlocked') === '1';
         let activeUrlMode = ''; // '' | 'confirm' | 'status' | 'board' | 'admin'
         let activeConfirmLinkKey = sessionStorage.getItem('satun_confirm_link_key') || '';
         let urlDeepLinkApplied = false;
+        let welcomePopupShownThisSession = false;
         let lastCheckedStatusMemberId = '';
         let verifiedMemberSessionId = null;
         let verifiedSessionNationalId = "";
@@ -2853,7 +2993,7 @@
                 <div class="py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                     <div>
                         <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-prompt font-semibold text-[10px] mr-1.5">${escapeHtml(log.actor)}</span>
-                        <span class="font-semibold text-[#0f294a]">${escapeHtml(log.action)}</span>
+                        <span class="font-semibold text-[#1e3a8a]">${escapeHtml(log.action)}</span>
                         <span class="text-slate-600 ml-1">${escapeHtml(log.detail)}</span>
                     </div>
                     <div class="text-[11px] text-slate-400 whitespace-nowrap">${escapeHtml(formatThaiDateTime(log.timestamp))}</div>
@@ -2898,7 +3038,7 @@
                 sigCtx.lineWidth = 2.2;
                 sigCtx.lineCap = 'round';
                 sigCtx.lineJoin = 'round';
-                sigCtx.strokeStyle = '#0f294a';
+                sigCtx.strokeStyle = '#1e3a8a';
                 sigCtx.lineTo(pos.x, pos.y);
                 sigCtx.stroke();
                 if (e.cancelable) e.preventDefault();
@@ -3005,7 +3145,7 @@
                 officerSigCtx.lineWidth = 2.2;
                 officerSigCtx.lineCap = 'round';
                 officerSigCtx.lineJoin = 'round';
-                officerSigCtx.strokeStyle = '#0f294a';
+                officerSigCtx.strokeStyle = '#1e3a8a';
                 officerSigCtx.lineTo(pos.x, pos.y);
                 officerSigCtx.stroke();
                 if (e.cancelable) e.preventDefault();
@@ -3130,7 +3270,7 @@
             sctx.lineWidth = 4;
             sctx.strokeRect(6, 6, 628, 392);
 
-            sctx.fillStyle = '#0f294a';
+            sctx.fillStyle = '#1e3a8a';
             sctx.font = 'bold 20px Sarabun, sans-serif';
             sctx.fillText('บัตรประจำตัวประชาชน Thai National ID Card', 95, 45);
             sctx.font = '15px Sarabun, sans-serif';
@@ -3878,7 +4018,7 @@
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
                     <div class="space-y-1">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-prompt font-bold text-base text-[#0f294a]">${escapeHtml(member.fullName)}</span>
+                            <span class="font-prompt font-bold text-base text-[#1e3a8a]">${escapeHtml(member.fullName)}</span>
                             ${statusPill}
                         </div>
                         <div class="text-xs text-slate-600">
@@ -3892,7 +4032,7 @@
                     </div>
                     <div class="flex flex-wrap gap-2">
                         ${member.status === 'confirmed' ? `
-                            <button type="button" onclick="openAgreementModalById('${escapeHtml(member.id)}')" class="px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
+                            <button type="button" onclick="openAgreementModalById('${escapeHtml(member.id)}')" class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt text-xs font-semibold shadow-sm transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-print"></i> เปิดดู / พิมพ์เอกสาร A4 ของท่าน
                             </button>
                         ` : ''}
@@ -4149,7 +4289,19 @@
                 renderVerifiedMemberView(recordPayload);
 
                 if (status === 'confirmed') {
-                    openAgreementModal(recordPayload);
+                    showActionResultPopup({
+                        type: 'success',
+                        title: 'บันทึกยืนยันสิทธิเรียบร้อยแล้ว',
+                        message: `ขอบคุณคุณ ${recordPayload.fullName} (สมาชิกเลขที่ ${recordPayload.memberId}) ระบบบันทึกและล็อกข้อมูลการยืนยันสิทธิของท่านอย่างปลอดภัยแล้ว ท่านสามารถเปิดดูหรือพิมพ์แบบฟอร์มบันทึกข้อตกลง A4 (PDF) ได้ทันที`,
+                        primaryLabel: 'เปิดดู / พิมพ์เอกสาร A4 (PDF)',
+                        onPrimary: () => openAgreementModal(recordPayload)
+                    });
+                } else {
+                    showActionResultPopup({
+                        type: 'warning',
+                        title: 'บันทึกการแจ้งสละสิทธิเรียบร้อยแล้ว',
+                        message: `ระบบบันทึกการแจ้งสละสิทธิของ ${recordPayload.fullName} เรียบร้อยแล้ว เจ้าหน้าที่สหกรณ์ฯ จะตรวจสอบและดำเนินการเรียกลำดับสำรองถัดไป หากสละสิทธิผิดพลาดกรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ`
+                    });
                 }
             } catch (err) {
                 console.error("Save error:", err);
@@ -4262,7 +4414,7 @@
             let actionButtonsHtml = '';
             if (m.status === 'confirmed') {
                 actionButtonsHtml = `
-                    <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2 shadow-sm">
+                    <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-5 py-2.5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2 shadow-sm">
                         <i class="fa-solid fa-file-pdf"></i> ดู / พิมพ์เอกสารบันทึกข้อตกลง A4
                     </button>
                 `;
@@ -4362,33 +4514,53 @@
             }
         };
 
+        window.toggleAdminRosterBypass = function() {
+            if (!isAdminAuthenticated) return;
+            adminBypassRosterMask = !adminBypassRosterMask;
+            renderMemberTable();
+        };
+
         window.renderMemberTable = function() {
             const tbody = document.getElementById('members-table-body');
             if (!tbody) return;
 
             const accessMode = getEffectiveRosterAccessMode();
             const accessBadge = document.getElementById('roster-access-badge');
+            const toggleAdminBtn = document.getElementById('btn-toggle-admin-roster-view');
+            const bypassGate1 = document.getElementById('btn-admin-bypass-gate-1');
+            const bypassGate2 = document.getElementById('btn-admin-bypass-gate-2');
             const toolbar = document.getElementById('roster-toolbar-controls');
             const adminOnlyGate = document.getElementById('roster-admin-only-gate');
             const passcodeGate = document.getElementById('roster-passcode-gate');
             const tableWrapper = document.getElementById('roster-table-wrapper');
             const printBtn = document.getElementById('btn-print-roster-public');
 
+            const useAdminFullView = isAdminAuthenticated && adminBypassRosterMask;
+
             const modeLabels = {
                 public: { text: 'เปิดสาธารณะ', cls: 'bg-emerald-100 text-emerald-800' },
-                masked: { text: 'สาธารณะ (ปกปิดชื่อ PDPA)', cls: 'bg-sky-100 text-sky-800' },
+                masked: { text: 'สาธารณะ (ปกปิดชื่อ PDPA)', cls: 'bg-blue-100 text-[#1e3a8a]' },
                 passcode: { text: 'จำกัดด้วยรหัสผ่าน', cls: 'bg-amber-100 text-amber-800' },
                 admin_only: { text: 'เฉพาะเจ้าหน้าที่เท่านั้น', cls: 'bg-rose-100 text-rose-800' }
             };
             const modeMeta = modeLabels[accessMode] || modeLabels.public;
             if (accessBadge) {
                 accessBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold ${modeMeta.cls}`;
-                accessBadge.textContent = isAdminAuthenticated && accessMode !== 'public'
-                    ? `${modeMeta.text} (มุมมองเจ้าหน้าที่)`
+                accessBadge.textContent = useAdminFullView
+                    ? `${modeMeta.text} • กำลังดูแบบเต็ม (เจ้าหน้าที่)`
                     : modeMeta.text;
             }
+            if (toggleAdminBtn) {
+                const showToggle = isAdminAuthenticated && (accessMode !== 'public' || projectSettings.allowPublicRosterPrint === false);
+                toggleAdminBtn.classList.toggle('hidden', !showToggle);
+                toggleAdminBtn.innerHTML = useAdminFullView
+                    ? '<i class="fa-solid fa-eye-slash mr-1"></i> กลับดูตามสิทธิสาธารณะ'
+                    : '<i class="fa-solid fa-eye mr-1"></i> ดูแบบเต็ม (สิทธิ์เจ้าหน้าที่)';
+            }
+            if (bypassGate1) bypassGate1.classList.toggle('hidden', !isAdminAuthenticated);
+            if (bypassGate2) bypassGate2.classList.toggle('hidden', !isAdminAuthenticated);
 
-            const canViewTable = isAdminAuthenticated
+            const canViewTable = useAdminFullView
                 || accessMode === 'public'
                 || accessMode === 'masked'
                 || (accessMode === 'passcode' && isRosterPasscodeUnlocked);
@@ -4407,7 +4579,7 @@
             if (adminOnlyGate) adminOnlyGate.classList.add('hidden');
             if (passcodeGate) passcodeGate.classList.add('hidden');
 
-            const canPrint = isAdminAuthenticated || (projectSettings.allowPublicRosterPrint !== false);
+            const canPrint = useAdminFullView || (projectSettings.allowPublicRosterPrint !== false);
             if (printBtn) printBtn.classList.toggle('hidden', !canPrint);
 
             const queryStr = (document.getElementById('list-search-input')?.value || '').toLowerCase().trim();
@@ -4438,7 +4610,7 @@
                 return;
             }
 
-            const shouldMaskName = !isAdminAuthenticated && accessMode === 'masked';
+            const shouldMaskName = !useAdminFullView && accessMode === 'masked';
 
             tbody.innerHTML = filtered.map((m) => {
                 const roundTag = m.round ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(m.round)}</span>` : '';
@@ -4462,7 +4634,7 @@
                         ? `<span class="text-xs ${isMemberOverdue(m) ? 'text-rose-600 font-semibold' : 'text-sky-700 font-medium'}">${escapeHtml(formatThaiDateTime(deadline))}</span>`
                         : `<span class="text-xs text-slate-500">ตามรอบหลัก</span>`);
 
-                const displayMemberId = (isAdminAuthenticated || verifiedMemberSessionId === m.id)
+                const displayMemberId = (useAdminFullView || verifiedMemberSessionId === m.id)
                     ? escapeHtml(m.memberId)
                     : escapeHtml(maskMemberId(m.memberId));
 
@@ -4483,7 +4655,7 @@
                         <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
                         <td class="py-3 px-3 text-right whitespace-nowrap">
                             ${m.status === 'confirmed' ? `
-                                <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-[#0f294a] hover:bg-[#173c6b] text-white text-xs font-prompt transition inline-flex items-center gap-1">
+                                <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt transition inline-flex items-center gap-1">
                                     <i class="fa-solid fa-file-lines"></i> ดู/พิมพ์ A4
                                 </button>
                             ` : `<span class="text-xs text-slate-400">-</span>`}
@@ -4573,6 +4745,7 @@
 
         window.logoutAdmin = function() {
             isAdminAuthenticated = false;
+            adminBypassRosterMask = false;
             sessionStorage.removeItem('satun_admin_auth');
             updateAdminAuthUI();
             showToast("ออกจากระบบเจ้าหน้าที่แล้ว", "info");
@@ -4670,7 +4843,7 @@
                             </div>
                             ${vacated.declineReason ? `<div class="text-xs text-rose-800">เหตุผล: ${escapeHtml(vacated.declineReason)}</div>` : ''}
                             ${candidate ? `
-                                <div class="text-xs text-[#0f294a] bg-white/80 border border-amber-200 rounded-lg px-3 py-1.5 inline-flex flex-wrap items-center gap-1.5">
+                                <div class="text-xs text-[#1e3a8a] bg-white/80 border border-amber-200 rounded-lg px-3 py-1.5 inline-flex flex-wrap items-center gap-1.5">
                                     <i class="fa-solid fa-arrow-right text-amber-600"></i>
                                     <span>คิวสำรองแนะนำ: <strong>สำรอง #${escapeHtml(candidate.queueOrder)} ${escapeHtml(candidate.fullName)}</strong></span>
                                     <span class="text-slate-500">(${escapeHtml(candidate.affiliation)} • โทร ${escapeHtml(candidate.phone || '-')})</span>
@@ -6240,7 +6413,187 @@
             refreshGeneratedLinksUI();
             evaluateConfirmLinkAccess();
             evaluateRegistrationWindow();
+
+            // Popup notification settings UI
+            const popEnabledEl = document.getElementById('setting-popup-enabled');
+            if (popEnabledEl) popEnabledEl.checked = projectSettings.popupEnabled !== false;
+            const popTitleEl = document.getElementById('setting-popup-title');
+            if (popTitleEl && !popTitleEl.matches(':focus')) popTitleEl.value = projectSettings.popupTitle || 'ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570';
+            const popMsgEl = document.getElementById('setting-popup-message');
+            if (popMsgEl && !popMsgEl.matches(':focus')) popMsgEl.value = projectSettings.popupMessage || '';
+            syncAnnouncementPopupContent();
+            maybeShowWelcomePopupOnce();
         }
+
+        // ==================== OFFICIAL LOGO & POPUP NOTIFICATIONS ====================
+        function applyCoopLogoEverywhere() {
+            if (!COOP_LOGO_DATA_URL || !COOP_LOGO_DATA_URL.startsWith('data:image/')) return;
+            document.querySelectorAll('.coop-logo-img').forEach(img => {
+                img.src = COOP_LOGO_DATA_URL;
+            });
+            const fav = document.getElementById('app-favicon');
+            if (fav) fav.href = COOP_LOGO_DATA_URL;
+        }
+
+        function getTodayLocalDateKey() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function syncAnnouncementPopupContent() {
+            const titleEl = document.getElementById('popup-announce-title');
+            const msgBox = document.getElementById('popup-custom-message-box');
+            const schedText = document.getElementById('popup-schedule-text');
+            const badgeEl = document.getElementById('popup-window-badge');
+
+            if (titleEl) {
+                titleEl.textContent = projectSettings.popupTitle || 'ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570';
+            }
+            if (msgBox) {
+                const msg = (projectSettings.popupMessage || '').trim();
+                msgBox.textContent = msg || 'กรุณาตรวจสอบสิทธิและยืนยันการเข้าร่วมโครงการภายในวันและเวลาที่กำหนด';
+                msgBox.classList.toggle('hidden', !msg);
+            }
+
+            const now = new Date();
+            const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
+            const closeDate = projectSettings.regCloseAt ? new Date(projectSettings.regCloseAt) : null;
+            if (schedText) {
+                schedText.textContent = (openDate && closeDate && !isNaN(openDate) && !isNaN(closeDate))
+                    ? `${formatThaiDateTime(openDate)} ถึง ${formatThaiDateTime(closeDate)}`
+                    : `กำหนดยืนยันสิทธิภายในวันที่ ${projectSettings.confirmDeadline || 'ตามประกาศสหกรณ์ฯ'}`;
+            }
+            if (badgeEl) {
+                if (projectSettings.regMode === 'force_closed') {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-rose-100 text-rose-800';
+                    badgeEl.textContent = 'ปิดรับชั่วคราว';
+                } else if (projectSettings.regMode === 'force_open') {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800';
+                    badgeEl.textContent = 'กำลังเปิดรับยืนยันสิทธิ';
+                } else if (openDate && !isNaN(openDate) && now < openDate) {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-amber-100 text-amber-800';
+                    badgeEl.textContent = 'ยังไม่ถึงเวลาเปิดรับ';
+                } else if (closeDate && !isNaN(closeDate) && now > closeDate) {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-rose-100 text-rose-800';
+                    badgeEl.textContent = 'ปิดรอบหลักแล้ว';
+                } else {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800';
+                    badgeEl.textContent = 'กำลังเปิดรับยืนยันสิทธิ';
+                }
+            }
+        }
+
+        window.openAnnouncementPopup = function(forceShow = false) {
+            const modal = document.getElementById('announcement-popup-modal');
+            if (!modal) return;
+            syncAnnouncementPopupContent();
+            const dismissCb = document.getElementById('popup-dismiss-today');
+            if (dismissCb) dismissCb.checked = false;
+            modal.classList.remove('hidden');
+            if (forceShow) welcomePopupShownThisSession = true;
+        };
+
+        window.closeAnnouncementPopup = function() {
+            const modal = document.getElementById('announcement-popup-modal');
+            if (!modal) return;
+            const dismissCb = document.getElementById('popup-dismiss-today');
+            if (dismissCb && dismissCb.checked) {
+                localStorage.setItem('satun_2570_popup_dismissed_day', getTodayLocalDateKey());
+            }
+            modal.classList.add('hidden');
+        };
+
+        function maybeShowWelcomePopupOnce() {
+            if (welcomePopupShownThisSession) return;
+            if (projectSettings.popupEnabled === false) return;
+            if (activeUrlMode === 'admin') return;
+            const dismissedDay = localStorage.getItem('satun_2570_popup_dismissed_day');
+            if (dismissedDay === getTodayLocalDateKey()) {
+                welcomePopupShownThisSession = true;
+                return;
+            }
+            welcomePopupShownThisSession = true;
+            setTimeout(() => {
+                // Only auto-open if no other modal is open
+                const anyOpen = ['agreement-modal', 'verify-doc-modal', 'admin-edit-modal', 'roster-print-modal', 'confirm-modal', 'action-result-popup-modal']
+                    .some(id => !document.getElementById(id)?.classList.contains('hidden'));
+                if (!anyOpen) openAnnouncementPopup(false);
+            }, 350);
+        }
+
+        window.savePopupSettings = async function() {
+            if (!isAdminAuthenticated) return;
+            const popupEnabled = !!document.getElementById('setting-popup-enabled')?.checked;
+            const popupTitle = (document.getElementById('setting-popup-title')?.value || '').trim() || 'ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570';
+            const popupMessage = (document.getElementById('setting-popup-message')?.value || '').trim();
+
+            projectSettings = {
+                ...projectSettings,
+                popupEnabled,
+                popupTitle,
+                popupMessage
+            };
+
+            try {
+                await persistSettings();
+                syncAnnouncementPopupContent();
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่า Popup แจ้งเตือน', `สถานะ: ${popupEnabled ? 'เปิดแสดง' : 'ปิด'} • หัวข้อ: ${popupTitle}`);
+                showToast("บันทึกการตั้งค่า Popup แจ้งเตือนเรียบร้อยแล้ว", "success");
+            } catch (err) {
+                console.error("Save popup settings error:", err);
+                showToast("เกิดข้อผิดพลาดในการบันทึกการตั้งค่า Popup", "error");
+            }
+        };
+
+        let activeResultPopupPrimaryCb = null;
+
+        function showActionResultPopup({ type = 'success', title = 'ดำเนินการสำเร็จ', message = '', primaryLabel = '', onPrimary = null } = {}) {
+            const modal = document.getElementById('action-result-popup-modal');
+            const iconWrap = document.getElementById('result-popup-icon-wrap');
+            const iconEl = document.getElementById('result-popup-icon');
+            const titleEl = document.getElementById('result-popup-title');
+            const msgEl = document.getElementById('result-popup-message');
+            const actionsEl = document.getElementById('result-popup-actions');
+            if (!modal) return;
+
+            const styleMap = {
+                success: { wrap: 'bg-emerald-100 text-emerald-700', icon: 'fa-solid fa-circle-check' },
+                warning: { wrap: 'bg-amber-100 text-amber-700', icon: 'fa-solid fa-triangle-exclamation' },
+                error: { wrap: 'bg-rose-100 text-rose-700', icon: 'fa-solid fa-circle-xmark' },
+                info: { wrap: 'bg-blue-100 text-[#1e3a8a]', icon: 'fa-solid fa-circle-info' }
+            };
+            const st = styleMap[type] || styleMap.info;
+            if (iconWrap) iconWrap.className = `w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl shadow-sm ${st.wrap}`;
+            if (iconEl) iconEl.className = st.icon;
+            if (titleEl) titleEl.textContent = title;
+            if (msgEl) msgEl.textContent = message;
+
+            activeResultPopupPrimaryCb = onPrimary;
+            if (actionsEl) {
+                if (primaryLabel && onPrimary) {
+                    actionsEl.innerHTML = `
+                        <button type="button" onclick="closeActionResultPopup()" class="sm:flex-1 py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-prompt font-semibold text-sm transition">ปิดหน้าต่าง</button>
+                        <button type="button" onclick="triggerActionResultPrimary()" class="sm:flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#1e3a8a] to-[#2563eb] hover:opacity-95 text-white font-prompt font-semibold text-sm shadow-sm transition">${escapeHtml(primaryLabel)}</button>
+                    `;
+                } else {
+                    actionsEl.innerHTML = `
+                        <button type="button" onclick="closeActionResultPopup()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition">รับทราบ / ตกลง</button>
+                    `;
+                }
+            }
+            modal.classList.remove('hidden');
+        }
+
+        window.triggerActionResultPrimary = function() {
+            const cb = activeResultPopupPrimaryCb;
+            closeActionResultPopup();
+            if (cb) cb();
+        };
+
+        window.closeActionResultPopup = function() {
+            document.getElementById('action-result-popup-modal')?.classList.add('hidden');
+            activeResultPopupPrimaryCb = null;
+        };
 
         function updateStatsAndHeader() {
             const primaryList = membersData.filter(m => m.tier !== 'waitlist');
@@ -6324,12 +6677,12 @@
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 const wasHidden = btn.classList.contains('hidden');
-                btn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] relative" + (wasHidden ? " hidden" : "");
+                btn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a] relative" + (wasHidden ? " hidden" : "");
             });
             const activeBtn = document.getElementById(`tab-btn-${tabName}`);
             if (activeBtn) {
                 const wasHidden = activeBtn.classList.contains('hidden');
-                activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#0f294a] text-white shadow-md relative" + (wasHidden ? " hidden" : "");
+                activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#1e3a8a] text-white shadow-md relative" + (wasHidden ? " hidden" : "");
             }
 
             if (tabName === 'admin') {
@@ -6352,7 +6705,7 @@
                 success: "bg-emerald-700 text-white border-emerald-800",
                 error: "bg-rose-700 text-white border-rose-800",
                 warning: "bg-amber-600 text-white border-amber-700",
-                info: "bg-[#0f294a] text-white border-slate-800"
+                info: "bg-[#1e3a8a] text-white border-slate-800"
             };
             const icons = {
                 success: "fa-circle-check",
@@ -6616,6 +6969,7 @@
             // Prevent duplicate initialization
             if (systemInitialized) return;
             systemInitialized = true;
+            applyCoopLogoEverywhere();
 
             populateBirthDateDropdowns('admin-add-birthDay', 'admin-add-birthMonth', 'admin-add-birthYear');
             populateBirthDateDropdowns('edit-member-birthDay', 'edit-member-birthMonth', 'edit-member-birthYear');
