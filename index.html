@@ -197,20 +197,24 @@
     </div>
 
     <!-- Navigation Tabs -->
-    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+    <nav id="main-nav-bar" class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex overflow-x-auto gap-1 sm:gap-2 py-2">
                 <button onclick="switchTab('form')" id="tab-btn-form" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#0f294a] text-white shadow-md">
                     <i class="fa-solid fa-file-signature"></i>
-                    <span>1. ยืนยันตัวตน &amp; บันทึกข้อตกลง</span>
+                    <span>1. ยืนยันสิทธิ &amp; บันทึกข้อตกลง</span>
+                </button>
+                <button onclick="switchTab('status')" id="tab-btn-status" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a]">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    <span>2. ตรวจสอบสถานะการยืนยันสิทธิ</span>
                 </button>
                 <button onclick="switchTab('list')" id="tab-btn-list" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a]">
                     <i class="fa-solid fa-clipboard-list"></i>
-                    <span>2. ตรวจสอบสถานะ / พิมพ์เอกสาร</span>
+                    <span>3. ประกาศรายชื่อผู้มีสิทธิ</span>
                 </button>
                 <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] relative">
                     <i class="fa-solid fa-user-shield"></i>
-                    <span>3. เจ้าหน้าที่สหกรณ์ฯ / ผู้ดูแลระบบ</span>
+                    <span>4. เจ้าหน้าที่สหกรณ์ฯ / ผู้ดูแลระบบ</span>
                     <span id="admin-alert-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-600 text-white">0</span>
                 </button>
             </div>
@@ -222,6 +226,35 @@
 
         <!-- ==================== TAB 1: MEMBER VERIFICATION & AGREEMENT FORM ==================== -->
         <section id="tab-form" class="tab-content space-y-6">
+
+            <!-- Direct Confirmation Link Welcome Banner -->
+            <div id="confirm-direct-link-banner" class="hidden bg-sky-50 border border-sky-200 rounded-2xl p-4 text-sky-900 shadow-sm flex items-start gap-3">
+                <i class="fa-solid fa-link text-sky-600 text-lg mt-0.5"></i>
+                <div class="text-xs sm:text-sm">
+                    <div id="confirm-direct-link-title" class="font-prompt font-bold text-[#0f294a]">เข้าใช้งานผ่านลิงก์ยืนยันสิทธิอย่างเป็นทางการ</div>
+                    <p id="confirm-direct-link-desc" class="text-slate-600 mt-0.5">กรุณากรอกเลขประจำตัวประชาชน 13 หลักเพื่อยืนยันตัวตนและบันทึกข้อตกลงเข้าร่วมโครงการ</p>
+                </div>
+            </div>
+
+            <!-- Confirm Link Token Gate (shown when admin requires Link Key and URL has no valid key) -->
+            <div id="confirm-link-locked-gate" class="hidden bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-6 sm:p-10 text-center space-y-4">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div class="max-w-lg mx-auto space-y-1.5">
+                    <h3 class="text-lg font-bold font-prompt text-[#0f294a]">หน้ายืนยันสิทธิเปิดให้เข้าผ่านลิงก์ที่สหกรณ์ฯ แจ้งเท่านั้น</h3>
+                    <p class="text-sm text-slate-600">
+                        เจ้าหน้าที่สหกรณ์ฯ กำหนดให้สมาชิกเข้ายืนยันสิทธิผ่านลิงก์เฉพาะที่ส่งให้ทางไลน์หรือหนังสือแจ้ง หากท่านต้องการตรวจสอบสถานะของตนเอง สามารถกดปุ่มด้านล่างได้ทันที
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+                    <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> ไปหน้าตรวจสอบสถานะการยืนยันสิทธิ
+                    </button>
+                </div>
+            </div>
+
+            <div id="confirm-form-main-wrapper" class="space-y-6">
 
             <!-- Registration Closed Warning Box (Global window) -->
             <div id="reg-closed-alert" class="hidden bg-rose-50 border-2 border-rose-200 rounded-2xl p-5 text-rose-900 shadow-sm">
@@ -519,6 +552,14 @@
                                     </select>
                                 </div>
 
+                                <div class="sm:col-span-12 confirm-only-field">
+                                    <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
+                                        ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน)
+                                    </label>
+                                    <input type="text" id="field-address" placeholder="เช่น 55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล"
+                                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                                </div>
+
                                 <div class="sm:col-span-4 confirm-only-field">
                                     <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">
                                         ตำบล <span class="text-rose-500">*</span>
@@ -807,23 +848,94 @@
                     </div>
                 </form>
             </div>
+            </div>
         </section>
 
-        <!-- ==================== TAB 2: PUBLIC STATUS BOARD (PDPA SAFE) ==================== -->
+        <!-- ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ==================== -->
+        <section id="tab-status" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#0f294a] to-[#174073] px-5 sm:px-6 py-5 text-white">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold font-prompt flex items-center gap-2">
+                                <i class="fa-solid fa-magnifying-glass-chart text-amber-300"></i>
+                                ระบบตรวจสอบสถานะการยืนยันสิทธิ (เฉพาะบุคคล)
+                            </h2>
+                            <p class="text-xs sm:text-sm text-sky-100 mt-1">
+                                กรอกเลขทะเบียนสมาชิกของท่านเพื่อตรวจสอบสิทธิ ลำดับคิว กำหนดเวลายืนยัน สถานะการจับคู่ และเปิดพิมพ์เอกสาร A4 (PDPA ปลอดภัย ไม่เปิดเผยรายชื่อผู้อื่น)
+                            </p>
+                        </div>
+                        <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-prompt">
+                            <i class="fa-solid fa-shield-halved text-emerald-300 mr-1"></i> แยกระบบตรวจสอบอิสระ
+                        </span>
+                    </div>
+                </div>
+
+                <div class="p-5 sm:p-6 space-y-5">
+                    <form id="status-check-form" onsubmit="handleStatusCheckSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                        <div class="md:col-span-8">
+                            <label class="block text-xs sm:text-sm font-prompt font-semibold text-slate-700 mb-1">
+                                เลขทะเบียนสมาชิกของท่าน <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="status-check-memberId" required placeholder="กรอกเลขทะเบียนสมาชิก เช่น 55, 01486 หรือ 00061"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm sm:text-base font-mono">
+                            </div>
+                        </div>
+                        <div class="md:col-span-4 flex gap-2">
+                            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <span>ตรวจสอบสถานะ</span>
+                            </button>
+                            <button type="button" onclick="clearStatusCheckResult()" title="ล้างการค้นหา" class="px-3.5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-sm transition">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Status Check Result Container -->
+                    <div id="status-check-result" class="hidden">
+                        <!-- Populated dynamically by renderStatusCheckCard() -->
+                    </div>
+
+                    <!-- Default Helper Info when empty -->
+                    <div id="status-check-empty-hint" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-info text-sky-600 text-base mt-0.5"></i>
+                        <div class="space-y-1">
+                            <div class="font-prompt font-semibold text-slate-800">สิ่งที่ท่านสามารถตรวจสอบได้ในหน้านี้:</div>
+                            <ul class="list-disc list-inside space-y-0.5 text-xs">
+                                <li>กลุ่มสิทธิปัจจุบัน (<strong>ผู้มีสิทธิตัวจริง รอบที่ 1 / รอบที่ 2</strong> หรือ <strong>รายชื่อสำรองลำดับที่เท่าไร</strong>)</li>
+                                <li>สถานะการยืนยันสิทธิ (ยืนยันแล้ว / รอดำเนินการ / สละสิทธิ / พ้นกำหนดเวลา) และกำหนดเวลาคงเหลือ</li>
+                                <li>สถานะการลงนามรับรองของเจ้าหน้าที่สหกรณ์ฯ และสถานะการจับคู่ที่นั่ง/ห้องพัก</li>
+                                <li>กดเปิดพิมพ์แบบฟอร์มบันทึกข้อตกลง A4 (PDF) หรือไปยังหน้ายืนยันสิทธิของท่านได้ทันที</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 3: PUBLIC ROSTER ANNOUNCEMENT (ACCESS CONTROLLED) ==================== -->
         <section id="tab-list" class="tab-content hidden space-y-6">
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100">
                     <div>
-                        <h2 class="text-lg font-bold text-[#0f294a] flex items-center gap-2">
-                            <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
-                            ประกาศรายชื่อและสถานะการยืนยันสิทธิ (คุ้มครองข้อมูลส่วนบุคคล)
-                        </h2>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h2 class="text-lg font-bold text-[#0f294a] flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-check text-emerald-600"></i>
+                                ประกาศรายชื่อผู้มีสิทธิและสถานะการยืนยันสิทธิ
+                            </h2>
+                            <span id="roster-access-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800">
+                                เปิดสาธารณะ
+                            </span>
+                        </div>
                         <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                            แสดงเฉพาะสถานะสาธารณะ • การเปิดดู/พิมพ์เอกสาร A4 ต้องยืนยันตัวตนด้วยเลขสมาชิกและเลขประจำตัวประชาชน 13 หลัก
+                            แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • การเปิดดู/พิมพ์เอกสาร A4 รายบุคคลต้องยืนยันตัวตนด้วยเลขสมาชิกและเลข ปชช. 13 หลัก
                         </p>
                     </div>
 
-                    <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div id="roster-toolbar-controls" class="flex flex-col sm:flex-row gap-2.5">
                         <input type="text" id="list-search-input" oninput="renderMemberTable()" placeholder="ค้นหาชื่อ-สกุล หรือสังกัด..."
                             class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
                         <select id="list-status-filter" onchange="renderMemberTable()"
@@ -835,15 +947,56 @@
                             <option value="declined">สละสิทธิ</option>
                             <option value="expired">พ้นกำหนดเวลา</option>
                         </select>
-                        <button type="button" onclick="openRosterPrintModal()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
+                        <button type="button" id="btn-print-roster-public" onclick="openRosterPrintModal()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
                             <i class="fa-solid fa-print"></i>
                             <span>พิมพ์ประกาศรายชื่อ (A4)</span>
                         </button>
                     </div>
                 </div>
 
+                <!-- Gate 1: Admin-Only Roster Restriction -->
+                <div id="roster-admin-only-gate" class="hidden py-10 px-4 text-center space-y-4">
+                    <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-600 flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <div class="max-w-lg mx-auto space-y-1.5">
+                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#0f294a]">สงวนสิทธิ์การดูรายชื่อรวมเฉพาะเจ้าหน้าที่สหกรณ์ฯ</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            เพื่อคุ้มครองข้อมูลส่วนบุคคล (PDPA) สหกรณ์ฯ ปิดการแสดงตารางรายชื่อรวมต่อสาธารณะ ท่านสามารถตรวจสอบสถานะการยืนยันสิทธิเฉพาะของตนเองได้ในระบบตรวจสอบสถานะ
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-2.5 pt-1">
+                        <button type="button" onclick="switchTab('status')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart"></i> ตรวจสอบสถานะเฉพาะของฉัน
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Gate 2: Passcode-Protected Roster -->
+                <div id="roster-passcode-gate" class="hidden py-10 px-4 max-w-md mx-auto text-center space-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center mx-auto text-2xl">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base sm:text-lg font-bold font-prompt text-[#0f294a]">กรุณากรอกรหัสผ่านเพื่อเข้าดูประกาศรายชื่อ</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            เจ้าหน้าที่สหกรณ์ฯ กำหนดให้ต้องใช้รหัสผ่านในการเข้าถึงข้อมูลรายชื่อรวม
+                        </p>
+                    </div>
+                    <form onsubmit="unlockRosterWithPasscode(event)" class="space-y-3 text-left">
+                        <input type="password" id="roster-passcode-input" required placeholder="กรอกรหัสผ่านเข้าดูรายชื่อ"
+                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] outline-none text-sm font-mono text-center">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition">
+                            <i class="fa-solid fa-unlock mr-1.5"></i> ยืนยันรหัสผ่านและเปิดดูรายชื่อ
+                        </button>
+                    </form>
+                    <button type="button" onclick="switchTab('status')" class="text-xs text-sky-700 hover:underline font-prompt">
+                        หรือไปตรวจสอบสถานะเฉพาะของตนเองโดยไม่ต้องใช้รหัสดูรายชื่อ →
+                    </button>
+                </div>
+
                 <!-- Responsive Table -->
-                <div class="overflow-x-auto mt-4">
+                <div id="roster-table-wrapper" class="overflow-x-auto mt-4">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-slate-50 text-slate-600 text-xs font-prompt uppercase border-b border-slate-200">
@@ -875,22 +1028,33 @@
                     </div>
                     <h2 class="text-lg font-bold text-[#0f294a]">เข้าสู่ระบบเจ้าหน้าที่สหกรณ์ฯ</h2>
                     <p class="text-xs text-slate-500">
-                        กรุณายืนยันรหัสผ่านเจ้าหน้าที่เพื่อบริหารจัดการรายชื่อ อนุมัติเรียกลำดับสำรอง ส่งออกข้อมูล และลงนามรับรองเอกสาร
+                        กรุณากรอกเลขที่สมาชิกและรหัสผ่านผู้ดูแลระบบ เพื่อบริหารจัดการรายชื่อ อนุมัติเรียกลำดับสำรอง กำหนดสิทธิการเข้าถึง และลงนามรับรองเอกสาร
                     </p>
                 </div>
                 <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                     <div>
-                        <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">รหัสผ่านเจ้าหน้าที่</label>
-                        <input type="password" id="admin-password-input" required placeholder="กรอกรหัสผ่านเจ้าหน้าที่..."
-                            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                        <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">เลขที่สมาชิกผู้ดูแลระบบ <span class="text-rose-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-badge absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="text" id="admin-memberId-input" required autocomplete="username" placeholder="กรอกเลขที่สมาชิกผู้ดูแล..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm font-mono">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">รหัสผ่าน <span class="text-rose-500">*</span></label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                            <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="กรอกรหัสผ่านผู้ดูแลระบบ..."
+                                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:border-[#0f294a] focus:ring-2 focus:ring-[#0f294a]/20 outline-none text-sm">
+                        </div>
                     </div>
                     <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-sm transition shadow-sm">
                         <i class="fa-solid fa-right-to-bracket mr-1.5"></i> เข้าสู่ระบบผู้ดูแล
                     </button>
                 </form>
-                <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900">
-                    <i class="fa-solid fa-key mr-1"></i>
-                    รหัสผ่านเริ่มต้นสำหรับทดสอบ: <code class="font-mono font-bold bg-white px-1.5 py-0.5 rounded border border-amber-200">satun2570</code> (เปลี่ยนได้ในหน้าตั้งค่าเจ้าหน้าที่)
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 text-center">
+                    <i class="fa-solid fa-shield-halved text-emerald-600 mr-1"></i>
+                    สงวนสิทธิ์การเข้าถึงเฉพาะเจ้าหน้าที่ผู้ได้รับมอบหมายจากสหกรณ์ฯ เท่านั้น
                 </div>
             </div>
 
@@ -1031,6 +1195,180 @@
                     </div>
                 </div>
 
+                <!-- 1.5 Link Generator & Roster Access Control Center -->
+                <div class="bg-white rounded-2xl shadow-sm border border-indigo-200 p-5 sm:p-6 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div>
+                            <h3 class="text-base font-bold text-[#0f294a] flex items-center gap-2">
+                                <i class="fa-solid fa-link text-indigo-600"></i>
+                                ศูนย์สร้างลิงก์ยืนยันสิทธิ / ลิงก์ตรวจสอบสถานะ &amp; กำหนดสิทธิการเข้าถึงข้อมูลรายชื่อ
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                สร้างลิงก์แยกเฉพาะสำหรับส่งให้สมาชิก (ยืนยันสิทธิ / ตรวจสถานะ / ประกาศรายชื่อ) และควบคุมระดับการเปิดเผยรายชื่อรวมตาม PDPA
+                            </p>
+                        </div>
+                        <span id="admin-roster-access-pill" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                            สิทธิรายชื่อ: เปิดสาธารณะ
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                        <!-- Left: Shareable Link Generator -->
+                        <div class="lg:col-span-7 space-y-4">
+                            <div>
+                                <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
+                                    URL เว็บหลักของระบบ (ใช้สร้างลิงก์แชร์):
+                                </label>
+                                <input type="url" id="setting-public-base-url" oninput="refreshGeneratedLinksUI()" placeholder="https://satun-coop-2570.vercel.app/"
+                                    class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm font-mono bg-slate-50 focus:bg-white focus:border-indigo-600 outline-none">
+                            </div>
+
+                            <!-- 3 Main Dedicated Links -->
+                            <div class="space-y-2.5">
+                                <!-- Link 1: Confirm Link -->
+                                <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-prompt font-bold text-indigo-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-file-signature text-indigo-600"></i>
+                                            1. ลิงก์เฉพาะหน้ายืนยันสิทธิ (ซ่อนแท็บเจ้าหน้าที่และรายชื่อรวม)
+                                        </span>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" onclick="copyGeneratedLink('confirm')" class="px-2.5 py-1 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-[11px] font-prompt font-medium transition">
+                                                <i class="fa-regular fa-copy mr-1"></i> คัดลอกลิงก์
+                                            </button>
+                                            <button type="button" onclick="copyLineTemplate('confirm')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-prompt font-medium transition" title="คัดลอกข้อความพร้อมลิงก์สำหรับส่งในกลุ่มไลน์">
+                                                <i class="fa-brands fa-line mr-1"></i> ข้อความไลน์
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="gen-link-confirm" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-indigo-200 font-mono text-[11px] text-slate-700">
+                                </div>
+
+                                <!-- Link 2: Status Check Link -->
+                                <div class="p-3 rounded-xl bg-sky-50/70 border border-sky-200 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-prompt font-bold text-sky-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-magnifying-glass-chart text-sky-600"></i>
+                                            2. ลิงก์แยกระบบตรวจสอบสถานะการยืนยันสิทธิ (เฉพาะบุคคล)
+                                        </span>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" onclick="copyGeneratedLink('status')" class="px-2.5 py-1 rounded-lg bg-sky-700 hover:bg-sky-800 text-white text-[11px] font-prompt font-medium transition">
+                                                <i class="fa-regular fa-copy mr-1"></i> คัดลอกลิงก์
+                                            </button>
+                                            <button type="button" onclick="copyLineTemplate('status')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-prompt font-medium transition">
+                                                <i class="fa-brands fa-line mr-1"></i> ข้อความไลน์
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="gen-link-status" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-sky-200 font-mono text-[11px] text-slate-700">
+                                </div>
+
+                                <!-- Link 3: Public Roster Link -->
+                                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-prompt font-bold text-slate-800 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-clipboard-list text-slate-600"></i>
+                                            3. ลิงก์หน้าประกาศรายชื่อผู้มีสิทธิ (ตามสิทธิที่กำหนดด้านขวา)
+                                        </span>
+                                        <button type="button" onclick="copyGeneratedLink('board')" class="px-2.5 py-1 rounded-lg bg-slate-700 hover:bg-slate-800 text-white text-[11px] font-prompt font-medium transition">
+                                            <i class="fa-regular fa-copy mr-1"></i> คัดลอกลิงก์
+                                        </button>
+                                    </div>
+                                    <input type="text" id="gen-link-board" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-700">
+                                </div>
+                            </div>
+
+                            <!-- Personalized Member Link Builder -->
+                            <div class="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2.5">
+                                <div class="text-xs font-prompt font-bold text-amber-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-user-tag text-amber-600"></i>
+                                    สร้างลิงก์ยืนยันสิทธิเฉพาะรายบุคคล (กรอกเลขสมาชิกให้อัตโนมัติเมื่อเปิดลิงก์)
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                                    <select id="gen-personal-member-select" onchange="refreshGeneratedLinksUI()" class="sm:col-span-7 px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs outline-none focus:border-amber-600">
+                                        <option value="">-- เลือกสมาชิกที่ต้องการสร้างลิงก์เฉพาะ --</option>
+                                    </select>
+                                    <div class="sm:col-span-5 flex gap-1.5">
+                                        <button type="button" onclick="copyGeneratedLink('personal')" class="flex-1 px-2.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-prompt font-medium transition">
+                                            <i class="fa-regular fa-copy mr-1"></i> คัดลอกลิงก์
+                                        </button>
+                                        <button type="button" onclick="copyLineTemplate('personal')" class="flex-1 px-2.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-prompt font-medium transition">
+                                            <i class="fa-brands fa-line mr-1"></i> ส่งไลน์
+                                        </button>
+                                    </div>
+                                </div>
+                                <input type="text" id="gen-link-personal" readonly placeholder="เลือกสมาชิกด้านบนเพื่อแสดงลิงก์ยืนยันสิทธิเฉพาะบุคคล..." class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 font-mono text-[11px] text-slate-700">
+                            </div>
+                        </div>
+
+                        <!-- Right: Roster Access Control & Confirm Link Security -->
+                        <div class="lg:col-span-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-4">
+                            <div class="font-prompt font-bold text-sm text-[#0f294a] flex items-center gap-1.5">
+                                <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                                กำหนดสิทธิการเข้าถึงข้อมูลรายชื่อ &amp; ลิงก์ยืนยันสิทธิ
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
+                                    ระดับการเข้าถึงหน้าประกาศรายชื่อผู้มีสิทธิ :
+                                </label>
+                                <select id="setting-roster-access-mode" onchange="toggleAccessSettingSubfields()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:border-[#0f294a] outline-none">
+                                    <option value="public">1. เปิดสาธารณะ (แสดงชื่อ-สกุลเต็มทั้งหมด)</option>
+                                    <option value="masked">2. เปิดสาธารณะแบบปกปิดชื่อบางส่วน (PDPA Masking)</option>
+                                    <option value="passcode">3. ต้องกรอกรหัสผ่านก่อนเข้าดูรายชื่อรวม</option>
+                                    <option value="admin_only">4. ปิดไม่ให้สาธารณะดูรายชื่อรวม (เฉพาะเจ้าหน้าที่เท่านั้น)</option>
+                                </select>
+                                <p class="text-[11px] text-slate-500 mt-1">
+                                    หมายเหตุ: แม้ปิดรายชื่อรวม สมาชิกยังสามารถตรวจสอบสถานะเฉพาะของตนเองได้ในแท็บ <strong>ตรวจสอบสถานะการยืนยันสิทธิ</strong>
+                                </p>
+                            </div>
+
+                            <div id="setting-roster-passcode-box" class="hidden space-y-1">
+                                <label class="block text-xs font-prompt font-semibold text-slate-700">
+                                    ตั้งรหัสผ่านเข้าดูรายชื่อ (กรณีเลือกโหมดที่ 3) :
+                                </label>
+                                <input type="text" id="setting-roster-passcode" placeholder="เช่น coop2570 (เว้นว่างหากใช้รหัสเดิม)"
+                                    class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white text-xs sm:text-sm font-mono focus:border-[#0f294a] outline-none">
+                                <p id="setting-roster-passcode-status" class="text-[11px] text-amber-700"></p>
+                            </div>
+
+                            <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                <input type="checkbox" id="setting-allow-public-roster-print" class="mt-0.5 w-4 h-4 accent-[#0f294a]">
+                                <span class="text-xs text-slate-700">
+                                    <strong>อนุญาตให้สาธารณะกดพิมพ์ประกาศรายชื่อ (A4)</strong>
+                                    <span class="block text-[11px] text-slate-500">หากไม่ติ๊ก ปุ่มพิมพ์ประกาศรายชื่อจะแสดงเฉพาะเมื่อเจ้าหน้าที่เข้าสู่ระบบแล้ว</span>
+                                </span>
+                            </label>
+
+                            <div class="pt-2 border-t border-slate-200 space-y-2.5">
+                                <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer">
+                                    <input type="checkbox" id="setting-require-confirm-token" onchange="toggleAccessSettingSubfields(); refreshGeneratedLinksUI();" class="mt-0.5 w-4 h-4 accent-indigo-700">
+                                    <span class="text-xs text-slate-700">
+                                        <strong>บังคับให้เข้าหน้ายืนยันสิทธิผ่านลิงก์ที่มีรหัส (Link Key) เท่านั้น</strong>
+                                        <span class="block text-[11px] text-slate-500">ป้องกันผู้ที่ไม่มีลิงก์ยืนยันสิทธิเข้าถึงหน้ากรอกแบบฟอร์มโดยตรง</span>
+                                    </span>
+                                </label>
+
+                                <div id="setting-confirm-token-box" class="hidden space-y-1">
+                                    <label class="block text-xs font-prompt font-semibold text-slate-700">รหัสแนบลิงก์ยืนยันสิทธิ (Link Key) :</label>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" id="setting-confirm-token" oninput="refreshGeneratedLinksUI()" placeholder="เช่น satun2570"
+                                            class="flex-1 px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs font-mono focus:border-indigo-600 outline-none">
+                                        <button type="button" onclick="randomizeConfirmToken()" class="px-3 py-2 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-prompt font-medium transition whitespace-nowrap">
+                                            <i class="fa-solid fa-shuffle mr-1"></i> สุ่มรหัส
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="saveAccessAndLinkSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                                <i class="fa-solid fa-floppy-disk"></i>
+                                <span>บันทึกสิทธิการเข้าถึงและการตั้งค่าลิงก์</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 2. Member Roster Management (Add / Import / Export / Queue) -->
                 <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
@@ -1105,6 +1443,7 @@
                             </div>
                             <input type="text" id="admin-add-affiliation" required placeholder="สังกัดหน่วยงาน" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
                             <input type="tel" id="admin-add-phone" placeholder="เบอร์โทรศัพท์ (ถ้ามี)" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
+                            <input type="text" id="admin-add-address" placeholder="ที่อยู่ (เช่น 55/1 ม.1 ต.พิมาน อ.เมืองสตูล จ.สตูล)" class="lg:col-span-10 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#0f294a] outline-none">
                             <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-[#0f294a] hover:bg-[#163a66] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> เพิ่มรายชื่อ
                             </button>
@@ -1449,6 +1788,10 @@
                                 <span id="doc-religion" class="doc-fill min-w-[70px]"></span>
                             </div>
                             <div class="flex flex-wrap items-baseline gap-y-1">
+                                <span>ที่อยู่</span>
+                                <span id="doc-address" class="doc-fill flex-1 min-w-[260px]"></span>
+                            </div>
+                            <div class="flex flex-wrap items-baseline gap-y-1">
                                 <span>ตำบล</span>
                                 <span id="doc-subdistrict" class="doc-fill flex-1 min-w-[110px]"></span>
                                 <span class="ml-2">อำเภอ</span>
@@ -1653,6 +1996,24 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">เบอร์โทรศัพท์</label>
                         <input type="tel" id="edit-member-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน / ต. / อ. / จ.)</label>
+                        <input type="text" id="edit-member-address" placeholder="เช่น 55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div class="sm:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">ตำบล</label>
+                            <input type="text" id="edit-member-subdistrict" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">อำเภอ</label>
+                            <input type="text" id="edit-member-district" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">จังหวัด</label>
+                            <input type="text" id="edit-member-province" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
+                        </div>
                     </div>
                     <div class="sm:col-span-2">
                         <div class="flex items-center justify-between mb-1">
@@ -1878,15 +2239,15 @@
         };
 
         const STORAGE_KEYS = {
-            MEMBERS: 'satun_2570_members_v5',
+            MEMBERS: 'satun_2570_members_v6',
             SETTINGS: 'satun_2570_settings_v5',
             LOGS: 'satun_2570_audit_logs_v5',
             LOCKOUT: 'satun_2570_verify_lockout_v5',
             FB_CONFIG: 'satun_2570_firebase_config_v1'
         };
 
-        const DEFAULT_ADMIN_PASS_HASH = "e6a41c79a4b7d9e771b953bb2b4628d402927d9fc69e32c8b023989ef7f8c2a5"; // fallback computed dynamically on init
-        const DEFAULT_ADMIN_PLAIN = "satun2570";
+        const DEFAULT_ADMIN_MEMBER_ID = "03373";
+        const DEFAULT_ADMIN_PASS_HASH = "269e022f0fcd89043fb5a64fa6d36c80aa71b0abc889c32bd45147e5e9751d77";
 
         // Global State
         let systemInitialized = false;
@@ -1906,12 +2267,24 @@
             regOpenAt: "2026-12-10T08:30",
             regCloseAt: "2026-12-25T16:30",
             regMode: "auto", // 'auto' | 'force_open' | 'force_closed'
-            primaryQuota: 68,
+            primaryQuota: 84,
             replacementWindowHours: 48,
-            adminPassHash: ""
+            adminMemberId: "03373",
+            adminPassHash: "",
+            rosterAccessMode: "public", // 'public' | 'masked' | 'passcode' | 'admin_only'
+            rosterPasscodeHash: "",
+            allowPublicRosterPrint: true,
+            requireConfirmLinkToken: false,
+            confirmLinkToken: "",
+            publicSiteBaseUrl: "https://satun-coop-2570.vercel.app/"
         };
 
         let isAdminAuthenticated = sessionStorage.getItem('satun_admin_auth') === '1';
+        let isRosterPasscodeUnlocked = sessionStorage.getItem('satun_roster_unlocked') === '1';
+        let activeUrlMode = ''; // '' | 'confirm' | 'status' | 'board' | 'admin'
+        let activeConfirmLinkKey = sessionStorage.getItem('satun_confirm_link_key') || '';
+        let urlDeepLinkApplied = false;
+        let lastCheckedStatusMemberId = '';
         let verifiedMemberSessionId = null;
         let verifiedSessionNationalId = "";
         let activeModalMember = null;
@@ -1928,139 +2301,139 @@
         // Official Eligible Roster 2570: [round, memberId, fullName, tier, queueOrder, refYear, birthDateIso, affiliation]
         // รอบที่ 1 (ตัวจริง 1-35 = 35 ราย) + รอบที่ 2 (ตัวจริง 36-68 = 33 ราย) + สำรอง 1-65 (65 ราย) = รวม 133 ราย
         const OFFICIAL_ROSTER_2570 = [
-            [1, "55", "นางสุนิสา จิตต์วโรดม", "primary", 1, "35", "1965-11-13", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [1, "997", "นางสุขมาลย์ พัฒนศิริ", "primary", 2, "41", "1967-07-06", "ข้าราชการ สสจ.สตูล"],
-            [1, "1123", "นางสุภาพรรณ ปาละสัน", "primary", 3, "42", "1973-11-10", "ข้าราชการโรงพยาบาลละงู"],
-            [1, "1420", "นางสดุดี ชื่นจิต", "primary", 4, "45", "1979-10-06", "ข้าราชการ รพ.มะนัง"],
-            [1, "1638", "น.ส.เปมิกรณ์ แก้วสงค์", "primary", 5, "49", "1981-08-29", "สมาชิกโอนย้าย"],
-            [1, "1665", "นางเปรมจิต สุวรรณตรี", "primary", 6, "50", "1979-06-01", "ข้าราชการโรงพยาบาลสตูล"],
-            [1, "1739", "นายสมภพ สุวรรณกิจ", "primary", 7, "51", "1983-12-24", "ข้าราชการ รพ.มะนัง"],
-            [1, "1899", "นางสุไวยา สุวรรณกิจ", "primary", 8, "54", "1986-10-10", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [1, "1962", "นางฮามีด๊ะ เจ๊ะเฮ็ง", "primary", 9, "50", "1978-05-10", "ข้าราชการโรงพยาบาลควนโดน"],
-            [1, "1976", "นางฮาซียะห์ ดวงตา", "primary", 10, "54", "1987-09-22", "ข้าราชการโรงพยาบาลละงู"],
-            [1, "1981", "นายเลิศวิทย์ รัตนะ", "primary", 11, "55", "1979-11-23", "ข้าราชการ สสจ.สตูล"],
-            [1, "2003", "นายดนัย นราจร", "primary", 12, "55", "1984-09-13", "ข้าราชการโรงพยาบาลสตูล"],
-            [1, "2015", "นางกรรณิการ์ ปานทอง", "primary", 13, "55", "1983-11-18", "ข้าราชการ สสอ.เมือง"],
-            [1, "2052", "น.ส.มัติกา บูเก็ม", "primary", 14, "55", "1987-10-11", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [1, "2046", "นางจัลวาตีย์ มามะ", "primary", 15, "55", "1983-12-18", "ข้าราชการ สสอ.ละงู"],
-            [1, "2251", "น.ส.กัตติกา ไพเราะ", "primary", 16, "56", "1980-02-08", "ข้าราชการโรงพยาบาลละงู"],
-            [1, "2295", "น.ส.อารอฟ๊ะห์ ชาญน้ำ", "primary", 17, "56", "1990-06-29", "ข้าราชการ สสอ.ละงู"],
-            [1, "2373", "น.ส.ภัทรวดี กาสา", "primary", 18, "57", "1983-05-19", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล"],
-            [1, "2454", "นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน", "primary", 19, "57", "1976-09-01", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [1, "2503", "นางกานต์ธนี ปัญญายาว", "primary", 20, "49", "1981-09-03", "ข้าราชการโรงพยาบาลท่าแพ"],
-            [1, "2540", "น.ส.กมลทิพย์ เกียรติจรูญเลิศ", "primary", 21, "60", "1988-09-10", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [1, "2573", "นางสุพร จิตร์วิรัตน์", "primary", 22, "61", "1959-10-15", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [1, "2594", "น.ส.อัสมา ร่มโพธิ์ทอง", "primary", 23, "62", "1988-11-08", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [1, "2609", "น.ส.ฮาหยาด มรรคาเขต", "primary", 24, "62", "1988-05-01", "ข้าราชการโรงพยาบาลละงู"],
-            [1, "2617", "นายนิธิศ สุธากุล", "primary", 25, "62", "1990-11-29", "ข้าราชการ สสจ.สตูล"],
-            [1, "2624", "นายรณชัย ทันยุภัก", "primary", 26, "63", "1987-03-17", "ข้าราชการ สสอ.เมือง"],
-            [1, "2639", "น.ส.อนุสริน หวังกุหลำ", "primary", 27, "63", "1987-06-09", "ข้าราชการ สสจ.สตูล"],
-            [1, "2644", "น.ส.จันทร์ศรี ควนข้อง", "primary", 28, "63", "1987-02-16", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [1, "2681", "นายสุวิทย์ เส็นสามารถ", "primary", 29, "63", "1991-10-06", "ข้าราชการโรงพยาบาลท่าแพ"],
-            [1, "2684", "น.ส.นรีรัตน์ หมันเส็น", "primary", 30, "63", "1993-02-18", "ข้าราชการโรงพยาบาลละงู"],
-            [1, "2689", "นายปรัชญา เสียมไหม", "primary", 31, "63", "1987-06-06", "ข้าราชการ รพ.มะนัง"],
-            [1, "2697", "น.ส.ณัฐสิมา ประทีปอนันต์", "primary", 32, "63", "1993-04-19", "ข้าราชการ สสจ.สตูล"],
-            [1, "2708", "นายอิสมาแอล เตบสัน", "primary", 33, "63", "1986-06-24", "ข้าราชการ สสจ.สตูล"],
-            [1, "2738", "นายสุทธินันท์ มานะกล้า", "primary", 34, "64", "1978-03-18", "ข้าราชการ สสจ.สตูล"],
-            [1, "2751", "น.ส.อัซมี่ ร่มโพธิ์ทอง", "primary", 35, "64", "1992-10-18", "ข้าราชการโรงพยาบาลควนโดน"],
-            [2, "1022", "นางอุบล เถื่อนทิม", "primary", 36, "54", "1976-04-05", "สมาชิกโอนย้าย"],
-            [2, "01486", "น.ส.ศิริมา ยุทธการกำธร", "primary", 37, "55", "1967-06-10", "ข้าราชการ สสจ.สตูล"],
-            [2, "01965", "นายนัตพล หีมปอง", "primary", 38, "55", "1988-01-29", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "1297", "นายวรวิทย์ กาเส็มส๊ะ", "primary", 39, "55", "1978-10-22", "ข้าราชการ สสจ.สตูล"],
-            [2, "0192", "นางจินตนา เรืองหิรัญ", "primary", 40, "56", "1965-12-15", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "02129", "นางวีรเกต จันทร์จักษุ", "primary", 41, "56", "1987-02-08", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "01445", "นางเกศินี ดาหลาย", "primary", 42, "56", "1957-01-14", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "983", "น.ส.อุศมาภรณ์ เพชรหนูเสด", "primary", 43, "56", "1975-06-04", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "1105", "น.ส.ธัญธร บุญมิ่ง", "primary", 44, "56", "1974-03-09", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "01225", "นางมณีพร เกปัน", "primary", 45, "56", "1977-01-03", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "00824", "นายเกษม ไปรฮูยัน", "primary", 46, "57", "1971-10-07", "ข้าราชการ สสจ.สตูล"],
-            [2, "00109", "น.ส.ปิ่นทอง มามวลทรัพย์", "primary", 47, "57", "1965-10-29", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "00125", "นางศิริวรรณ ปิ่นละมัย", "primary", 48, "57", "1962-10-09", "สมาชิกชำระเอง"],
-            [2, "2192", "นายพันธการต์ สะอีด", "primary", 49, "58", "1987-08-02", "ข้าราชการ สสอ.ละงู"],
-            [2, "1684", "นางสุดา งะสมัน", "primary", 50, "58", "1979-08-09", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "00588", "นางนันทนา ศรีคำแท้", "primary", 51, "59", "1969-11-03", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "191", "นางกันยาพร ไชยศักดิ์", "primary", 52, "59", "1966-05-25", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "836", "นางอมรรัตน์ ด้วยกาแด", "primary", 53, "59", "1972-06-28", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "72", "น.ส.ดารณี ดุลยาภรณ์", "primary", 54, "59", "1961-03-01", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "22", "นางเสาวภา กาญจนวงศ์", "primary", 55, "59", "1961-06-02", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "02191", "นางจุวัยนีย์ กองบก", "primary", 56, "59", "1987-08-10", "ข้าราชการ สสอ.ละงู"],
-            [2, "00061", "นางวาสนา ขจรเจริญกุล", "primary", 57, "59", "1964-03-17", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "534", "นางยุพา ปังแลมาเส็น", "primary", 58, "60", "1970-10-08", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "760", "นางลักษณา เยรานี", "primary", 59, "60", "1971-07-10", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "825", "นายคเณศ หนูน้อย", "primary", 60, "60", "1977-02-25", "ข้าราชการ สสก.มะนัง"],
-            [2, "826", "นางจงจิตต์ จันทร์อินทร์", "primary", 61, "60", "1966-10-10", "ข้าราชการ สสอ.ทุ่งหว้า"],
-            [2, "839", "น.ส.ศศิธร หวันบิหลาย", "primary", 62, "60", "1963-03-22", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [2, "930", "น.ส.สุนิสา เรืองสุข", "primary", 63, "60", "1967-11-17", "ลูกจ้างประจำโรงพยาบาลสตูล"],
-            [2, "986", "นางสุรัชดา อุมายี", "primary", 64, "60", "1976-04-25", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "917", "น.ส.นิศารัตน์ สำเร", "primary", 65, "60", "1976-12-02", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "597", "นางฮาวา สวาหลัง", "primary", 66, "61", "1964-03-22", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "659", "นางวันเพ็ญ หวังชัย", "primary", 67, "61", "1970-12-11", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "725", "นายอภิชาติ ปัจฉิมศิริ", "primary", 68, "61", "1974-07-05", "ข้าราชการ สสอ.ทุ่งหว้า"],
-            [2, "790", "นางธิรารัตน์ ฉ่ำแสง", "waitlist", 1, "61", "1976-08-22", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "855", "นายกอเฉ็ม บุญดาหา", "waitlist", 2, "61", "1975-11-10", "ข้าราชการ สสอ.ควนกาหลง"],
-            [2, "1370", "นางสุพร หวันเก", "waitlist", 3, "61", "1975-04-02", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "2030", "น.ส.นุสรีญา แดหวามาลัย", "waitlist", 4, "61", "1984-06-06", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "2725", "นางสุนันทา ปัจฉิมศิริ", "waitlist", 5, "61", "1971-10-31", "สมาชิกโอนย้าย"],
-            [2, "2333", "น.ส.อัญชนิษา ไชยแก้ว", "waitlist", 6, "62", "1984-02-11", "สมาชิกชำระเอง"],
-            [2, "01075", "นางอัญชลี ชาชะ", "waitlist", 7, "62", "1960-04-30", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [2, "1180", "นางสุวรรณา ยาแบโด", "waitlist", 8, "62", "1977-05-05", "ข้าราชการ สสจ.สตูล"],
-            [2, "1078", "นางรัชนี เตาวะโต", "waitlist", 9, "62", "1971-09-30", "ข้าราชการโรงพยาบาลท่าแพ"],
-            [2, "2031", "น.ส.ชวนพิศ โสสนุ้ย", "waitlist", 10, "62", "1986-06-03", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "1053", "น.ส.เนตรรวีร์ บุญรัตนไมตรี", "waitlist", 11, "62", "1975-03-19", "ข้าราชการโรงพยาบาลท่าแพ"],
-            [2, "2281", "น.ส.ชะบา วิชาธิคุณ", "waitlist", 12, "63", "1973-12-07", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล"],
-            [2, "2018", "น.ส.ฮามีน๊ะ ก๊กใหญ่", "waitlist", 13, "63", "1986-12-01", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล"],
-            [2, "02099", "นางดุษฎี คงวัฒนานนท์", "waitlist", 14, "63", "1972-03-19", "ลูกจ้างชั่วคราวโรงพยาบาลทุ่งหว้า"],
-            [2, "1236", "นายนิติ ศรีอินทร์เกื้อ", "waitlist", 15, "63", "1974-10-29", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "02268", "น.ส.มอเรียม คงสวัสดิ์", "waitlist", 16, "63", "1986-09-02", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล"],
-            [2, "1381", "นางจุรีพร มานะกล้า", "waitlist", 17, "63", "1977-10-04", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "1720", "นายยุทธนา ยีเส็น", "waitlist", 18, "63", "1973-07-03", "ลูกจ้างชั่วคราวโรงพยาบาลควนกาหลง"],
-            [2, "1371", "นายจรูญ น้อยฤทธิ์", "waitlist", 19, "63", "1968-05-14", "ลูกจ้างประจำโรงพยาบาลละงู"],
-            [2, "01497", "น.ส.วัชรี รุ่งรักษา", "waitlist", 20, "63", "1971-01-06", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [2, "1703", "นายฐาปนันท์ บริบาล", "waitlist", 21, "63", "1979-08-15", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "1430", "นางปิยาภรณ์ ไพบูลย์", "waitlist", 22, "63", "1978-06-08", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "1484", "นางอนุรดี พลไทย", "waitlist", 23, "63", "1979-05-14", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "689", "นายรุ่งศักดิ์ จอสกุล", "waitlist", 24, "63", "1971-12-18", "ข้าราชการ สสอ.ละงู"],
-            [2, "1903", "นางวรุณี ปกติง", "waitlist", 25, "65", "1973-05-21", "ข้าราชการ สสอ.ละงู"],
-            [2, "1465", "น.ส.พรทิพย์ ไหมบุญแก้ว", "waitlist", 26, "65", "1968-09-06", "ลูกจ้างประจำโรงพยาบาลสตูล"],
-            [2, "2060", "นางเบญจวรรณ ใจอย็น", "waitlist", 27, "65", "1972-01-01", "ข้าราชการ สสจ.สตูล"],
-            [2, "2033", "น.ส.ชลธิดา วุ่นหนู", "waitlist", 28, "65", "1988-11-22", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "01786", "น.ส.อัญคนาย์ พูลสวัสดิ์", "waitlist", 29, "65", "1977-08-18", "ข้าราชการ สสจ.สตูล"],
-            [2, "1433", "น.ส.ลลิตา ยะฝา", "waitlist", 30, "65", "1980-04-23", "ข้าราชการ สสอ.ควนโดน"],
-            [2, "01744", "นางรสิกา จาวดี", "waitlist", 31, "65", "1984-06-06", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "1635", "น.ส.แด่ห์ร๊ะ จิตรเที่ยง", "waitlist", 32, "65", "1982-02-07", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "850", "น.ส.บุปผา พนมคุณ", "waitlist", 33, "65", "1978-02-13", "ข้าราชการ สสอ.เมือง"],
-            [2, "01111", "นางแสงศิริ ลิ่มไตรรัตน์", "waitlist", 34, "65", "1970-10-17", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "01468", "นางดวงดาว โสมณะ", "waitlist", 35, "65", "1977-08-12", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "2320", "น.ส.ปวีณา มรรคาเขต", "waitlist", 36, "65", "1980-01-30", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "638", "น.ส.ดวงใจ เกื้อคลัง", "waitlist", 37, "65", "1972-09-22", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [2, "2293", "น.ส.นูรีบ๊ะ หลังเศษ", "waitlist", 38, "66", "1988-09-25", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "1765", "น.ส.ภิญญดา แสงภักดี", "waitlist", 39, "66", "1975-06-13", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "2259", "นางชลิดา อร่ามรักษ์เสรี", "waitlist", 40, "66", "1978-02-12", "ลูกจ้างชั่วคราวโรงพยาบาลละงู"],
-            [2, "1858", "น.ส.สุกัลยา เทศอาเส็น", "waitlist", 41, "66", "1985-03-02", "ข้าราชการ สสอ.ท่าแพ"],
-            [2, "182", "นางปิยวรรณ มหาวิตร", "waitlist", 42, "66", "1958-07-16", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "1915", "นางทัศนาวดี สุขเสนีย์", "waitlist", 43, "66", "1967-08-08", "ข้าราชการบำนาญ สสจ.สตูล"],
-            [2, "02753", "น.ส.วราภรณ์ หมีนสัน", "waitlist", 44, "66", "1987-07-21", "ข้าราชการโรงพยาบาลสตูล"],
-            [2, "2219", "น.ส.อาซีซ๊ะ ฉาดหลี", "waitlist", 45, "66", "1986-06-10", "ข้าราชการ สสอ.เมือง"],
-            [2, "1979", "น.ส.ยารอน๊ะ หมาดสา", "waitlist", 46, "66", "1986-03-10", "ข้าราชการ สสอ.เมือง"],
-            [2, "00774", "นางณัฏฐณิชา รัตนดิลก ณภูเก็ต", "waitlist", 47, "66", "1974-11-15", "ข้าราชการบำนาญโรงพยาบาลสตูล"],
-            [2, "2494", "นางสุธิดาหลังเกต", "waitlist", 48, "66", "1970-02-18", "ลูกจ้างประจำโรงพยาบาลสตูล"],
-            [2, "02582", "น.ส.มริณา แดงงาม", "waitlist", 49, "67", "1992-03-22", "ข้าราชการ สสจ.สตูล"],
-            [2, "03347", "นายศิโรตม์ เหมปันดัน", "waitlist", 50, "67", "1980-12-10", "พนักงานของรัฐโรงพยาบาลสตูล"],
-            [2, "2328", "นางนูรอัยนี นกเกษม", "waitlist", 51, "67", "1989-11-15", "ข้าราชการ สสอ.ละงู"],
-            [2, "01318", "นายประดิษฐ์ รัตนพันธ์", "waitlist", 52, "67", "1968-09-17", "ข้าราชการ สสจ.สตูล"],
-            [2, "02554", "น.ส.กูฮัจย๊ะ สัญญา", "waitlist", 53, "68", "1982-07-17", "ข้าราชการ สสจ.สตูล"],
-            [2, "1841", "น.ส.ปาริตตา ลารีนู", "waitlist", 54, "68", "1983-10-08", "ข้าราชการ สสอ.ท่าแพ"],
-            [2, "01301", "น.ส.ณัชชา ลิมาน", "waitlist", 55, "68", "1978-09-29", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "2616", "น.ส.วิญญู หิมมา", "waitlist", 56, "68", "1978-12-15", "ข้าราชการโรงพยาบาลละงู"],
-            [2, "03336", "นางสาวอมรรัตน์ ไข่เศษ", "waitlist", 57, "68", "1989-06-22", "ข้าราชการ สสอ.ควนกาหลง"],
-            [2, "2403", "นายอริญชัย หลงเก", "waitlist", 58, "68", "1986-04-03", "ข้าราชการ สสอ.ละงู"],
-            [2, "1963", "น.ส.อรวัฒน์ วงศ์เมฆ", "waitlist", 59, "68", "1987-03-09", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "1989", "นางอารม แก้วดำ", "waitlist", 60, "68", "1978-03-17", "ข้าราชการโรงพยาบาลทุ่งหว้า"],
-            [2, "2158", "นางรอซีดา แหล่ทองคำ", "waitlist", 61, "68", "1990-04-04", "ข้าราชการ สสอ.เมือง"],
-            [2, "02528", "นางซาโลนี สาดาเร่", "waitlist", 62, "68", "1968-11-01", "สมาชิกชำระเอง"],
-            [2, "2660", "น.ส.ญามีล๊ะ หลงสมัน", "waitlist", 63, "69", "1995-01-23", "ข้าราชการ สสอ.ท่าแพ"],
-            [2, "2379", "นายอาหมีด โต๊ะหลัง", "waitlist", 64, "69", "1988-04-09", "ข้าราชการโรงพยาบาลควนกาหลง"],
-            [2, "2705", "นายวรวิทย์ นาหาบผล", "waitlist", 65, "69", "1984-09-21", "ข้าราชการโรงพยาบาลควนกาหลง"]
+            [1, "55", "นางสุนิสา จิตต์วโรดม", "primary", 1, "35", "1965-11-13", "ข้าราชการบำนาญโรงพยาบาลสตูล", "55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [1, "997", "นางสุขมาลย์ พัฒนศิริ", "primary", 2, "41", "1967-07-06", "ข้าราชการ สสจ.สตูล", "18/19 ถ.ยาตราสวัสดี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [1, "1123", "นางสุภาพรรณ ปาละสัน", "primary", 3, "42", "1973-11-10", "ข้าราชการโรงพยาบาลละงู", "234 ม.5 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [1, "1420", "นางสดุดี ชื่นจิต", "primary", 4, "45", "1979-10-06", "ข้าราชการ รพ.มะนัง", "5 ม.3 ต.นิคมพัฒนา อ.กิ่งอำเภอมะนัง จ.สตูล", "นิคมพัฒนา", "มะนัง", "สตูล"],
+            [1, "1638", "น.ส.เปมิกรณ์ แก้วสงค์", "primary", 5, "49", "1981-08-29", "สมาชิกโอนย้าย", "บ.83 ม.5 ต.นิคมพัฒนา อ.กิ่งอำเภอมะนัง จ.สตูล", "นิคมพัฒนา", "มะนัง", "สตูล"],
+            [1, "1665", "นางเปรมจิต สุวรรณตรี", "primary", 6, "50", "1979-06-01", "ข้าราชการโรงพยาบาลสตูล", "164 ม.5 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [1, "1739", "นายสมภพ สุวรรณกิจ", "primary", 7, "51", "1983-12-24", "ข้าราชการ รพ.มะนัง", "1/16 ม.2 ต.ควนกาหลง อ.ควนกาหลง จ.สตูล", "ควนกาหลง", "ควนกาหลง", "สตูล"],
+            [1, "1899", "นางสุไวยา สุวรรณกิจ", "primary", 8, "54", "1986-10-10", "ข้าราชการโรงพยาบาลควนกาหลง", "352 ม.14 ต.ละงู อ.ละงู จ.สตูล", "ละงู", "ละงู", "สตูล"],
+            [1, "1962", "นางฮามีด๊ะ เจ๊ะเฮ็ง", "primary", 9, "50", "1978-05-10", "ข้าราชการโรงพยาบาลควนโดน", "304 ม.1 ต.ควนโดน อ.ควนโดน จ.สตูล", "ควนโดน", "ควนโดน", "สตูล"],
+            [1, "1976", "นางฮาซียะห์ ดวงตา", "primary", 10, "54", "1987-09-22", "ข้าราชการโรงพยาบาลละงู", "58 ม.7 ต.สาคร อ.ท่าแพ จ.สตูล", "สาคร", "ท่าแพ", "สตูล"],
+            [1, "1981", "นายเลิศวิทย์ รัตนะ", "primary", 11, "55", "1979-11-23", "ข้าราชการ สสจ.สตูล", "595 ม.7 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [1, "2003", "นายดนัย นราจร", "primary", 12, "55", "1984-09-13", "ข้าราชการโรงพยาบาลสตูล", "500/9 หมู่บ้านศุภกรณ์ปาร์ควิว 2 ซ.คลองขุด 32 ม.4 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [1, "2015", "นางกรรณิการ์ ปานทอง", "primary", 13, "55", "1983-11-18", "ข้าราชการ สสอ.เมือง", "652/20 ม.6 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [1, "2052", "น.ส.มัติกา บูเก็ม", "primary", 14, "55", "1987-10-11", "ข้าราชการโรงพยาบาลทุ่งหว้า", "73 ม.6 ต.สาคร อ.ท่าแพ จ.สตูล", "สาคร", "ท่าแพ", "สตูล"],
+            [1, "2046", "นางจัลวาตีย์ มามะ", "primary", 15, "55", "1983-12-18", "ข้าราชการ สสอ.ละงู", "167 ม.4 ถ.ละงู-ปากบารา ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [1, "2251", "น.ส.กัตติกา ไพเราะ", "primary", 16, "56", "1980-02-08", "ข้าราชการโรงพยาบาลละงู", "16/31 ถ.ยาตราสวัสดี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [1, "2295", "น.ส.อารอฟ๊ะห์ ชาญน้ำ", "primary", 17, "56", "1990-06-29", "ข้าราชการ สสอ.ละงู", "112 ม.6 ต.แหลมสน อ.ละงู จ.สตูล", "แหลมสน", "ละงู", "สตูล"],
+            [1, "2373", "น.ส.ภัทรวดี กาสา", "primary", 18, "57", "1983-05-19", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล", "84 ม.1 ต.บ้านควน อ.เมืองสตูล จ.สตูล", "บ้านควน", "เมืองสตูล", "สตูล"],
+            [1, "2454", "นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน", "primary", 19, "57", "1976-09-01", "ข้าราชการโรงพยาบาลควนกาหลง", "138 ม.3 ต.เขาขาว อ.ละงู จ.สตูล", "เขาขาว", "ละงู", "สตูล"],
+            [1, "2503", "นางกานต์ธนี ปัญญายาว", "primary", 20, "49", "1981-09-03", "ข้าราชการโรงพยาบาลท่าแพ", "141 ม.4 ต.ท่าแพ อ.ท่าแพ จ.สตูล", "ท่าแพ", "ท่าแพ", "สตูล"],
+            [1, "2540", "น.ส.กมลทิพย์ เกียรติจรูญเลิศ", "primary", 21, "60", "1988-09-10", "ข้าราชการโรงพยาบาลทุ่งหว้า", "118 ม.8 ถ.ตรัง-สตูล ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [1, "2573", "นางสุพร จิตร์วิรัตน์", "primary", 22, "61", "1959-10-15", "ข้าราชการบำนาญ สสจ.สตูล", "155 ม.2 ถ.ฉลุง-ละงู ต.ท่าแพ อ.ท่าแพ จ.สตูล", "ท่าแพ", "ท่าแพ", "สตูล"],
+            [1, "2594", "น.ส.อัสมา ร่มโพธิ์ทอง", "primary", 23, "62", "1988-11-08", "ข้าราชการโรงพยาบาลควนกาหลง", "164 ม.8 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"],
+            [1, "2609", "น.ส.ฮาหยาด มรรคาเขต", "primary", 24, "62", "1988-05-01", "ข้าราชการโรงพยาบาลละงู", "144 ม.13 ต.ละงู อ.ละงู จ.สตูล", "ละงู", "ละงู", "สตูล"],
+            [1, "2617", "นายนิธิศ สุธากุล", "primary", 25, "62", "1990-11-29", "ข้าราชการ สสจ.สตูล", "165/3 ถ.ปานชูรำลึก ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [1, "2624", "นายรณชัย ทันยุภัก", "primary", 26, "63", "1987-03-17", "ข้าราชการ สสอ.เมือง", "73 ม.6 ต.สาคร อ.ท่าแพ จ.สตูล", "สาคร", "ท่าแพ", "สตูล"],
+            [1, "2639", "น.ส.อนุสริน หวังกุหลำ", "primary", 27, "63", "1987-06-09", "ข้าราชการ สสจ.สตูล", "335 ม.2 ต.ควนโดน อ.ควนโดน จ.สตูล", "ควนโดน", "ควนโดน", "สตูล"],
+            [1, "2644", "น.ส.จันทร์ศรี ควนข้อง", "primary", 28, "63", "1987-02-16", "ข้าราชการโรงพยาบาลทุ่งหว้า", "51 ม.4 ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [1, "2681", "นายสุวิทย์ เส็นสามารถ", "primary", 29, "63", "1991-10-06", "ข้าราชการโรงพยาบาลท่าแพ", "137/1 ม.3 ต.ท่าแพ อ.ท่าแพ จ.สตูล", "ท่าแพ", "ท่าแพ", "สตูล"],
+            [1, "2684", "น.ส.นรีรัตน์ หมันเส็น", "primary", 30, "63", "1993-02-18", "ข้าราชการโรงพยาบาลละงู", "180 ม.7 ต.ย่านซื่อ อ.ควนโดน จ.สตูล", "ย่านซื่อ", "ควนโดน", "สตูล"],
+            [1, "2689", "นายปรัชญา เสียมไหม", "primary", 31, "63", "1987-06-06", "ข้าราชการ รพ.มะนัง", "100 ม.3 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [1, "2697", "น.ส.ณัฐสิมา ประทีปอนันต์", "primary", 32, "63", "1993-04-19", "ข้าราชการ สสจ.สตูล", "144/9 ถ.ยาตราสวัสดี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [1, "2708", "นายอิสมาแอล เตบสัน", "primary", 33, "63", "1986-06-24", "ข้าราชการ สสจ.สตูล", "93 ม.6 ต.ท่าแพ อ.ท่าแพ จ.สตูล", "ท่าแพ", "ท่าแพ", "สตูล"],
+            [1, "2738", "นายสุทธินันท์ มานะกล้า", "primary", 34, "64", "1978-03-18", "ข้าราชการ สสจ.สตูล", "132 ม.1 ต.เขาขาว อ.ละงู จ.สตูล", "เขาขาว", "ละงู", "สตูล"],
+            [1, "2751", "น.ส.อัซมี่ ร่มโพธิ์ทอง", "primary", 35, "64", "1992-10-18", "ข้าราชการโรงพยาบาลควนโดน", "164 ม.8 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"],
+            [2, "1022", "นางอุบล เถื่อนทิม", "primary", 36, "54", "1976-04-05", "สมาชิกโอนย้าย", "37 ม.3 ต.ป่าแก่บ่อหิน อ.ทุ่งหว้า จ.สตูล", "ป่าแก่บ่อหิน", "ทุ่งหว้า", "สตูล"],
+            [2, "01486", "น.ส.ศิริมา ยุทธการกำธร", "primary", 37, "55", "1967-06-10", "ข้าราชการ สสจ.สตูล", "55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "01965", "นายนัตพล หีมปอง", "primary", 38, "55", "1988-01-29", "ข้าราชการโรงพยาบาลทุ่งหว้า", "2/4 ม.4 ถ.ตรัง-สตูล ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [2, "1297", "นายวรวิทย์ กาเส็มส๊ะ", "primary", 39, "55", "1978-10-22", "ข้าราชการ สสจ.สตูล", "274 ม.6 ต.แประ อ.ท่าแพ จ.สตูล", "แประ", "ท่าแพ", "สตูล"],
+            [2, "0192", "นางจินตนา เรืองหิรัญ", "primary", 40, "56", "1965-12-15", "ข้าราชการบำนาญโรงพยาบาลสตูล", "137/43 ถ.ปานชูรำลึก ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "02129", "นางวีรเกต จันทร์จักษุ", "primary", 41, "56", "1987-02-08", "ข้าราชการโรงพยาบาลสตูล", "519 ม.4 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "01445", "นางเกศินี ดาหลาย", "primary", 42, "56", "1957-01-14", "ข้าราชการบำนาญโรงพยาบาลสตูล", "55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "983", "น.ส.อุศมาภรณ์ เพชรหนูเสด", "primary", 43, "56", "1975-06-04", "ข้าราชการโรงพยาบาลควนกาหลง", "675 ม.7 ถ.ยนตรการกำธร ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "1105", "น.ส.ธัญธร บุญมิ่ง", "primary", 44, "56", "1974-03-09", "ข้าราชการโรงพยาบาลควนกาหลง", "95/1 ม.3 ต.อุใดเจริญ อ.ควนกาหลง จ.สตูล", "อุใดเจริญ", "ควนกาหลง", "สตูล"],
+            [2, "01225", "นางมณีพร เกปัน", "primary", 45, "56", "1977-01-03", "ข้าราชการโรงพยาบาลควนกาหลง", "1 ม.5 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"],
+            [2, "00824", "นายเกษม ไปรฮูยัน", "primary", 46, "57", "1971-10-07", "ข้าราชการ สสจ.สตูล", "219 ถ.สฤษดิ์ภูมินารถ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "00109", "น.ส.ปิ่นทอง มามวลทรัพย์", "primary", 47, "57", "1965-10-29", "ข้าราชการบำนาญโรงพยาบาลสตูล", "107 ถ.เรืองฤทธิ์จรูญ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "00125", "นางศิริวรรณ ปิ่นละมัย", "primary", 48, "57", "1962-10-09", "สมาชิกชำระเอง", "575/15 ม.4 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "2192", "นายพันธการต์ สะอีด", "primary", 49, "58", "1987-08-02", "ข้าราชการ สสอ.ละงู", "126 ม.4 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "1684", "นางสุดา งะสมัน", "primary", 50, "58", "1979-08-09", "ข้าราชการโรงพยาบาลสตูล", "420 ม.4 ต.ละงู อ.ละงู จ.สตูล", "ละงู", "ละงู", "สตูล"],
+            [2, "00588", "นางนันทนา ศรีคำแท้", "primary", 51, "59", "1969-11-03", "ข้าราชการโรงพยาบาลสตูล", "246 ม.4 ต.เกตรี อ.เมืองสตูล จ.สตูล", "เกตรี", "เมืองสตูล", "สตูล"],
+            [2, "191", "นางกันยาพร ไชยศักดิ์", "primary", 52, "59", "1966-05-25", "ข้าราชการบำนาญโรงพยาบาลสตูล", "135/9 ถ.ปานชูรำลึก ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "836", "นางอมรรัตน์ ด้วยกาแด", "primary", 53, "59", "1972-06-28", "ข้าราชการโรงพยาบาลสตูล", "4/15 ถ.สตูลธานี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "72", "น.ส.ดารณี ดุลยาภรณ์", "primary", 54, "59", "1961-03-01", "ข้าราชการบำนาญโรงพยาบาลสตูล", "1/64 ถ.สตูลธานี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "22", "นางเสาวภา กาญจนวงศ์", "primary", 55, "59", "1961-06-02", "ข้าราชการบำนาญโรงพยาบาลสตูล", "244 ม.2 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "02191", "นางจุวัยนีย์ กองบก", "primary", 56, "59", "1987-08-10", "ข้าราชการ สสอ.ละงู", "688 ม.4 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "00061", "นางวาสนา ขจรเจริญกุล", "primary", 57, "59", "1964-03-17", "ข้าราชการบำนาญโรงพยาบาลสตูล", "176/5 ม.5 ถ.สมันตประดิษฐ์ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "534", "นางยุพา ปังแลมาเส็น", "primary", 58, "60", "1970-10-08", "ข้าราชการโรงพยาบาลละงู", "393 ถ.ยาตราสวัสดิ์ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "760", "นางลักษณา เยรานี", "primary", 59, "60", "1971-07-10", "ข้าราชการโรงพยาบาลละงู", "248-249 ม.4 ถ.ละงู-ทุ่งหว้า ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "825", "นายคเณศ หนูน้อย", "primary", 60, "60", "1977-02-25", "ข้าราชการ สสก.มะนัง", "247 ม.10 ต.ทุ่งนุ้ย อ.ควนกาหลง จ.สตูล", "ทุ่งนุ้ย", "ควนกาหลง", "สตูล"],
+            [2, "826", "นางจงจิตต์ จันทร์อินทร์", "primary", 61, "60", "1966-10-10", "ข้าราชการ สสอ.ทุ่งหว้า", "96/20 ม.2 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [2, "839", "น.ส.ศศิธร หวันบิหลาย", "primary", 62, "60", "1963-03-22", "ข้าราชการบำนาญ สสจ.สตูล", "3 ม.6 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "930", "น.ส.สุนิสา เรืองสุข", "primary", 63, "60", "1967-11-17", "ลูกจ้างประจำโรงพยาบาลสตูล", "93 ซ.15 ถ.โชคสมาน 5 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา", "หาดใหญ่", "หาดใหญ่", "สงขลา"],
+            [2, "986", "นางสุรัชดา อุมายี", "primary", 64, "60", "1976-04-25", "ข้าราชการโรงพยาบาลทุ่งหว้า", "25 ม.6 ต.ท่าแพ อ.ท่าแพ จ.สตูล", "ท่าแพ", "ท่าแพ", "สตูล"],
+            [2, "917", "น.ส.นิศารัตน์ สำเร", "primary", 65, "60", "1976-12-02", "ข้าราชการโรงพยาบาลสตูล", "21 ม.1 ต.น้ำผุด อ.ละงู จ.สตูล", "น้ำผุด", "ละงู", "สตูล"],
+            [2, "597", "นางฮาวา สวาหลัง", "primary", 66, "61", "1964-03-22", "ข้าราชการบำนาญโรงพยาบาลสตูล", "189/47 ถ.เรืองฤทธิ์จรูญ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "659", "นางวันเพ็ญ หวังชัย", "primary", 67, "61", "1970-12-11", "ข้าราชการโรงพยาบาลสตูล", "365/2 ม.1 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "725", "นายอภิชาติ ปัจฉิมศิริ", "primary", 68, "61", "1974-07-05", "ข้าราชการ สสอ.ทุ่งหว้า", "32/5 ม.2 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [2, "790", "นางธิรารัตน์ ฉ่ำแสง", "waitlist", 1, "61", "1976-08-22", "ข้าราชการโรงพยาบาลสตูล", "596/5 ม.4 ถ.ยนตรการกำธร ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "855", "นายกอเฉ็ม บุญดาหา", "waitlist", 2, "61", "1975-11-10", "ข้าราชการ สสอ.ควนกาหลง", "80 ม.4 ต.ท่าเรือ อ.ท่าแพ จ.สตูล", "ท่าเรือ", "ท่าแพ", "สตูล"],
+            [2, "1370", "นางสุพร หวันเก", "waitlist", 3, "61", "1975-04-02", "ข้าราชการโรงพยาบาลละงู", "372 ม.1 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "2030", "น.ส.นุสรีญา แดหวามาลัย", "waitlist", 4, "61", "1984-06-06", "ข้าราชการโรงพยาบาลสตูล", "121 ม.2 ต.ควนโดน อ.ควนโดน จ.สตูล", "ควนโดน", "ควนโดน", "สตูล"],
+            [2, "2725", "นางสุนันทา ปัจฉิมศิริ", "waitlist", 5, "61", "1971-10-31", "สมาชิกโอนย้าย", "32/5 ม.2 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [2, "2333", "น.ส.อัญชนิษา ไชยแก้ว", "waitlist", 6, "62", "1984-02-11", "สมาชิกชำระเอง", "297/15 ถ.นิพัทธ์สงเคราะห์3 ต.หาดใหญ่ อ.หาดใหญ่ จ.สงขลา", "หาดใหญ่", "หาดใหญ่", "สงขลา"],
+            [2, "01075", "นางอัญชลี ชาชะ", "waitlist", 7, "62", "1960-04-30", "ข้าราชการบำนาญ สสจ.สตูล", "81 ถ.1 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "1180", "นางสุวรรณา ยาแบโด", "waitlist", 8, "62", "1977-05-05", "ข้าราชการ สสจ.สตูล", "30/1 ม.3 ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [2, "1078", "นางรัชนี เตาวะโต", "waitlist", 9, "62", "1971-09-30", "ข้าราชการโรงพยาบาลท่าแพ", "90 ม.7 ต.ฉลุง อ.เมืองสตูล จ.สตูล", "ฉลุง", "เมืองสตูล", "สตูล"],
+            [2, "2031", "น.ส.ชวนพิศ โสสนุ้ย", "waitlist", 10, "62", "1986-06-03", "ข้าราชการโรงพยาบาลสตูล", "24/6 ม.1 ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [2, "1053", "น.ส.เนตรรวีร์ บุญรัตนไมตรี", "waitlist", 11, "62", "1975-03-19", "ข้าราชการโรงพยาบาลท่าแพ", "บ.32-32/1 ถ.ปานชูรำลึก ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "2281", "น.ส.ชะบา วิชาธิคุณ", "waitlist", 12, "63", "1973-12-07", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล", "246 ม.7 ถ.ยนตรการกำธร ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "2018", "น.ส.ฮามีน๊ะ ก๊กใหญ่", "waitlist", 13, "63", "1986-12-01", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล", "4 ม.5 ต.ควนขัน อ.เมืองสตูล จ.สตูล", "ควนขัน", "เมืองสตูล", "สตูล"],
+            [2, "02099", "นางดุษฎี คงวัฒนานนท์", "waitlist", 14, "63", "1972-03-19", "ลูกจ้างชั่วคราวโรงพยาบาลทุ่งหว้า", "98 ม.5 ต.ป่าแก่บ่อหิน อ.ทุ่งหว้า จ.สตูล", "ป่าแก่บ่อหิน", "ทุ่งหว้า", "สตูล"],
+            [2, "1236", "นายนิติ ศรีอินทร์เกื้อ", "waitlist", 15, "63", "1974-10-29", "ข้าราชการโรงพยาบาลสตูล", "1100/8 ม.4 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "02268", "น.ส.มอเรียม คงสวัสดิ์", "waitlist", 16, "63", "1986-09-02", "ลูกจ้างชั่วคราวเงินบำรุงโรงพยาบาลสตูล", "277 ม.2 ต.เกตรี อ.เมืองสตูล จ.สตูล", "เกตรี", "เมืองสตูล", "สตูล"],
+            [2, "1381", "นางจุรีพร มานะกล้า", "waitlist", 17, "63", "1977-10-04", "ข้าราชการโรงพยาบาลละงู", "132 ม.1 ต.เขาขาว อ.ละงู จ.สตูล", "เขาขาว", "ละงู", "สตูล"],
+            [2, "1720", "นายยุทธนา ยีเส็น", "waitlist", 18, "63", "1973-07-03", "ลูกจ้างชั่วคราวโรงพยาบาลควนกาหลง", "248 ม.7 ต.ควนกาหลง อ.ควนกาหลง จ.สตูล", "ควนกาหลง", "ควนกาหลง", "สตูล"],
+            [2, "1371", "นายจรูญ น้อยฤทธิ์", "waitlist", 19, "63", "1968-05-14", "ลูกจ้างประจำโรงพยาบาลละงู", "193 ม.11 ถ.ละงู-ทุ่งหว้า ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "01497", "น.ส.วัชรี รุ่งรักษา", "waitlist", 20, "63", "1971-01-06", "ข้าราชการบำนาญ สสจ.สตูล", "315 ม.2 ถ.ยนตรการกำธร ต.ฉลุง อ.เมืองสตูล จ.สตูล", "ฉลุง", "เมืองสตูล", "สตูล"],
+            [2, "1703", "นายฐาปนันท์ บริบาล", "waitlist", 21, "63", "1979-08-15", "ข้าราชการโรงพยาบาลควนกาหลง", "90 ม.7 ถ.ประชาสงเคราะห์ ต.ควนกาหลง อ.ควนกาหลง จ.สตูล", "ควนกาหลง", "ควนกาหลง", "สตูล"],
+            [2, "1430", "นางปิยาภรณ์ ไพบูลย์", "waitlist", 22, "63", "1978-06-08", "ข้าราชการโรงพยาบาลควนกาหลง", "125 ต.ควนกาหลง อ.ควนกาหลง จ.สตูล", "ควนกาหลง", "ควนกาหลง", "สตูล"],
+            [2, "1484", "นางอนุรดี พลไทย", "waitlist", 23, "63", "1979-05-14", "ข้าราชการโรงพยาบาลควนกาหลง", "48 ม.6 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"],
+            [2, "689", "นายรุ่งศักดิ์ จอสกุล", "waitlist", 24, "63", "1971-12-18", "ข้าราชการ สสอ.ละงู", "838 ม.3 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "1903", "นางวรุณี ปกติง", "waitlist", 25, "65", "1973-05-21", "ข้าราชการ สสอ.ละงู", "24 ม.6 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"],
+            [2, "1465", "น.ส.พรทิพย์ ไหมบุญแก้ว", "waitlist", 26, "65", "1968-09-06", "ลูกจ้างประจำโรงพยาบาลสตูล", "2 ม.4 ต.ท้ายสำเภา อ.พระพรหม จ.นครศรีธรรมราช", "ท้ายสำเภา", "พระพรหม", "นครศรีธรรมราช"],
+            [2, "2060", "นางเบญจวรรณ ใจอย็น", "waitlist", 27, "65", "1972-01-01", "ข้าราชการ สสจ.สตูล", "865 ม.2 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "2033", "น.ส.ชลธิดา วุ่นหนู", "waitlist", 28, "65", "1988-11-22", "ข้าราชการโรงพยาบาลสตูล", "134/4 ถ.สตูลธานี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "01786", "น.ส.อัญคนาย์ พูลสวัสดิ์", "waitlist", 29, "65", "1977-08-18", "ข้าราชการ สสจ.สตูล", "640 ม.2 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "1433", "น.ส.ลลิตา ยะฝา", "waitlist", 30, "65", "1980-04-23", "ข้าราชการ สสอ.ควนโดน", "234 ม.5 ต.ควนสตอ อ.เมืองสตูล จ.สตูล", "ควนสตอ", "เมืองสตูล", "สตูล"],
+            [2, "01744", "นางรสิกา จาวดี", "waitlist", 31, "65", "1984-06-06", "ข้าราชการโรงพยาบาลทุ่งหว้า", "13 ม.3 ต.ทุ่งหว้า อ.ทุ่งหว้า จ.สตูล", "ทุ่งหว้า", "ทุ่งหว้า", "สตูล"],
+            [2, "1635", "น.ส.แด่ห์ร๊ะ จิตรเที่ยง", "waitlist", 32, "65", "1982-02-07", "ข้าราชการโรงพยาบาลทุ่งหว้า", "บ.32 ต.ตันหยงโป อ.เมืองสตูล จ.สตูล", "ตันหยงโป", "เมืองสตูล", "สตูล"],
+            [2, "850", "น.ส.บุปผา พนมคุณ", "waitlist", 33, "65", "1978-02-13", "ข้าราชการ สสอ.เมือง", "137 ม.5 ต.ควนโพธิ์ อ.เมืองสตูล จ.สตูล", "ควนโพธิ์", "เมืองสตูล", "สตูล"],
+            [2, "01111", "นางแสงศิริ ลิ่มไตรรัตน์", "waitlist", 34, "65", "1970-10-17", "ข้าราชการโรงพยาบาลละงู", "131/1 ถ.ปานชูรำลึก ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "01468", "นางดวงดาว โสมณะ", "waitlist", 35, "65", "1977-08-12", "ข้าราชการโรงพยาบาลละงู", "398 ม.2 ถ.ละงู-ปากบารา ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "2320", "น.ส.ปวีณา มรรคาเขต", "waitlist", 36, "65", "1980-01-30", "ข้าราชการโรงพยาบาลสตูล", "188 ม.2 ต.ทุ่งนุ้ย อ.ควนกาหลง จ.สตูล", "ทุ่งนุ้ย", "ควนกาหลง", "สตูล"],
+            [2, "638", "น.ส.ดวงใจ เกื้อคลัง", "waitlist", 37, "65", "1972-09-22", "ข้าราชการบำนาญ สสจ.สตูล", "11 ม.5 ต.เกตรี อ.เมืองสตูล จ.สตูล", "เกตรี", "เมืองสตูล", "สตูล"],
+            [2, "2293", "น.ส.นูรีบ๊ะ หลังเศษ", "waitlist", 38, "66", "1988-09-25", "ข้าราชการโรงพยาบาลทุ่งหว้า", "459 ม.17 ต.ละงู อ.ละงู จ.สตูล", "ละงู", "ละงู", "สตูล"],
+            [2, "1765", "น.ส.ภิญญดา แสงภักดี", "waitlist", 39, "66", "1975-06-13", "ข้าราชการโรงพยาบาลทุ่งหว้า", "40 ม.3 ต.ขอนคลาน อ.ทุ่งหว้า จ.สตูล", "ขอนคลาน", "ทุ่งหว้า", "สตูล"],
+            [2, "2259", "นางชลิดา อร่ามรักษ์เสรี", "waitlist", 40, "66", "1978-02-12", "ลูกจ้างชั่วคราวโรงพยาบาลละงู", "497 ม.4 ต.ปากน้ำ อ.ละงู จ.สตูล", "ปากน้ำ", "ละงู", "สตูล"],
+            [2, "1858", "น.ส.สุกัลยา เทศอาเส็น", "waitlist", 41, "66", "1985-03-02", "ข้าราชการ สสอ.ท่าแพ", "62 ม.4 ต.ย่านซื่อ อ.ควนโดน จ.สตูล", "ย่านซื่อ", "ควนโดน", "สตูล"],
+            [2, "182", "นางปิยวรรณ มหาวิตร", "waitlist", 42, "66", "1958-07-16", "ข้าราชการบำนาญโรงพยาบาลสตูล", "134/25 ถ.ยาตราสวัสดี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "1915", "นางทัศนาวดี สุขเสนีย์", "waitlist", 43, "66", "1967-08-08", "ข้าราชการบำนาญ สสจ.สตูล", "12/1 ถ.ซอย.1 ถ.คูหาประเวศน์ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "02753", "น.ส.วราภรณ์ หมีนสัน", "waitlist", 44, "66", "1987-07-21", "ข้าราชการโรงพยาบาลสตูล", "90 ม.3 ต.แหลมสน อ.ละงู จ.สตูล", "แหลมสน", "ละงู", "สตูล"],
+            [2, "2219", "น.ส.อาซีซ๊ะ ฉาดหลี", "waitlist", 45, "66", "1986-06-10", "ข้าราชการ สสอ.เมือง", "258 ม.5 ต.ควนโพธิ์ อ.เมืองสตูล จ.สตูล", "ควนโพธิ์", "เมืองสตูล", "สตูล"],
+            [2, "1979", "น.ส.ยารอน๊ะ หมาดสา", "waitlist", 46, "66", "1986-03-10", "ข้าราชการ สสอ.เมือง", "142 ม.5 ต.เกตรี อ.เมืองสตูล จ.สตูล", "เกตรี", "เมืองสตูล", "สตูล"],
+            [2, "00774", "นางณัฏฐณิชา รัตนดิลก ณภูเก็ต", "waitlist", 47, "66", "1974-11-15", "ข้าราชการบำนาญโรงพยาบาลสตูล", "112 ถ.สมันตประดิษฐ์ ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "2494", "นางสุธิดา หลังเกต", "waitlist", 48, "66", "1970-02-18", "ลูกจ้างประจำโรงพยาบาลสตูล", "49/11 ถ.สตูลธานี ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"],
+            [2, "02582", "น.ส.มริณา แดงงาม", "waitlist", 49, "67", "1992-03-22", "ข้าราชการ สสจ.สตูล", "121 ม.3 ต.ทุ่งนุ้ย อ.ควนกาหลง จ.สตูล", "ทุ่งนุ้ย", "ควนกาหลง", "สตูล"],
+            [2, "03347", "นายศิโรตม์ เหมปันดัน", "waitlist", 50, "67", "1980-12-10", "พนักงานของรัฐโรงพยาบาลสตูล", "146 ม.2 ต.ตำมะลัง อ.เมืองสตูล จ.สตูล", "ตำมะลัง", "เมืองสตูล", "สตูล"],
+            [2, "2328", "นางนูรอัยนี นกเกษม", "waitlist", 51, "67", "1989-11-15", "ข้าราชการ สสอ.ละงู", "200 ม.16 ต.ละงู อ.ละงู จ.สตูล", "ละงู", "ละงู", "สตูล"],
+            [2, "01318", "นายประดิษฐ์ รัตนพันธ์", "waitlist", 52, "67", "1968-09-17", "ข้าราชการ สสจ.สตูล", "166 ม.4 ต.คลองขุด อ.เมืองสตูล จ.สตูล", "คลองขุด", "เมืองสตูล", "สตูล"],
+            [2, "02554", "น.ส.กูฮัจย๊ะ สัญญา", "waitlist", 53, "68", "1982-07-17", "ข้าราชการ สสจ.สตูล", "126 ม.6 ต.ย่านซื่อ อ.ควนโดน จ.สตูล", "ย่านซื่อ", "ควนโดน", "สตูล"],
+            [2, "1841", "น.ส.ปาริตตา ลารีนู", "waitlist", 54, "68", "1983-10-08", "ข้าราชการ สสอ.ท่าแพ", "56 ม.4 ต.สาคร อ.ท่าแพ จ.สตูล", "สาคร", "ท่าแพ", "สตูล"],
+            [2, "01301", "น.ส.ณัชชา ลิมาน", "waitlist", 55, "68", "1978-09-29", "ข้าราชการโรงพยาบาลทุ่งหว้า", "39/4 ม.3 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [2, "2616", "น.ส.วิญญู หิมมา", "waitlist", 56, "68", "1978-12-15", "ข้าราชการโรงพยาบาลละงู", "70 ม.1 ต.แหลมสน อ.ละงู จ.สตูล", "แหลมสน", "ละงู", "สตูล"],
+            [2, "03336", "นางสาวอมรรัตน์ ไข่เศษ", "waitlist", 57, "68", "1989-06-22", "ข้าราชการ สสอ.ควนกาหลง", "241 ม.9 ต.ปาล์มพัฒนา อ.มะนัง จ.สตูล", "ปาล์มพัฒนา", "มะนัง", "สตูล"],
+            [2, "2403", "นายอริญชัย หลงเก", "waitlist", 58, "68", "1986-04-03", "ข้าราชการ สสอ.ละงู", "300 ม.1 ถ.ฉลุง-ละงู ต.ท่าเรือ อ.ท่าแพ จ.สตูล", "ท่าเรือ", "ท่าแพ", "สตูล"],
+            [2, "1963", "น.ส.อรวัฒน์ วงศ์เมฆ", "waitlist", 59, "68", "1987-03-09", "ข้าราชการโรงพยาบาลทุ่งหว้า", "96 ม.5 ต.ป่าแก่บ่อหิน อ.ทุ่งหว้า จ.สตูล", "ป่าแก่บ่อหิน", "ทุ่งหว้า", "สตูล"],
+            [2, "1989", "นางอารม แก้วดำ", "waitlist", 60, "68", "1978-03-17", "ข้าราชการโรงพยาบาลทุ่งหว้า", "12/2 ม.2 ต.นาทอน อ.ทุ่งหว้า จ.สตูล", "นาทอน", "ทุ่งหว้า", "สตูล"],
+            [2, "2158", "นางรอซีดา แหล่ทองคำ", "waitlist", 61, "68", "1990-04-04", "ข้าราชการ สสอ.เมือง", "373 ม.3 ต.บ้านควน อ.เมืองสตูล จ.สตูล", "บ้านควน", "เมืองสตูล", "สตูล"],
+            [2, "02528", "นางซาโลนี สาดาเร่", "waitlist", 62, "68", "1968-11-01", "สมาชิกชำระเอง", "933 ม.4 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"],
+            [2, "2660", "น.ส.ญามีล๊ะ หลงสมัน", "waitlist", 63, "69", "1995-01-23", "ข้าราชการ สสอ.ท่าแพ", "45 ม.4 ต.ย่านซื่อ อ.ควนโดน จ.สตูล", "ย่านซื่อ", "ควนโดน", "สตูล"],
+            [2, "2379", "นายอาหมีด โต๊ะหลัง", "waitlist", 64, "69", "1988-04-09", "ข้าราชการโรงพยาบาลควนกาหลง", "6 ม.2 ต.แประ อ.ท่าแพ จ.สตูล", "แประ", "ท่าแพ", "สตูล"],
+            [2, "2705", "นายวรวิทย์ นาหาบผล", "waitlist", 65, "69", "1984-09-21", "ข้าราชการโรงพยาบาลควนกาหลง", "148 ม.4 ต.ควนสตอ อ.ควนโดน จ.สตูล", "ควนสตอ", "ควนโดน", "สตูล"]
         ];
 
         function computeSeedAge(isoDate) {
@@ -2074,7 +2447,7 @@
             return age > 0 ? String(age) : '';
         }
 
-        const DEFAULT_SEED_MEMBERS = OFFICIAL_ROSTER_2570.map(([round, memberId, fullName, tier, queueOrder, refYear, birthDate, affiliation], idx) => ({
+        const DEFAULT_SEED_MEMBERS = OFFICIAL_ROSTER_2570.map(([round, memberId, fullName, tier, queueOrder, refYear, birthDate, affiliation, address, subdistrict, district, province], idx) => ({
             id: `coop2570_${String(idx + 1).padStart(3, '0')}_${memberId}`,
             round,
             refYear,
@@ -2087,9 +2460,10 @@
             affiliation,
             phone: "",
             religion: "อิสลาม",
-            subdistrict: "",
-            district: "",
-            province: "สตูล",
+            address: address || "",
+            subdistrict: subdistrict || "",
+            district: district || "",
+            province: province || "สตูล",
             nationalId: "",
             boardingPoint: "สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด",
             medicalInfo: "ไม่มี",
@@ -2168,6 +2542,19 @@
             return s.slice(0, 3) + '***';
         }
 
+        function maskFullName(fullName) {
+            const s = String(fullName ?? '').trim();
+            if (!s) return '-';
+            const parts = s.split(/\s+/);
+            if (parts.length >= 2) {
+                const first = parts[0];
+                const last = parts.slice(1).join(' ');
+                const maskedLast = last.length <= 2 ? '***' : last.slice(0, 2) + '***';
+                return `${first} ${maskedLast}`;
+            }
+            return s.length <= 4 ? s.slice(0, 2) + '***' : s.slice(0, 4) + '***';
+        }
+
         function maskNationalId(nid) {
             const d = normalizeDigits(nid);
             if (d.length !== 13) return '-';
@@ -2180,13 +2567,51 @@
                 const buf = await crypto.subtle.digest('SHA-256', enc);
                 return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            // Simple fallback hash for non-HTTPS file:// contexts without crypto.subtle
-            let h = 2166136261;
-            for (let i = 0; i < text.length; i++) {
-                h ^= text.charCodeAt(i);
-                h = Math.imul(h, 16777619);
+            // Pure-JS standard SHA-256 fallback for non-HTTPS file:// contexts
+            const bytes = new TextEncoder().encode(text);
+            const K = [
+                0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+                0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+                0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+                0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+                0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+                0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+                0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+                0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+            ];
+            let H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+            const l = bytes.length;
+            const bitLen = l * 8;
+            const padLen = ((l + 9 + 63) >> 6) << 6;
+            const msg = new Uint8Array(padLen);
+            msg.set(bytes);
+            msg[l] = 0x80;
+            const dv = new DataView(msg.buffer);
+            dv.setUint32(padLen - 8, Math.floor(bitLen / 0x100000000), false);
+            dv.setUint32(padLen - 4, bitLen >>> 0, false);
+            const W = new Uint32Array(64);
+            const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+            for (let i = 0; i < padLen; i += 64) {
+                for (let j = 0; j < 16; j++) W[j] = dv.getUint32(i + j * 4, false);
+                for (let j = 16; j < 64; j++) {
+                    const s0 = rotr(W[j-15], 7) ^ rotr(W[j-15], 18) ^ (W[j-15] >>> 3);
+                    const s1 = rotr(W[j-2], 17) ^ rotr(W[j-2], 19) ^ (W[j-2] >>> 10);
+                    W[j] = (W[j-16] + s0 + W[j-7] + s1) >>> 0;
+                }
+                let [a, b, c, d, e, f, g, h] = H;
+                for (let j = 0; j < 64; j++) {
+                    const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                    const ch = (e & f) ^ (~e & g);
+                    const t1 = (h + S1 + ch + K[j] + W[j]) >>> 0;
+                    const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                    const maj = (a & b) ^ (a & c) ^ (b & c);
+                    const t2 = (S0 + maj) >>> 0;
+                    h = g; g = f; f = e; e = (d + t1) >>> 0;
+                    d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+                }
+                H = [(H[0]+a)>>>0,(H[1]+b)>>>0,(H[2]+c)>>>0,(H[3]+d)>>>0,(H[4]+e)>>>0,(H[5]+f)>>>0,(H[6]+g)>>>0,(H[7]+h)>>>0];
             }
-            return 'fnv_' + (h >>> 0).toString(16);
+            return H.map(x => x.toString(16).padStart(8, '0')).join('');
         }
 
         function formatThaiDateTime(dateInput) {
@@ -3512,6 +3937,7 @@
             document.getElementById('field-affiliation').value = m.affiliation || '';
             document.getElementById('field-phone').value = m.phone || '';
             document.getElementById('field-religion').value = m.religion || 'อิสลาม';
+            document.getElementById('field-address').value = m.address || '';
             document.getElementById('field-subdistrict').value = m.subdistrict || '';
             document.getElementById('field-district').value = m.district || '';
             document.getElementById('field-province').value = m.province || 'สตูล';
@@ -3677,6 +4103,7 @@
                 affiliation: document.getElementById('field-affiliation').value.trim(),
                 phone: document.getElementById('field-phone').value.trim(),
                 religion: document.getElementById('field-religion').value,
+                address: document.getElementById('field-address').value.trim(),
                 subdistrict: document.getElementById('field-subdistrict').value.trim(),
                 district: document.getElementById('field-district').value.trim(),
                 province: document.getElementById('field-province').value.trim(),
@@ -3744,10 +4171,244 @@
             }
         }
 
-        // ==================== TAB 2: PUBLIC STATUS TABLE (PDPA SAFE) ====================
+        // ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ====================
+        window.handleStatusCheckSubmit = function(e) {
+            if (e) e.preventDefault();
+            const rawInput = document.getElementById('status-check-memberId')?.value || '';
+            const norm = normalizeMemberId(rawInput);
+            if (!norm) {
+                showToast("กรุณากรอกเลขทะเบียนสมาชิกของท่าน", "warning");
+                return;
+            }
+            const member = membersData.find(m => normalizeMemberId(m.memberId) === norm);
+            lastCheckedStatusMemberId = norm;
+            renderStatusCheckCard(member, rawInput.trim());
+        };
+
+        window.clearStatusCheckResult = function() {
+            lastCheckedStatusMemberId = '';
+            const inp = document.getElementById('status-check-memberId');
+            if (inp) inp.value = '';
+            document.getElementById('status-check-result')?.classList.add('hidden');
+            document.getElementById('status-check-empty-hint')?.classList.remove('hidden');
+        };
+
+        function renderStatusCheckCard(m, searchedText = '') {
+            const box = document.getElementById('status-check-result');
+            const hint = document.getElementById('status-check-empty-hint');
+            if (!box) return;
+            box.classList.remove('hidden');
+            if (hint) hint.classList.add('hidden');
+
+            if (!m) {
+                box.innerHTML = `
+                    <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 flex items-start gap-3">
+                        <i class="fa-solid fa-circle-xmark text-rose-600 text-xl mt-0.5"></i>
+                        <div>
+                            <div class="font-prompt font-bold text-rose-900">ไม่พบเลขทะเบียนสมาชิก "${escapeHtml(searchedText)}" ในฐานข้อมูลผู้มีสิทธิ</div>
+                            <p class="text-xs sm:text-sm text-rose-700 mt-1">
+                                กรุณาตรวจสอบเลขทะเบียนสมาชิกให้ถูกต้องอีกครั้ง (สามารถกรอกแบบมีหรือไม่มีเลข 0 นำหน้าได้) หรือติดต่อเจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด
+                            </p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            const isWaitlist = m.tier === 'waitlist';
+            const roundBadge = m.round ? `<span class="px-2 py-0.5 rounded-md text-xs font-prompt bg-white/80 text-slate-700 border border-slate-200">รอบที่ ${escapeHtml(m.round)}</span>` : '';
+            const groupBadge = isWaitlist
+                ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-bold bg-amber-100 text-amber-800 border border-amber-200">รายชื่อสำรอง ลำดับที่ #${escapeHtml(m.queueOrder)}</span>`
+                : `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-bold bg-sky-100 text-sky-900 border border-sky-200">ผู้มีสิทธิตัวจริง ลำดับที่ #${escapeHtml(m.queueOrder)}</span>`;
+
+            let statusBg = 'bg-amber-50 border-amber-200 text-amber-900';
+            let statusIcon = 'fa-regular fa-clock text-amber-600';
+            let statusTitle = isWaitlist ? `อยู่ในรายชื่อสำรอง ลำดับที่ ${m.queueOrder}` : 'รอดำเนินการยืนยันสิทธิ';
+            let statusSub = isWaitlist
+                ? 'ขณะนี้ท่านอยู่ในคิวรายชื่อสำรอง กรุณารอเจ้าหน้าที่สหกรณ์ฯ แจ้งเรียกสิทธิเมื่อมีผู้สละสิทธิหรือพ้นกำหนดเวลา'
+                : 'ท่านมีสิทธิเข้าร่วมโครงการ กรุณาดำเนินการยืนยันสิทธิภายในกำหนดเวลา';
+
+            if (m.status === 'confirmed') {
+                statusBg = 'bg-emerald-50 border-emerald-200 text-emerald-900';
+                statusIcon = 'fa-solid fa-circle-check text-emerald-600';
+                statusTitle = 'ยืนยันสิทธิเข้าร่วมโครงการเรียบร้อยแล้ว';
+                statusSub = m.signDay
+                    ? `บันทึกยืนยันสิทธิเมื่อวันที่ ${m.signDay} ${m.signMonth} พ.ศ. ${m.signYear}`
+                    : 'ระบบได้รับข้อมูลการยืนยันสิทธิของท่านเรียบร้อยแล้ว';
+            } else if (m.status === 'declined') {
+                statusBg = 'bg-rose-50 border-rose-200 text-rose-900';
+                statusIcon = 'fa-solid fa-circle-xmark text-rose-600';
+                statusTitle = 'แจ้งสละสิทธิการเข้าร่วมโครงการแล้ว';
+                statusSub = m.declineReason ? `เหตุผล: ${m.declineReason}` : 'ท่านได้บันทึกแจ้งสละสิทธิเรียบร้อยแล้ว';
+            } else if (m.status === 'expired' || isMemberOverdue(m)) {
+                statusBg = 'bg-slate-100 border-slate-300 text-slate-800';
+                statusIcon = 'fa-solid fa-hourglass-end text-slate-600';
+                statusTitle = 'พ้นกำหนดระยะเวลายืนยันสิทธิแล้ว';
+                statusSub = 'กรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ หากมีเหตุจำเป็น';
+            }
+
+            const deadline = getMemberEffectiveDeadline(m);
+            const deadlineDisplay = isWaitlist
+                ? 'รอเจ้าหน้าที่อนุมัติเรียกสิทธิ'
+                : (deadline ? formatThaiDateTime(deadline) : 'ตามกำหนดรอบหลัก');
+
+            const seatMatch = getPairingMatchStatus(m, 'seat');
+            const roomMatch = getPairingMatchStatus(m, 'room');
+            const matchBadgeText = (st) => st === 'mutual'
+                ? '<span class="text-emerald-700 font-semibold">(จับคู่ตรงกัน 2 ฝ่าย)</span>'
+                : (st === 'one_way' ? '<span class="text-amber-700">(รออีกฝ่ายระบุคู่ตรงกัน)</span>' : '');
+
+            const submitCheck = canMemberSubmitNow(m);
+            let actionButtonsHtml = '';
+            if (m.status === 'confirmed') {
+                actionButtonsHtml = `
+                    <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-5 py-2.5 rounded-xl bg-[#0f294a] hover:bg-[#173b69] text-white font-prompt font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-file-pdf"></i> ดู / พิมพ์เอกสารบันทึกข้อตกลง A4
+                    </button>
+                `;
+            } else if (!isWaitlist && m.status === 'pending' && submitCheck.allowed) {
+                actionButtonsHtml = `
+                    <button type="button" onclick="goToConfirmFromStatusCheck('${escapeHtml(m.memberId)}')" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs sm:text-sm transition inline-flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-file-signature"></i> ไปหน้ายืนยันสิทธิของฉันทันที
+                    </button>
+                `;
+            }
+
+            box.innerHTML = `
+                <div class="rounded-2xl border-2 ${statusBg} p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-3 border-b border-black/10">
+                        <div class="flex items-start gap-3">
+                            <i class="${statusIcon} text-2xl mt-0.5"></i>
+                            <div>
+                                <div class="font-prompt font-bold text-base sm:text-lg">${escapeHtml(statusTitle)}</div>
+                                <p class="text-xs sm:text-sm opacity-90 mt-0.5">${escapeHtml(statusSub)}</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">${groupBadge} ${roundBadge}</div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs sm:text-sm">
+                        <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                            <div class="text-[11px] text-slate-500 font-prompt">ชื่อ - นามสกุล</div>
+                            <div class="font-bold text-slate-900 mt-0.5">${escapeHtml(m.fullName)}</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                            <div class="text-[11px] text-slate-500 font-prompt">เลขสมาชิก / สังกัด</div>
+                            <div class="font-semibold text-slate-800 mt-0.5"><span class="font-mono">${escapeHtml(m.memberId)}</span> • ${escapeHtml(m.affiliation || '-')}</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                            <div class="text-[11px] text-slate-500 font-prompt">กำหนดเวลายืนยันสิทธิ</div>
+                            <div class="font-semibold text-slate-800 mt-0.5">${escapeHtml(deadlineDisplay)}</div>
+                        </div>
+                        <div class="bg-white/80 rounded-xl p-3 border border-black/5">
+                            <div class="text-[11px] text-slate-500 font-prompt">การรับรองเอกสารโดยเจ้าหน้าที่</div>
+                            <div class="font-semibold mt-0.5 ${m.officerVerified ? 'text-emerald-700' : 'text-slate-600'}">
+                                ${m.officerVerified ? '<i class="fa-solid fa-stamp mr-1"></i> เจ้าหน้าที่ลงนามรับรองแล้ว' : (m.status === 'confirmed' ? 'รอเจ้าหน้าที่ตรวจสอบ/รับรอง' : '-')}
+                            </div>
+                        </div>
+                    </div>
+
+                    ${m.status === 'confirmed' ? `
+                        <div class="bg-white/80 rounded-xl p-3.5 border border-black/5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div>
+                                <span class="text-slate-500 font-prompt">คู่ที่นั่งเดินทาง:</span>
+                                <strong class="text-slate-800 ml-1">${m.seatPartnerName ? `${escapeHtml(m.seatPartnerName)} (${escapeHtml(m.seatPartnerMemberId)})` : 'ไม่ระบุ / ตามสหกรณ์จัดให้'}</strong>
+                                ${matchBadgeText(seatMatch)}
+                            </div>
+                            <div>
+                                <span class="text-slate-500 font-prompt">คู่ห้องพัก:</span>
+                                <strong class="text-slate-800 ml-1">${m.roomPartnerName ? `${escapeHtml(m.roomPartnerName)} (${escapeHtml(m.roomPartnerMemberId)})` : 'ไม่ระบุ / ตามสหกรณ์จัดให้'}</strong>
+                                ${matchBadgeText(roomMatch)}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${actionButtonsHtml ? `<div class="pt-1 flex flex-wrap gap-2 justify-end">${actionButtonsHtml}</div>` : ''}
+                </div>
+            `;
+        }
+
+        window.goToConfirmFromStatusCheck = function(memberId) {
+            const verifyInput = document.getElementById('verify-memberId');
+            if (verifyInput) verifyInput.value = memberId || '';
+            const formTabBtn = document.getElementById('tab-btn-form');
+            if (formTabBtn) formTabBtn.classList.remove('hidden');
+            switchTab('form');
+            const nidInput = document.getElementById('verify-nationalId');
+            if (nidInput) setTimeout(() => nidInput.focus(), 100);
+        };
+
+        // ==================== TAB 3: PUBLIC ROSTER TABLE (ACCESS CONTROLLED) ====================
+        function getEffectiveRosterAccessMode() {
+            return projectSettings.rosterAccessMode || 'public';
+        }
+
+        window.unlockRosterWithPasscode = async function(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('roster-passcode-input')?.value || '';
+            if (!input.trim()) {
+                showToast("กรุณากรอกรหัสผ่านเข้าดูรายชื่อ", "warning");
+                return;
+            }
+            const inputHash = await sha256Hex(input.trim());
+            if (projectSettings.rosterPasscodeHash && inputHash === projectSettings.rosterPasscodeHash) {
+                isRosterPasscodeUnlocked = true;
+                sessionStorage.setItem('satun_roster_unlocked', '1');
+                document.getElementById('roster-passcode-input').value = '';
+                renderMemberTable();
+                showToast("ปลดล็อกสิทธิ์การเข้าดูประกาศรายชื่อเรียบร้อยแล้ว", "success");
+            } else {
+                showToast("รหัสผ่านเข้าดูรายชื่อไม่ถูกต้อง", "error");
+            }
+        };
+
         window.renderMemberTable = function() {
             const tbody = document.getElementById('members-table-body');
             if (!tbody) return;
+
+            const accessMode = getEffectiveRosterAccessMode();
+            const accessBadge = document.getElementById('roster-access-badge');
+            const toolbar = document.getElementById('roster-toolbar-controls');
+            const adminOnlyGate = document.getElementById('roster-admin-only-gate');
+            const passcodeGate = document.getElementById('roster-passcode-gate');
+            const tableWrapper = document.getElementById('roster-table-wrapper');
+            const printBtn = document.getElementById('btn-print-roster-public');
+
+            const modeLabels = {
+                public: { text: 'เปิดสาธารณะ', cls: 'bg-emerald-100 text-emerald-800' },
+                masked: { text: 'สาธารณะ (ปกปิดชื่อ PDPA)', cls: 'bg-sky-100 text-sky-800' },
+                passcode: { text: 'จำกัดด้วยรหัสผ่าน', cls: 'bg-amber-100 text-amber-800' },
+                admin_only: { text: 'เฉพาะเจ้าหน้าที่เท่านั้น', cls: 'bg-rose-100 text-rose-800' }
+            };
+            const modeMeta = modeLabels[accessMode] || modeLabels.public;
+            if (accessBadge) {
+                accessBadge.className = `px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold ${modeMeta.cls}`;
+                accessBadge.textContent = isAdminAuthenticated && accessMode !== 'public'
+                    ? `${modeMeta.text} (มุมมองเจ้าหน้าที่)`
+                    : modeMeta.text;
+            }
+
+            const canViewTable = isAdminAuthenticated
+                || accessMode === 'public'
+                || accessMode === 'masked'
+                || (accessMode === 'passcode' && isRosterPasscodeUnlocked);
+
+            if (!canViewTable) {
+                if (toolbar) toolbar.classList.add('hidden');
+                if (tableWrapper) tableWrapper.classList.add('hidden');
+                if (adminOnlyGate) adminOnlyGate.classList.toggle('hidden', accessMode !== 'admin_only');
+                if (passcodeGate) passcodeGate.classList.toggle('hidden', accessMode !== 'passcode');
+                tbody.innerHTML = '';
+                return;
+            }
+
+            if (toolbar) toolbar.classList.remove('hidden');
+            if (tableWrapper) tableWrapper.classList.remove('hidden');
+            if (adminOnlyGate) adminOnlyGate.classList.add('hidden');
+            if (passcodeGate) passcodeGate.classList.add('hidden');
+
+            const canPrint = isAdminAuthenticated || (projectSettings.allowPublicRosterPrint !== false);
+            if (printBtn) printBtn.classList.toggle('hidden', !canPrint);
 
             const queryStr = (document.getElementById('list-search-input')?.value || '').toLowerCase().trim();
             const statusFilter = document.getElementById('list-status-filter')?.value || 'all';
@@ -3777,6 +4438,8 @@
                 return;
             }
 
+            const shouldMaskName = !isAdminAuthenticated && accessMode === 'masked';
+
             tbody.innerHTML = filtered.map((m) => {
                 const roundTag = m.round ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(m.round)}</span>` : '';
                 const tierBadge = m.tier === 'waitlist'
@@ -3803,14 +4466,18 @@
                     ? escapeHtml(m.memberId)
                     : escapeHtml(maskMemberId(m.memberId));
 
+                const displayFullName = (shouldMaskName && verifiedMemberSessionId !== m.id)
+                    ? escapeHtml(maskFullName(m.fullName))
+                    : escapeHtml(m.fullName);
+
                 return `
                     <tr class="hover:bg-slate-50/80 transition">
                         <td class="py-3 px-3 whitespace-nowrap">
                             ${tierBadge}
-                            ${m.replacedFromName ? `<div class="text-[10px] text-amber-700 mt-0.5">เรียกแทน: ${escapeHtml(m.replacedFromName)}</div>` : ''}
+                            ${m.replacedFromName ? `<div class="text-[10px] text-amber-700 mt-0.5">เรียกแทน: ${escapeHtml(shouldMaskName ? maskFullName(m.replacedFromName) : m.replacedFromName)}</div>` : ''}
                         </td>
                         <td class="py-3 px-3 font-mono text-xs text-slate-600">${displayMemberId}</td>
-                        <td class="py-3 px-3 font-semibold text-slate-900">${escapeHtml(m.fullName)}</td>
+                        <td class="py-3 px-3 font-semibold text-slate-900">${displayFullName}</td>
                         <td class="py-3 px-3 text-slate-600">${escapeHtml(m.affiliation || '-')}</td>
                         <td class="py-3 px-3 whitespace-nowrap">${deadlineText}</td>
                         <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
@@ -3880,22 +4547,27 @@
                 content.classList.add('hidden');
             }
             renderMemberTable();
+            evaluateConfirmLinkAccess();
+            refreshGeneratedLinksUI();
         }
 
         window.handleAdminLogin = async function(e) {
             e.preventDefault();
-            const pass = document.getElementById('admin-password-input').value;
+            const memberIdInput = (document.getElementById('admin-memberId-input')?.value || '').trim();
+            const pass = document.getElementById('admin-password-input')?.value || '';
+            const expectedMemberId = String(projectSettings.adminMemberId || DEFAULT_ADMIN_MEMBER_ID).trim();
             const inputHash = await sha256Hex(pass);
-            const expectedHash = projectSettings.adminPassHash || await sha256Hex(DEFAULT_ADMIN_PLAIN);
+            const expectedHash = projectSettings.adminPassHash || DEFAULT_ADMIN_PASS_HASH;
 
-            if (inputHash === expectedHash) {
+            if (memberIdInput === expectedMemberId && inputHash === expectedHash) {
                 isAdminAuthenticated = true;
                 sessionStorage.setItem('satun_admin_auth', '1');
+                if (document.getElementById('admin-memberId-input')) document.getElementById('admin-memberId-input').value = '';
                 document.getElementById('admin-password-input').value = '';
                 updateAdminAuthUI();
-                showToast("เข้าสู่ระบบเจ้าหน้าที่สหกรณ์ฯ เรียบร้อยแล้ว", "success");
+                showToast(`เข้าสู่ระบบเจ้าหน้าที่สหกรณ์ฯ (${expectedMemberId}) เรียบร้อยแล้ว`, "success");
             } else {
-                showToast("รหัสผ่านเจ้าหน้าที่ไม่ถูกต้อง", "error");
+                showToast("เลขที่สมาชิกหรือรหัสผ่านผู้ดูแลระบบไม่ถูกต้อง", "error");
             }
         };
 
@@ -4301,6 +4973,7 @@
                         <td class="py-2.5 px-3">
                             <div class="font-semibold text-slate-800">${escapeHtml(m.fullName)}</div>
                             <div class="text-xs text-slate-500">${escapeHtml(m.affiliation)} ${m.phone ? '• ' + escapeHtml(m.phone) : ''}</div>
+                            ${m.address ? `<div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(m.address)}</div>` : ''}
                         </td>
                         <td class="py-2.5 px-3 text-xs text-slate-600">
                             <div class="font-mono text-[11px]">ปชช: ${escapeHtml(maskNationalId(m.nationalId))}</div>
@@ -4327,6 +5000,9 @@
                             <button type="button" onclick="moveQueueOrder('${escapeHtml(m.id)}', 1)" title="เลื่อนลำดับลง" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs">
                                 <i class="fa-solid fa-chevron-down"></i>
                             </button>
+                            <button type="button" onclick="copyMemberConfirmLink('${escapeHtml(m.id)}')" title="คัดลอกลิงก์ยืนยันสิทธิเฉพาะบุคคล" class="p-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs">
+                                <i class="fa-solid fa-link"></i>
+                            </button>
                             <button type="button" onclick="openAdminEditModal('${escapeHtml(m.id)}')" title="แก้ไข/ปลดล็อก" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs">
                                 <i class="fa-solid fa-pen"></i>
                             </button>
@@ -4337,6 +5013,18 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        function parseAddressPartsHelper(addrRaw) {
+            const addr = String(addrRaw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/เเ/g, 'แ').replace(/\s+/g, ' ').trim();
+            const subM = addr.match(/ต\.([^\s]+)/);
+            const distM = addr.match(/อ\.([^\s]+)/);
+            const provM = addr.match(/จ\.([^\s]+)/);
+            const subdistrict = subM ? subM[1].trim() : '';
+            let district = distM ? distM[1].trim() : '';
+            if (district === 'กิ่งอำเภอมะนัง') district = 'มะนัง';
+            const province = provM ? provM[1].trim() : '';
+            return { address: addr, subdistrict, district, province };
         }
 
         window.addNewMemberFromAdmin = async function(e) {
@@ -4350,6 +5038,8 @@
             const birthDate = getThaiBirthDatePickerValue('admin-add');
             const affiliation = document.getElementById('admin-add-affiliation').value.trim();
             const phone = document.getElementById('admin-add-phone').value.trim();
+            const address = (document.getElementById('admin-add-address')?.value || '').trim();
+            const addrParts = parseAddressPartsHelper(address);
 
             if (nationalIdRaw && !isValidThaiNationalId(nationalIdRaw)) {
                 showToast("เลขประจำตัวประชาชน 13 หลักไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง", "warning");
@@ -4376,9 +5066,10 @@
                 affiliation,
                 phone,
                 religion: 'อิสลาม',
-                subdistrict: '',
-                district: '',
-                province: 'สตูล',
+                address,
+                subdistrict: addrParts.subdistrict,
+                district: addrParts.district,
+                province: addrParts.province || 'สตูล',
                 nationalId: formatThaiNationalId(nationalIdRaw),
                 boardingPoint: 'สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด',
                 medicalInfo: 'ไม่มี',
@@ -4426,6 +5117,10 @@
             setThaiBirthDatePickerValue('edit-member', m.birthDate || '');
             document.getElementById('edit-member-affiliation').value = m.affiliation || '';
             document.getElementById('edit-member-phone').value = m.phone || '';
+            document.getElementById('edit-member-address').value = m.address || '';
+            document.getElementById('edit-member-subdistrict').value = m.subdistrict || '';
+            document.getElementById('edit-member-district').value = m.district || '';
+            document.getElementById('edit-member-province').value = m.province || 'สตูล';
             setThaiDateTimePickerValue('edit-member-deadline', m.individualDeadlineAt || '');
             document.getElementById('edit-member-seatPartnerId').value = m.seatPartnerMemberId || '';
             document.getElementById('edit-member-roomPartnerId').value = m.roomPartnerMemberId || '';
@@ -4486,6 +5181,10 @@
                 age: existing.age || calcAgeFromBirthDate(newBirthDate),
                 affiliation: document.getElementById('edit-member-affiliation').value.trim(),
                 phone: document.getElementById('edit-member-phone').value.trim(),
+                address: (document.getElementById('edit-member-address')?.value || '').trim(),
+                subdistrict: (document.getElementById('edit-member-subdistrict')?.value || '').trim(),
+                district: (document.getElementById('edit-member-district')?.value || '').trim(),
+                province: (document.getElementById('edit-member-province')?.value || '').trim() || 'สตูล',
                 individualDeadlineAt: getThaiDateTimePickerValue('edit-member-deadline'),
                 seatPartnerMemberId: editSeatObj ? editSeatObj.memberId : '',
                 seatPartnerName: editSeatObj ? editSeatObj.fullName : '',
@@ -4579,9 +5278,9 @@
 
         // ==================== CSV TEMPLATE, IMPORT & JSON BACKUP ====================
         window.downloadCsvTemplate = function() {
-            const headers = ["tier", "memberId", "fullName", "nationalId", "birthDate", "affiliation", "phone", "religion", "subdistrict", "district", "province"];
-            const sample1 = ["primary", "003101", "นายตัวอย่าง ใจดี", "1-9199-00145-22-4", "15/06/2528", "โรงพยาบาลสตูล", "081-111-2222", "พุทธ", "พิมาน", "เมืองสตูล", "สตูล"];
-            const sample2 = ["waitlist", "003102", "นางสาวสำรอง สหกรณ์", "1-9101-00289-11-8", "20/10/2533", "โรงพยาบาลละงู", "089-333-4444", "อิสลาม", "กำแพง", "ละงู", "สตูล"];
+            const headers = ["tier", "memberId", "fullName", "nationalId", "birthDate", "affiliation", "phone", "religion", "address", "subdistrict", "district", "province"];
+            const sample1 = ["primary", "003101", "นายตัวอย่าง ใจดี", "1-9199-00145-22-4", "15/06/2528", "โรงพยาบาลสตูล", "081-111-2222", "พุทธ", "55/1 ถ.หัตถกรรมศึกษา ต.พิมาน อ.เมืองสตูล จ.สตูล", "พิมาน", "เมืองสตูล", "สตูล"];
+            const sample2 = ["waitlist", "003102", "นางสาวสำรอง สหกรณ์", "1-9101-00289-11-8", "20/10/2533", "โรงพยาบาลละงู", "089-333-4444", "อิสลาม", "234 ม.5 ต.กำแพง อ.ละงู จ.สตูล", "กำแพง", "ละงู", "สตูล"];
             const csv = "\uFEFF" + [headers, sample1, sample2].map(r => r.map(sanitizeCsvCell).join(",")).join("\n");
             triggerFileDownload(csv, "แม่แบบนำเข้ารายชื่อ_ดูงานสหกรณ์_2570.csv", "text/csv;charset=utf-8;");
             showToast("ดาวน์โหลดไฟล์แม่แบบ CSV แล้ว (birthDate ใช้รูปแบบ พ.ศ. วว/ดด/ปปปป เช่น 15/06/2528)", "info");
@@ -4645,6 +5344,8 @@
                     continue;
                 }
 
+                const addrRaw = (idxOf('address') >= 0 ? cols[idxOf('address')] : (idxOf('ที่อยู่') >= 0 ? cols[idxOf('ที่อยู่')] : '')) || '';
+                const parsedAddr = parseAddressPartsHelper(addrRaw);
                 const queueOrder = tier === 'waitlist' ? ++maxWaitlist : ++maxPrimary;
                 const newId = `import_${memberId}_${Date.now()}_${i}`;
                 const record = {
@@ -4658,9 +5359,10 @@
                     affiliation: cols[idxOf('affiliation')] || cols[5] || '-',
                     phone: cols[idxOf('phone')] || cols[6] || '',
                     religion: cols[idxOf('religion')] || cols[7] || 'อิสลาม',
-                    subdistrict: cols[idxOf('subdistrict')] || cols[8] || '',
-                    district: cols[idxOf('district')] || cols[9] || '',
-                    province: cols[idxOf('province')] || cols[10] || 'สตูล',
+                    address: parsedAddr.address,
+                    subdistrict: (idxOf('subdistrict') >= 0 ? cols[idxOf('subdistrict')] : '') || parsedAddr.subdistrict || '',
+                    district: (idxOf('district') >= 0 ? cols[idxOf('district')] : '') || parsedAddr.district || '',
+                    province: (idxOf('province') >= 0 ? cols[idxOf('province')] : '') || parsedAddr.province || 'สตูล',
                     boardingPoint: 'สำนักงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด',
                     medicalInfo: 'ไม่มี',
                     emergencyContact: '',
@@ -4705,7 +5407,7 @@
             if (!isAdminAuthenticated) return;
             const headers = [
                 "กลุ่มสิทธิ", "ลำดับคิว", "สมาชิกเลขที่", "ชื่อ-นามสกุล", "วันเกิด", "อายุ", "สังกัด",
-                "เบอร์โทร", "ศาสนา", "ตำบล", "อำเภอ", "จังหวัด",
+                "เบอร์โทร", "ศาสนา", "ที่อยู่", "ตำบล", "อำเภอ", "จังหวัด",
                 "เลขประจำตัวประชาชน", "จุดขึ้นรถ", "โรคประจำตัว/ยา", "ผู้ติดต่อฉุกเฉิน",
                 "เลขสมาชิกคู่ที่นั่ง", "ชื่อคู่ที่นั่ง", "สถานะคู่ที่นั่ง",
                 "เลขสมาชิกคู่ห้องพัก", "ชื่อคู่ห้องพัก", "สถานะคู่ห้องพัก", "ประเภทเตียง", "หมายเหตุที่นั่ง/ที่พัก",
@@ -4732,6 +5434,7 @@
                 m.affiliation || '',
                 m.phone || '',
                 m.religion || '',
+                m.address || '',
                 m.subdistrict || '',
                 m.district || '',
                 m.province || '',
@@ -4844,6 +5547,7 @@
             document.getElementById('doc-affiliation').textContent = m.affiliation || '';
             document.getElementById('doc-phone').textContent = m.phone || '';
             document.getElementById('doc-religion').textContent = m.religion || '';
+            document.getElementById('doc-address').textContent = m.address || '';
             document.getElementById('doc-subdistrict').textContent = m.subdistrict || '';
             document.getElementById('doc-district').textContent = m.district || '';
             document.getElementById('doc-province').textContent = m.province || '';
@@ -4948,6 +5652,13 @@
 
         // ==================== OFFICIAL ROSTER ANNOUNCEMENT PRINT (A4) ====================
         window.openRosterPrintModal = function() {
+            const accessMode = getEffectiveRosterAccessMode();
+            const canView = isAdminAuthenticated || accessMode === 'public' || accessMode === 'masked' || (accessMode === 'passcode' && isRosterPasscodeUnlocked);
+            const canPrint = isAdminAuthenticated || (projectSettings.allowPublicRosterPrint !== false);
+            if (!canView || !canPrint) {
+                showToast("เจ้าหน้าที่สหกรณ์ฯ จำกัดสิทธิ์การพิมพ์ประกาศรายชื่อ", "warning");
+                return;
+            }
             const modal = document.getElementById('roster-print-modal');
             if (!modal) return;
 
@@ -5191,6 +5902,286 @@
             }
         };
 
+        // ==================== LINK GENERATOR & ROSTER ACCESS CONTROL ====================
+        function getEffectivePublicBaseUrl() {
+            const inputVal = document.getElementById('setting-public-base-url')?.value?.trim();
+            if (inputVal && /^https?:\/\//i.test(inputVal)) return inputVal.split('?')[0].split('#')[0];
+            if (projectSettings.publicSiteBaseUrl && /^https?:\/\//i.test(projectSettings.publicSiteBaseUrl)) {
+                return projectSettings.publicSiteBaseUrl.split('?')[0].split('#')[0];
+            }
+            if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+                return window.location.origin + window.location.pathname;
+            }
+            return 'https://satun-coop-2570.vercel.app/';
+        }
+
+        function buildShareUrl(mode, memberId = '') {
+            const base = getEffectivePublicBaseUrl();
+            const params = new URLSearchParams();
+            if (mode) params.set('mode', mode);
+            if (memberId) params.set('mid', String(memberId).trim());
+
+            const reqToken = document.getElementById('setting-require-confirm-token')?.checked ?? !!projectSettings.requireConfirmLinkToken;
+            const tokenVal = (document.getElementById('setting-confirm-token')?.value ?? projectSettings.confirmLinkToken ?? '').trim();
+            if (mode === 'confirm' && reqToken && tokenVal) {
+                params.set('key', tokenVal);
+            }
+            const qs = params.toString();
+            return qs ? `${base}?${qs}` : base;
+        }
+
+        function populatePersonalLinkDropdown() {
+            const sel = document.getElementById('gen-personal-member-select');
+            if (!sel) return;
+            const prev = sel.value;
+            const ordered = [
+                ...membersData.filter(m => m.tier !== 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999)),
+                ...membersData.filter(m => m.tier === 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999))
+            ];
+            sel.innerHTML = `<option value="">-- เลือกสมาชิกที่ต้องการสร้างลิงก์เฉพาะ (${ordered.length} ราย) --</option>` +
+                ordered.map(m => {
+                    const tag = m.tier === 'waitlist' ? `สำรอง #${m.queueOrder}` : `ตัวจริง #${m.queueOrder}`;
+                    return `<option value="${escapeHtml(m.memberId)}">[${escapeHtml(tag)}] ${escapeHtml(m.memberId)} - ${escapeHtml(m.fullName)}</option>`;
+                }).join('');
+            if (prev) sel.value = prev;
+        }
+
+        window.refreshGeneratedLinksUI = function() {
+            const confirmInput = document.getElementById('gen-link-confirm');
+            const statusInput = document.getElementById('gen-link-status');
+            const boardInput = document.getElementById('gen-link-board');
+            const personalInput = document.getElementById('gen-link-personal');
+            const selectedMid = document.getElementById('gen-personal-member-select')?.value || '';
+
+            if (confirmInput) confirmInput.value = buildShareUrl('confirm');
+            if (statusInput) statusInput.value = buildShareUrl('status');
+            if (boardInput) boardInput.value = buildShareUrl('board');
+            if (personalInput) {
+                personalInput.value = selectedMid ? buildShareUrl('confirm', selectedMid) : '';
+            }
+        };
+
+        async function copyTextToClipboard(text, successMsg) {
+            if (!text) {
+                showToast("ยังไม่มีลิงก์ให้คัดลอก กรุณาเลือกรายการก่อน", "warning");
+                return;
+            }
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(text);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    ta.remove();
+                }
+                showToast(successMsg || "คัดลอกลงคลิปบอร์ดเรียบร้อยแล้ว", "success");
+            } catch {
+                showToast("ไม่สามารถคัดลอกอัตโนมัติได้ กรุณาลากคลุมแล้วกด Ctrl+C", "warning");
+            }
+        }
+
+        window.copyGeneratedLink = async function(kind) {
+            refreshGeneratedLinksUI();
+            const map = {
+                confirm: { id: 'gen-link-confirm', label: 'คัดลอกลิงก์ยืนยันสิทธิเรียบร้อยแล้ว' },
+                status: { id: 'gen-link-status', label: 'คัดลอกลิงก์ตรวจสอบสถานะเรียบร้อยแล้ว' },
+                board: { id: 'gen-link-board', label: 'คัดลอกลิงก์ประกาศรายชื่อเรียบร้อยแล้ว' },
+                personal: { id: 'gen-link-personal', label: 'คัดลอกลิงก์ยืนยันสิทธิเฉพาะบุคคลเรียบร้อยแล้ว' }
+            };
+            const target = map[kind];
+            if (!target) return;
+            const val = document.getElementById(target.id)?.value || '';
+            await copyTextToClipboard(val, target.label);
+        };
+
+        window.copyLineTemplate = async function(kind) {
+            refreshGeneratedLinksUI();
+            let msg = '';
+            if (kind === 'confirm') {
+                const url = document.getElementById('gen-link-confirm')?.value || '';
+                const deadline = projectSettings.confirmDeadline || 'ตามประกาศสหกรณ์ฯ';
+                msg = `📌 แจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงานสหกรณ์ ประจำปี 2570\nกรุณากดลิงก์ด้านล่างเพื่อยืนยันสิทธิและบันทึกข้อตกลงออนไลน์ (ภายในวันที่ ${deadline}):\n👉 ${url}\n\n(เตรียมเลขทะเบียนสมาชิก เลขบัตรประชาชน 13 หลัก และรูปถ่ายบัตรประชาชน)`;
+            } else if (kind === 'status') {
+                const url = document.getElementById('gen-link-status')?.value || '';
+                msg = `🔍 ระบบตรวจสอบสถานะการยืนยันสิทธิ โครงการศึกษาดูงาน 2570\nสมาชิกสามารถตรวจสอบลำดับคิว สถานะการยืนยัน และพิมพ์เอกสาร A4 ได้ที่:\n👉 ${url}`;
+            } else if (kind === 'personal') {
+                const mid = document.getElementById('gen-personal-member-select')?.value || '';
+                const url = document.getElementById('gen-link-personal')?.value || '';
+                if (!mid || !url) {
+                    showToast("กรุณาเลือกสมาชิกก่อนคัดลอกข้อความส่งไลน์", "warning");
+                    return;
+                }
+                const m = membersData.find(x => normalizeMemberId(x.memberId) === normalizeMemberId(mid));
+                const deadline = m ? getMemberEffectiveDeadline(m) : null;
+                const deadlineStr = deadline ? formatThaiDateTime(deadline) : (projectSettings.confirmDeadline || 'ตามกำหนด');
+                msg = `📌 เรียน ${m ? m.fullName : 'สมาชิกเลขที่ ' + mid}\nแจ้งลิงก์สำหรับยืนยันสิทธิโครงการศึกษาดูงานสหกรณ์ ประจำปี 2570\nเลขทะเบียนสมาชิกของท่าน: ${m ? m.memberId : mid}\nกำหนดยืนยันสิทธิภายใน: ${deadlineStr}\n👉 ${url}\n\n(กรอกเฉพาะเลขบัตรประชาชน 13 หลักเพื่อเข้าสู่แบบฟอร์มครับ)`;
+            }
+            await copyTextToClipboard(msg, "คัดลอกข้อความพร้อมลิงก์สำหรับส่งไลน์เรียบร้อยแล้ว");
+        };
+
+        window.copyMemberConfirmLink = async function(docId) {
+            const m = membersData.find(x => x.id === docId);
+            if (!m) return;
+            const url = buildShareUrl('confirm', m.memberId);
+            await copyTextToClipboard(url, `คัดลอกลิงก์ยืนยันสิทธิของ ${m.fullName} เรียบร้อยแล้ว`);
+        };
+
+        window.toggleAccessSettingSubfields = function() {
+            const mode = document.getElementById('setting-roster-access-mode')?.value || 'public';
+            const passBox = document.getElementById('setting-roster-passcode-box');
+            if (passBox) passBox.classList.toggle('hidden', mode !== 'passcode');
+
+            const reqToken = document.getElementById('setting-require-confirm-token')?.checked;
+            const tokenBox = document.getElementById('setting-confirm-token-box');
+            if (tokenBox) tokenBox.classList.toggle('hidden', !reqToken);
+        };
+
+        window.randomizeConfirmToken = function() {
+            const chars = 'abcdefghjkmnpqrstuvwxyz23456789';
+            let rnd = 'satun70-';
+            for (let i = 0; i < 6; i++) rnd += chars[Math.floor(Math.random() * chars.length)];
+            const inp = document.getElementById('setting-confirm-token');
+            if (inp) inp.value = rnd;
+            refreshGeneratedLinksUI();
+        };
+
+        window.saveAccessAndLinkSettings = async function() {
+            if (!isAdminAuthenticated) return;
+            const rosterAccessMode = document.getElementById('setting-roster-access-mode')?.value || 'public';
+            const rawPasscode = (document.getElementById('setting-roster-passcode')?.value || '').trim();
+            const allowPublicRosterPrint = !!document.getElementById('setting-allow-public-roster-print')?.checked;
+            const requireConfirmLinkToken = !!document.getElementById('setting-require-confirm-token')?.checked;
+            let confirmLinkToken = (document.getElementById('setting-confirm-token')?.value || '').trim();
+            const publicSiteBaseUrl = getEffectivePublicBaseUrl();
+
+            let rosterPasscodeHash = projectSettings.rosterPasscodeHash || '';
+            if (rosterAccessMode === 'passcode') {
+                if (rawPasscode) {
+                    if (rawPasscode.length < 4) {
+                        showToast("รหัสผ่านเข้าดูรายชื่อควรมีอย่างน้อย 4 ตัวอักษร", "warning");
+                        return;
+                    }
+                    rosterPasscodeHash = await sha256Hex(rawPasscode);
+                } else if (!rosterPasscodeHash) {
+                    showToast("กรุณากำหนดรหัสผ่านสำหรับเข้าดูรายชื่อ", "warning");
+                    return;
+                }
+            }
+
+            if (requireConfirmLinkToken && !confirmLinkToken) {
+                randomizeConfirmToken();
+                confirmLinkToken = document.getElementById('setting-confirm-token').value.trim();
+            }
+
+            projectSettings = {
+                ...projectSettings,
+                rosterAccessMode,
+                rosterPasscodeHash,
+                allowPublicRosterPrint,
+                requireConfirmLinkToken,
+                confirmLinkToken,
+                publicSiteBaseUrl
+            };
+
+            try {
+                await persistSettings();
+                const passInput = document.getElementById('setting-roster-passcode');
+                if (passInput) passInput.value = '';
+                updateSettingsUI();
+                renderMemberTable();
+                evaluateConfirmLinkAccess();
+                refreshGeneratedLinksUI();
+                const modeLabelMap = { public: 'เปิดสาธารณะ', masked: 'ปกปิดชื่อ PDPA', passcode: 'จำกัดด้วยรหัสผ่าน', admin_only: 'เฉพาะเจ้าหน้าที่' };
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าสิทธิรายชื่อและลิงก์', `สิทธิรายชื่อ: ${modeLabelMap[rosterAccessMode] || rosterAccessMode}, บังคับลิงก์ยืนยัน: ${requireConfirmLinkToken ? 'เปิด' : 'ปิด'}`);
+                showToast("บันทึกสิทธิการเข้าถึงข้อมูลรายชื่อและการตั้งค่าลิงก์เรียบร้อยแล้ว", "success");
+            } catch (err) {
+                console.error("Save access settings error:", err);
+                showToast("เกิดข้อผิดพลาดในการบันทึกสิทธิการเข้าถึง", "error");
+            }
+        };
+
+        function evaluateConfirmLinkAccess() {
+            const gate = document.getElementById('confirm-link-locked-gate');
+            const mainWrap = document.getElementById('confirm-form-main-wrapper');
+            if (!gate || !mainWrap) return;
+
+            const needToken = !!projectSettings.requireConfirmLinkToken && !!projectSettings.confirmLinkToken;
+            const hasValidToken = activeConfirmLinkKey && activeConfirmLinkKey === projectSettings.confirmLinkToken;
+            const allowed = isAdminAuthenticated || !needToken || hasValidToken;
+
+            gate.classList.toggle('hidden', allowed);
+            mainWrap.classList.toggle('hidden', !allowed);
+        }
+
+        function applyUrlModeAndDeepLink() {
+            const params = new URLSearchParams(window.location.search);
+            const mode = (params.get('mode') || '').toLowerCase().trim();
+            const mid = (params.get('mid') || '').trim();
+            const key = (params.get('key') || '').trim();
+
+            if (key) {
+                activeConfirmLinkKey = key;
+                sessionStorage.setItem('satun_confirm_link_key', key);
+            }
+            activeUrlMode = mode;
+
+            const btnForm = document.getElementById('tab-btn-form');
+            const btnStatus = document.getElementById('tab-btn-status');
+            const btnList = document.getElementById('tab-btn-list');
+            const btnAdmin = document.getElementById('tab-btn-admin');
+            const directBanner = document.getElementById('confirm-direct-link-banner');
+            const directTitle = document.getElementById('confirm-direct-link-title');
+            const directDesc = document.getElementById('confirm-direct-link-desc');
+
+            if (mode === 'confirm') {
+                // Standalone Confirmation Link Mode: hide Admin & full Roster tabs
+                if (btnList) btnList.classList.add('hidden');
+                if (btnAdmin) btnAdmin.classList.add('hidden');
+                if (directBanner) directBanner.classList.remove('hidden');
+                if (mid) {
+                    const verifyInput = document.getElementById('verify-memberId');
+                    if (verifyInput) verifyInput.value = mid;
+                    const found = membersData.find(m => normalizeMemberId(m.memberId) === normalizeMemberId(mid));
+                    if (directTitle) {
+                        directTitle.textContent = found
+                            ? `ลิงก์ยืนยันสิทธิเฉพาะบุคคล: ${found.fullName} (สมาชิกเลขที่ ${found.memberId})`
+                            : `ลิงก์ยืนยันสิทธิเฉพาะสมาชิกเลขที่ ${mid}`;
+                    }
+                    if (directDesc) {
+                        directDesc.textContent = 'ระบบกรอกเลขทะเบียนสมาชิกให้ท่านแล้ว กรุณากรอกเลขประจำตัวประชาชน 13 หลักเพื่อเข้าสู่แบบฟอร์มยืนยันสิทธิ';
+                    }
+                }
+                switchTab('form');
+            } else if (mode === 'status') {
+                // Standalone Status Verification Mode: show ONLY Status Check
+                if (btnForm) btnForm.classList.add('hidden');
+                if (btnList) btnList.classList.add('hidden');
+                if (btnAdmin) btnAdmin.classList.add('hidden');
+                switchTab('status');
+                if (mid) {
+                    const statusInp = document.getElementById('status-check-memberId');
+                    if (statusInp) statusInp.value = mid;
+                    if (membersData.length > 0) {
+                        const found = membersData.find(m => normalizeMemberId(m.memberId) === normalizeMemberId(mid));
+                        lastCheckedStatusMemberId = normalizeMemberId(mid);
+                        renderStatusCheckCard(found, mid);
+                    }
+                }
+            } else if (mode === 'board') {
+                if (btnAdmin) btnAdmin.classList.add('hidden');
+                switchTab('list');
+            } else if (mode === 'admin') {
+                switchTab('admin');
+            }
+
+            evaluateConfirmLinkAccess();
+        }
+
         // ==================== STATS, SETTINGS UI & REFRESH ====================
         function setDefaultSignDate() {
             const now = new Date();
@@ -5211,8 +6202,43 @@
             setThaiDateTimePickerValue('setting-reg-open', projectSettings.regOpenAt || '');
             setThaiDateTimePickerValue('setting-reg-close', projectSettings.regCloseAt || '');
             document.getElementById('setting-reg-mode').value = projectSettings.regMode || 'auto';
-            document.getElementById('setting-primary-quota').value = projectSettings.primaryQuota || 3;
+            document.getElementById('setting-primary-quota').value = projectSettings.primaryQuota || 84;
             document.getElementById('setting-replacement-hours').value = projectSettings.replacementWindowHours || 48;
+
+            // Link Generator & Roster Access Control UI
+            const baseUrlEl = document.getElementById('setting-public-base-url');
+            if (baseUrlEl && !baseUrlEl.matches(':focus')) {
+                baseUrlEl.value = projectSettings.publicSiteBaseUrl || ((window.location.protocol === 'http:' || window.location.protocol === 'https:') ? (window.location.origin + window.location.pathname) : 'https://satun-coop-2570.vercel.app/');
+            }
+            const accessModeEl = document.getElementById('setting-roster-access-mode');
+            if (accessModeEl) accessModeEl.value = projectSettings.rosterAccessMode || 'public';
+            const printAllowEl = document.getElementById('setting-allow-public-roster-print');
+            if (printAllowEl) printAllowEl.checked = projectSettings.allowPublicRosterPrint !== false;
+            const reqTokenEl = document.getElementById('setting-require-confirm-token');
+            if (reqTokenEl) reqTokenEl.checked = !!projectSettings.requireConfirmLinkToken;
+            const tokenEl = document.getElementById('setting-confirm-token');
+            if (tokenEl && !tokenEl.matches(':focus')) tokenEl.value = projectSettings.confirmLinkToken || '';
+            const passStatusEl = document.getElementById('setting-roster-passcode-status');
+            if (passStatusEl) {
+                passStatusEl.textContent = projectSettings.rosterPasscodeHash
+                    ? 'ตั้งรหัสผ่านดูรายชื่อไว้แล้ว (กรอกใหม่เฉพาะเมื่อต้องการเปลี่ยนรหัส)'
+                    : 'ยังไม่ได้ตั้งรหัสผ่านดูรายชื่อ กรุณากรอกรหัสผ่านก่อนบันทึก';
+            }
+            const adminAccessPill = document.getElementById('admin-roster-access-pill');
+            if (adminAccessPill) {
+                const pillMeta = {
+                    public: { text: 'สิทธิรายชื่อ: เปิดสาธารณะ', cls: 'bg-emerald-100 text-emerald-800' },
+                    masked: { text: 'สิทธิรายชื่อ: ปกปิดชื่อ (PDPA)', cls: 'bg-sky-100 text-sky-800' },
+                    passcode: { text: 'สิทธิรายชื่อ: ต้องใส่รหัสผ่าน', cls: 'bg-amber-100 text-amber-800' },
+                    admin_only: { text: 'สิทธิรายชื่อ: เฉพาะเจ้าหน้าที่', cls: 'bg-rose-100 text-rose-800' }
+                };
+                const m = pillMeta[projectSettings.rosterAccessMode || 'public'] || pillMeta.public;
+                adminAccessPill.className = `px-3 py-1 rounded-full text-xs font-prompt font-semibold whitespace-nowrap ${m.cls}`;
+                adminAccessPill.textContent = m.text;
+            }
+            toggleAccessSettingSubfields();
+            refreshGeneratedLinksUI();
+            evaluateConfirmLinkAccess();
             evaluateRegistrationWindow();
         }
 
@@ -5247,12 +6273,25 @@
             renderAdminRosterTable();
             renderAdminPairingSummary();
             renderAuditLogs();
+            populatePersonalLinkDropdown();
             updateSettingsUI();
 
             // Refresh currently verified member view if data updated
             if (verifiedMemberSessionId) {
                 const updatedMember = membersData.find(m => m.id === verifiedMemberSessionId);
                 if (updatedMember) renderVerifiedMemberView(updatedMember);
+            }
+
+            // Refresh dedicated status check card if user already checked a member
+            if (lastCheckedStatusMemberId) {
+                const checkedMember = membersData.find(m => normalizeMemberId(m.memberId) === lastCheckedStatusMemberId);
+                renderStatusCheckCard(checkedMember, document.getElementById('status-check-memberId')?.value || lastCheckedStatusMemberId);
+            }
+
+            // Re-apply deep link once membersData has loaded (so personal name / status auto-renders)
+            if (!urlDeepLinkApplied && membersData.length > 0) {
+                urlDeepLinkApplied = true;
+                applyUrlModeAndDeepLink();
             }
         }
 
@@ -5278,19 +6317,30 @@
         });
 
         window.switchTab = function(tabName) {
+            const targetSection = document.getElementById(`tab-${tabName}`);
+            if (!targetSection) return;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            targetSection.classList.remove('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] relative";
+                const wasHidden = btn.classList.contains('hidden');
+                btn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#0f294a] relative" + (wasHidden ? " hidden" : "");
             });
             const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#0f294a] text-white shadow-md relative";
+            if (activeBtn) {
+                const wasHidden = activeBtn.classList.contains('hidden');
+                activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#0f294a] text-white shadow-md relative" + (wasHidden ? " hidden" : "");
+            }
 
             if (tabName === 'admin') {
                 updateAdminAuthUI();
-            } else if (tabName === 'form' && verifiedMemberSessionId) {
-                requestAnimationFrame(() => resizeSignatureCanvas(true));
+            } else if (tabName === 'list') {
+                renderMemberTable();
+            } else if (tabName === 'form') {
+                evaluateConfirmLinkAccess();
+                if (verifiedMemberSessionId) {
+                    requestAnimationFrame(() => resizeSignatureCanvas(true));
+                }
             }
         };
 
@@ -5425,7 +6475,9 @@
                     projectSettings = { ...projectSettings, ...docSnap.data() };
                     updateSettingsUI();
                     updateStatsAndHeader();
+                    renderMemberTable();
                     renderReplacementQueuePanel();
+                    evaluateConfirmLinkAccess();
                 }
             }, (err) => console.error("Settings snapshot error:", err));
 
@@ -5574,6 +6626,7 @@
             initOfficerSignaturePad();
             setDefaultSignDate();
             checkVerifyLockout();
+            applyUrlModeAndDeepLink();
 
             // Periodic registration window & overdue refresh (every 30s)
             setInterval(() => {
