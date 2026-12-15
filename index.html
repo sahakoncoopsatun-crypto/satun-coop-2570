@@ -409,20 +409,10 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">ความต้องการเตียงนอน / ห้องพัก</label>
-                            <select id="manage-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#1e3a8a]">
-                                <option value="ไม่ระบุ / ตามที่สหกรณ์จัดให้">ไม่ระบุ / ตามที่สหกรณ์จัดให้</option>
-                                <option value="เตียงคู่ (Twin - 2 เตียงแยก)">เตียงคู่ (Twin - 2 เตียงแยก)</option>
-                                <option value="เตียงเดี่ยว (Double - 1 เตียงใหญ่)">เตียงเดี่ยว (Double - 1 เตียงใหญ่)</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
-                            <input type="text" id="manage-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
-                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#1e3a8a]">
-                        </div>
+                    <div>
+                        <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
+                        <input type="text" id="manage-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm outline-none focus:border-[#1e3a8a]">
                     </div>
 
                     <div class="flex justify-end pt-2 border-t border-slate-100">
@@ -692,20 +682,10 @@
                                     </div>
                                 </div>
 
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                    <div>
-                                        <label class="block text-xs font-medium text-slate-700 mb-1">ความต้องการเตียงนอน / ห้องพัก</label>
-                                        <select id="field-roomTypePref" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white outline-none focus:border-[#1e3a8a]">
-                                            <option value="ไม่ระบุ / ตามที่สหกรณ์จัดให้">ไม่ระบุ / ตามที่สหกรณ์จัดให้</option>
-                                            <option value="เตียงคู่ (Twin - 2 เตียงแยก)">เตียงคู่ (Twin - 2 เตียงแยก)</option>
-                                            <option value="เตียงเดี่ยว (Double - 1 เตียงใหญ่)">เตียงเดี่ยว (Double - 1 เตียงใหญ่)</option>
-                                        </select>
-                                    </div>
-                                    <div>
-                                        <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
-                                        <input type="text" id="field-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
-                                            class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#1e3a8a]">
-                                    </div>
+                                <div>
+                                    <label class="block text-xs font-medium text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
+                                    <input type="text" id="field-pairingNote" placeholder="เช่น เมารถขอนั่งด้านหน้า / ขอพักห้องชั้นล่าง"
+                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm outline-none focus:border-[#1e3a8a]">
                                 </div>
                             </div>
                         </div>
@@ -2203,15 +2183,8 @@
                         <input type="text" id="edit-member-roomPartnerId" placeholder="เว้นว่างหากไม่มีคู่" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono">
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">ความต้องการเตียงนอน / หมายเหตุที่นั่ง-ที่พัก</label>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                            <select id="edit-member-roomTypePref" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm">
-                                <option value="ไม่ระบุ / ตามที่สหกรณ์จัดให้">ไม่ระบุ / ตามที่สหกรณ์จัดให้</option>
-                                <option value="เตียงคู่ (Twin - 2 เตียงแยก)">เตียงคู่ (Twin - 2 เตียงแยก)</option>
-                                <option value="เตียงเดี่ยว (Double - 1 เตียงใหญ่)">เตียงเดี่ยว (Double - 1 เตียงใหญ่)</option>
-                            </select>
-                            <input type="text" id="edit-member-pairingNote" placeholder="หมายเหตุเพิ่มเติม..." class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
-                        </div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">หมายเหตุเพิ่มเติมเรื่องที่นั่ง / ห้องพัก</label>
+                        <input type="text" id="edit-member-pairingNote" placeholder="หมายเหตุเพิ่มเติม..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
                     </div>
                     <!-- Admin ID Card Upload on Behalf of Member -->
                     <div class="sm:col-span-2 p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2.5">
@@ -2710,7 +2683,6 @@
             seatPartnerName: "",
             roomPartnerMemberId: "",
             roomPartnerName: "",
-            roomTypePref: "ไม่ระบุ / ตามที่สหกรณ์จัดให้",
             pairingNote: "",
             status: "pending",
             submittedLocked: false,
@@ -4027,7 +3999,6 @@
         function populateManagePairingCard(member) {
             document.getElementById('manage-seatPartnerId').value = member.seatPartnerMemberId || '';
             document.getElementById('manage-roomPartnerId').value = member.roomPartnerMemberId || '';
-            document.getElementById('manage-roomTypePref').value = member.roomTypePref || 'ไม่ระบุ / ตามที่สหกรณ์จัดให้';
             document.getElementById('manage-pairingNote').value = member.pairingNote || '';
             lookupPartnerInManageCard('seat');
             lookupPartnerInManageCard('room');
@@ -4063,7 +4034,6 @@
                 seatPartnerName: seatRes.partner ? seatRes.partner.fullName : '',
                 roomPartnerMemberId: roomRes.partner ? roomRes.partner.memberId : '',
                 roomPartnerName: roomRes.partner ? roomRes.partner.fullName : '',
-                roomTypePref: document.getElementById('manage-roomTypePref').value,
                 pairingNote: document.getElementById('manage-pairingNote').value.trim(),
                 updatedAt: new Date().toISOString()
             };
@@ -4129,7 +4099,6 @@
                                 <span class="font-semibold text-slate-800">${escapeHtml(a.fullName)}</span>
                                 <i class="fa-solid fa-arrows-left-right text-emerald-600 mx-1.5"></i>
                                 <span class="font-semibold text-slate-800">${escapeHtml(b.fullName)}</span>
-                                ${kind === 'room' && (a.roomTypePref || b.roomTypePref) ? `<div class="text-[11px] text-slate-600 mt-0.5">เตียง: ${escapeHtml(a.roomTypePref || b.roomTypePref)}</div>` : ''}
                             </div>
                             <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-prompt font-semibold">ตรงกัน</span>
                         </div>
@@ -4273,7 +4242,6 @@
             document.getElementById('field-declineReason').value = m.declineReason || '';
             document.getElementById('field-seatPartnerId').value = m.seatPartnerMemberId || '';
             document.getElementById('field-roomPartnerId').value = m.roomPartnerMemberId || '';
-            document.getElementById('field-roomTypePref').value = m.roomTypePref || 'ไม่ระบุ / ตามที่สหกรณ์จัดให้';
             document.getElementById('field-pairingNote').value = m.pairingNote || '';
             lookupPartnerInForm('seat');
             lookupPartnerInForm('room');
@@ -4472,7 +4440,6 @@
                 seatPartnerName: seatPartnerObj ? seatPartnerObj.fullName : '',
                 roomPartnerMemberId: roomPartnerObj ? roomPartnerObj.memberId : '',
                 roomPartnerName: roomPartnerObj ? roomPartnerObj.fullName : '',
-                roomTypePref: status === 'confirmed' ? document.getElementById('field-roomTypePref').value : '',
                 pairingNote: status === 'confirmed' ? document.getElementById('field-pairingNote').value.trim() : '',
                 status: status,
                 submittedLocked: true, // Lock after submit to prevent impersonation/tampering
@@ -5643,7 +5610,6 @@
             setThaiDateTimePickerValue('edit-member-deadline', m.individualDeadlineAt || '');
             document.getElementById('edit-member-seatPartnerId').value = m.seatPartnerMemberId || '';
             document.getElementById('edit-member-roomPartnerId').value = m.roomPartnerMemberId || '';
-            document.getElementById('edit-member-roomTypePref').value = m.roomTypePref || 'ไม่ระบุ / ตามที่สหกรณ์จัดให้';
             document.getElementById('edit-member-pairingNote').value = m.pairingNote || '';
             document.getElementById('edit-member-locked').checked = !!m.submittedLocked;
 
@@ -5711,7 +5677,6 @@
                 seatPartnerName: editSeatObj ? editSeatObj.fullName : '',
                 roomPartnerMemberId: editRoomObj ? editRoomObj.memberId : '',
                 roomPartnerName: editRoomObj ? editRoomObj.fullName : '',
-                roomTypePref: document.getElementById('edit-member-roomTypePref').value,
                 pairingNote: document.getElementById('edit-member-pairingNote').value.trim(),
                 certifiedIdCardDataUrl: adminEditIdCardChanged ? adminEditCertifiedIdCardUrl : (existing.certifiedIdCardDataUrl || ''),
                 submittedLocked: document.getElementById('edit-member-locked').checked,
@@ -5935,7 +5900,7 @@
                 "เบอร์โทร", "ศาสนา", "ที่อยู่", "ตำบล", "อำเภอ", "จังหวัด",
                 "เลขประจำตัวประชาชน", "จุดขึ้นรถ", "โรคประจำตัว/ยา", "ผู้ติดต่อฉุกเฉิน",
                 "เลขสมาชิกคู่ที่นั่ง", "ชื่อคู่ที่นั่ง", "สถานะคู่ที่นั่ง",
-                "เลขสมาชิกคู่ห้องพัก", "ชื่อคู่ห้องพัก", "สถานะคู่ห้องพัก", "ประเภทเตียง", "หมายเหตุที่นั่ง/ที่พัก",
+                "เลขสมาชิกคู่ห้องพัก", "ชื่อคู่ห้องพัก", "สถานะคู่ห้องพัก", "หมายเหตุที่นั่ง/ที่พัก",
                 "สถานะยืนยัน", "เหตุผลสละสิทธิ", "เรียกทดแทนใคร", "กำหนดเวลายืนยันรายบุคคล",
                 "วันที่และเวลาลงนาม", "IP Address ผู้ลงนาม", "เจ้าหน้าที่รับรอง"
             ];
@@ -5973,7 +5938,6 @@
                 m.roomPartnerMemberId || '',
                 m.roomPartnerName || '',
                 matchLabel(getPairingMatchStatus(m, 'room')),
-                m.roomTypePref || '',
                 m.pairingNote || '',
                 statusLabels[m.status] || 'รอดำเนินการ',
                 m.declineReason || '',
@@ -6172,8 +6136,8 @@
                 ? `${m.seatPartnerName || ''} (สมาชิกเลขที่ ${m.seatPartnerMemberId})${seatMatchText}`
                 : 'ตามที่สหกรณ์ฯ จัดให้';
             document.getElementById('doc2-roomPartner').textContent = m.roomPartnerMemberId
-                ? `${m.roomPartnerName || ''} (สมาชิกเลขที่ ${m.roomPartnerMemberId})${roomMatchText}${m.roomTypePref ? ' • ' + m.roomTypePref : ''}`
-                : (m.roomTypePref || 'ตามที่สหกรณ์ฯ จัดให้');
+                ? `${m.roomPartnerName || ''} (สมาชิกเลขที่ ${m.roomPartnerMemberId})${roomMatchText}`
+                : 'ตามที่สหกรณ์ฯ จัดให้';
             document.getElementById('doc2-medicalInfo').textContent = m.medicalInfo || 'ไม่มี';
             document.getElementById('doc2-emergencyContact').textContent = m.emergencyContact || '-';
             document.getElementById('doc2-signDate').textContent = m.signDay ? `${m.signDay} ${m.signMonth} ${m.signYear}` : '-';
@@ -7524,7 +7488,6 @@
                 seatPartnerName: '',
                 roomPartnerMemberId: '',
                 roomPartnerName: '',
-                roomTypePref: 'ไม่ระบุ / ตามที่สหกรณ์จัดให้',
                 pairingNote: '',
                 status: 'pending',
                 submittedLocked: false,
@@ -7555,7 +7518,6 @@
                     address: '101/1 ถ.บุรีวานิช ต.พิมาน อ.เมืองสตูล จ.สตูล', subdistrict: 'พิมาน', district: 'เมืองสตูล',
                     seatPartnerMemberId: 'T002', seatPartnerName: 'นางสาววิภา ทดสอบคู่',
                     roomPartnerMemberId: 'T002', roomPartnerName: 'นางสาววิภา ทดสอบคู่',
-                    roomTypePref: 'เตียงคู่ (Twin - 2 เตียงแยก)',
                     status: 'confirmed', submittedLocked: true,
                     signDay: day, signMonth: month, signYear: year, signTime: '09:15:20 น.', signIp: '203.150.10.25',
                     signatureDataUrl: makeSimSignatureDataUrl('สมชาย ทดสอบ'),
@@ -7569,7 +7531,6 @@
                     address: '22/5 ถ.ยาตราสวัสดี ต.คลองขุด อ.เมืองสตูล จ.สตูล', subdistrict: 'คลองขุด', district: 'เมืองสตูล',
                     seatPartnerMemberId: 'T001', seatPartnerName: 'นายสมชาย ทดสอบระบบ',
                     roomPartnerMemberId: 'T001', roomPartnerName: 'นายสมชาย ทดสอบระบบ',
-                    roomTypePref: 'เตียงคู่ (Twin - 2 เตียงแยก)',
                     status: 'confirmed', submittedLocked: true,
                     signDay: day, signMonth: month, signYear: year, signTime: '09:22:45 น.', signIp: '203.150.10.26',
                     signatureDataUrl: makeSimSignatureDataUrl('วิภา ทดสอบ'),
