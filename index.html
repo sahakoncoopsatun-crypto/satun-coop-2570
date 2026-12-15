@@ -2017,7 +2017,7 @@
                         <!-- Compact A4-Proportioned ID Card Display -->
                         <div class="flex flex-col items-center justify-center my-4">
                             <div id="doc-certified-idcard-wrapper" class="w-full max-w-[125mm] border border-slate-400 rounded-lg p-2 bg-white shadow-sm">
-                                <img id="doc-certified-idcard-img" src="" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="w-full h-auto block rounded">
+                                <img id="doc-certified-idcard-img" src="" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="w-full h-auto block rounded" style="filter: grayscale(100%) contrast(1.12) brightness(1.04);">
                             </div>
                             <div id="doc-no-idcard-box" class="hidden w-full max-w-[125mm] h-52 border-2 border-dashed border-slate-400 rounded-xl flex flex-col items-center justify-center text-slate-500 text-sm">
                                 <i class="fa-solid fa-id-card text-3xl mb-2"></i>
@@ -3430,6 +3430,122 @@
             document.getElementById('idcard-upload-prompt').classList.remove('hidden');
         };
 
+        function convertCanvasToPrintGrayscale(ctx, width, height) {
+            try {
+                const imgData = ctx.getImageData(0, 0, width, height);
+                const d = imgData.data;
+                const contrast = 1.18;
+                const brightness = 10;
+                for (let i = 0; i < d.length; i += 4) {
+                    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+                    let v = (lum - 128) * contrast + 128 + brightness;
+                    if (v < 0) v = 0;
+                    else if (v > 255) v = 255;
+                    d[i] = v;
+                    d[i + 1] = v;
+                    d[i + 2] = v;
+                }
+                ctx.putImageData(imgData, 0, 0);
+            } catch (err) {
+                console.warn("Grayscale conversion fallback:", err);
+            }
+        }
+
+        function drawCrispStampText(ctx, text, x, y, maxWidth) {
+            ctx.save();
+            ctx.lineJoin = 'round';
+            ctx.miterLimit = 2;
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.94)';
+            ctx.lineWidth = 4;
+            if (maxWidth) ctx.strokeText(text, x, y, maxWidth);
+            else ctx.strokeText(text, x, y);
+            ctx.fillStyle = '#0f172a';
+            if (maxWidth) ctx.fillText(text, x, y, maxWidth);
+            else ctx.fillText(text, x, y);
+            ctx.restore();
+        }
+
+        function drawCertifiedStampOnCanvas(ctx, targetW, targetH, opts) {
+            const {
+                offsetX = 0,
+                offsetY = 12,
+                fullName = '........................................',
+                dateLine = '',
+                ipText = '',
+                signatureCanvas = null,
+                showSignaturePlaceholder = false
+            } = opts || {};
+
+            const scale = targetW / 900;
+            const centerX = (targetW * 0.50) + (offsetX * 1.4);
+            const centerY = (targetH * 0.58) + (offsetY * 1.4);
+
+            ctx.save();
+            ctx.translate(centerX, centerY);
+            ctx.rotate(-12 * Math.PI / 180);
+            ctx.scale(scale, scale);
+            ctx.textAlign = 'center';
+
+            const lineHalfW = 240;
+            const maxTextW = lineHalfW * 1.94;
+
+            // Parallel certification lines with white halo for crisp B&W print
+            const drawCrispLine = (yPos) => {
+                ctx.beginPath();
+                ctx.moveTo(-lineHalfW, yPos);
+                ctx.lineTo(lineHalfW, yPos);
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.92)';
+                ctx.lineWidth = 4.5;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(-lineHalfW, yPos);
+                ctx.lineTo(lineHalfW, yPos);
+                ctx.strokeStyle = '#0f172a';
+                ctx.lineWidth = 1.8;
+                ctx.stroke();
+            };
+
+            drawCrispLine(-36);
+
+            ctx.font = 'bold 13.5px Sarabun, sans-serif';
+            drawCrispStampText(ctx, 'ใช้สำหรับทำประกันการเดินทาง', 0, -19, maxTextW);
+            ctx.font = 'bold 13px Sarabun, sans-serif';
+            drawCrispStampText(ctx, 'โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 เท่านั้น', 0, -3, maxTextW);
+
+            drawCrispLine(6);
+
+            ctx.font = 'bold 15px Sarabun, sans-serif';
+            drawCrispStampText(ctx, 'สำเนาถูกต้อง', 0, 26);
+
+            let cursorY = 50;
+            if (signatureCanvas) {
+                ctx.drawImage(signatureCanvas, -70, 26, 140, 46);
+                cursorY = 82;
+            } else if (showSignaturePlaceholder) {
+                ctx.font = 'italic 12px Sarabun, sans-serif';
+                drawCrispStampText(ctx, '(ลงนามอิเล็กทรอนิกส์)', 0, 48);
+                cursorY = 68;
+            } else {
+                cursorY = 50;
+            }
+
+            ctx.font = 'bold 13.5px Sarabun, sans-serif';
+            drawCrispStampText(ctx, `( ${fullName} )`, 0, cursorY, maxTextW);
+
+            if (dateLine) {
+                ctx.font = 'bold 12px Sarabun, sans-serif';
+                drawCrispStampText(ctx, dateLine, 0, cursorY + 18, maxTextW);
+            }
+
+            if (ipText) {
+                ctx.font = 'bold 10.5px monospace';
+                drawCrispStampText(ctx, ipText, 0, cursorY + 34, maxTextW);
+            }
+
+            ctx.restore();
+        }
+
         window.renderCertifiedIdCardCanvas = function() {
             // Prevent double-stamping over an already-certified saved image
             if (!rawIdCardImageObj || isLoadedFromSavedCertified) return;
@@ -3437,7 +3553,7 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
-            const targetW = 640;
+            const targetW = 900;
             const ratio = rawIdCardImageObj.height / rawIdCardImageObj.width;
             const targetH = Math.round(targetW * ratio);
             canvas.width = targetW;
@@ -3445,6 +3561,7 @@
 
             ctx.clearRect(0, 0, targetW, targetH);
             ctx.drawImage(rawIdCardImageObj, 0, 0, targetW, targetH);
+            convertCanvasToPrintGrayscale(ctx, targetW, targetH);
 
             const offsetX = parseInt(document.getElementById('stamp-offset-x')?.value || '0', 10);
             const offsetY = parseInt(document.getElementById('stamp-offset-y')?.value || '12', 10);
@@ -3455,57 +3572,20 @@
             const year = document.getElementById('field-signYear').value.trim() || '2569';
             const timeStr = (document.getElementById('field-signTime')?.value || '').trim();
             const dateLine = timeStr ? `วันที่ ${day} เดือน ${month} พ.ศ. ${year} เวลา ${timeStr}` : `วันที่ ${day} เดือน ${month} พ.ศ. ${year}`;
+            const rawIp = (document.getElementById('field-signIp-display')?.textContent || detectedClientIp || '').trim();
+            const ipText = (rawIp && rawIp !== 'กำลังตรวจสอบ...') ? `IP: ${rawIp}` : '';
 
-            ctx.save();
-            const centerX = (targetW * 0.45) + offsetX;
-            const centerY = (targetH * 0.56) + offsetY;
-            ctx.translate(centerX, centerY);
-            ctx.rotate(-14 * Math.PI / 180);
+            drawCertifiedStampOnCanvas(ctx, targetW, targetH, {
+                offsetX,
+                offsetY,
+                fullName,
+                dateLine,
+                ipText,
+                signatureCanvas: (hasSignatureDrawn && sigCanvas) ? sigCanvas : null,
+                showSignaturePlaceholder: !(hasSignatureDrawn && sigCanvas)
+            });
 
-            ctx.strokeStyle = '#1e3a8a';
-            ctx.fillStyle = '#1e3a8a';
-            ctx.lineWidth = 1.6;
-            ctx.textAlign = 'center';
-
-            const lineHalfW = 245;
-            ctx.beginPath();
-            ctx.moveTo(-lineHalfW, -20);
-            ctx.lineTo(lineHalfW, -20);
-            ctx.stroke();
-
-            ctx.font = 'bold 14.5px Sarabun, sans-serif';
-            ctx.fillText('ใช้สำหรับทำประกันการเดินทาง โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 เท่านั้น', 0, -4);
-
-            ctx.beginPath();
-            ctx.moveTo(-lineHalfW, 4);
-            ctx.lineTo(lineHalfW, 4);
-            ctx.stroke();
-
-            ctx.font = 'bold 16px Sarabun, sans-serif';
-            ctx.fillText('สำเนาถูกต้อง', 0, 26);
-
-            if (hasSignatureDrawn && sigCanvas) {
-                ctx.drawImage(sigCanvas, -65, 24, 130, 44);
-            } else {
-                ctx.font = 'italic 13px Sarabun, sans-serif';
-                ctx.fillText('(ลงนามอิเล็กทรอนิกส์)', 0, 50);
-            }
-
-            ctx.font = 'bold 14.5px Sarabun, sans-serif';
-            ctx.fillText(`( ${fullName} )`, 0, 76);
-
-            ctx.font = '13.5px Sarabun, sans-serif';
-            ctx.fillText(dateLine, 0, 94);
-
-            const ipText = (document.getElementById('field-signIp-display')?.textContent || detectedClientIp || '').trim();
-            if (ipText && ipText !== 'กำลังตรวจสอบ...') {
-                ctx.font = '11.5px monospace';
-                ctx.fillText(`IP: ${ipText}`, 0, 110);
-            }
-
-            ctx.restore();
-
-            certifiedIdCardDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+            certifiedIdCardDataUrl = canvas.toDataURL('image/jpeg', 0.85);
         };
 
         // ==================== REGISTRATION WINDOW & DEADLINE EVALUATOR ====================
@@ -5526,13 +5606,14 @@
         window.renderAdminEditIdCardPreview = function() {
             if (!adminEditRawIdCardImg) return;
             const canvas = document.createElement('canvas');
-            const targetW = 640;
+            const targetW = 900;
             const ratio = adminEditRawIdCardImg.height / adminEditRawIdCardImg.width;
             const targetH = Math.round(targetW * ratio);
             canvas.width = targetW;
             canvas.height = targetH;
             const ctx = canvas.getContext('2d');
             ctx.drawImage(adminEditRawIdCardImg, 0, 0, targetW, targetH);
+            convertCanvasToPrintGrayscale(ctx, targetW, targetH);
 
             const autoStamp = !!document.getElementById('edit-member-auto-stamp')?.checked;
             if (autoStamp) {
@@ -5541,36 +5622,23 @@
                 const dateLine = `วันที่ ${now.getDate()} เดือน ${THAI_MONTHS[now.getMonth()]} พ.ศ. ${now.getFullYear() + 543} เวลา ${formatThaiClockTime(now)}`;
                 const ipText = detectedClientIp ? `IP: ${detectedClientIp} (อัปโหลดโดยเจ้าหน้าที่)` : '(อัปโหลดโดยเจ้าหน้าที่สหกรณ์ฯ)';
 
-                ctx.save();
-                ctx.translate(targetW * 0.48, targetH * 0.56);
-                ctx.rotate(-14 * Math.PI / 180);
-                ctx.strokeStyle = '#1e3a8a';
-                ctx.fillStyle = '#1e3a8a';
-                ctx.lineWidth = 1.6;
-                ctx.textAlign = 'center';
-
-                const lineHalfW = 245;
-                ctx.beginPath(); ctx.moveTo(-lineHalfW, -20); ctx.lineTo(lineHalfW, -20); ctx.stroke();
-                ctx.font = 'bold 14px Sarabun, sans-serif';
-                ctx.fillText('ใช้สำหรับทำประกันการเดินทาง โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 เท่านั้น', 0, -4);
-                ctx.beginPath(); ctx.moveTo(-lineHalfW, 4); ctx.lineTo(lineHalfW, 4); ctx.stroke();
-                ctx.font = 'bold 16px Sarabun, sans-serif';
-                ctx.fillText('สำเนาถูกต้อง', 0, 26);
-                ctx.font = 'bold 14.5px Sarabun, sans-serif';
-                ctx.fillText(`( ${fullName} )`, 0, 54);
-                ctx.font = '13px Sarabun, sans-serif';
-                ctx.fillText(dateLine, 0, 74);
-                ctx.font = '11px monospace';
-                ctx.fillText(ipText, 0, 90);
-                ctx.restore();
+                drawCertifiedStampOnCanvas(ctx, targetW, targetH, {
+                    offsetX: 0,
+                    offsetY: 12,
+                    fullName,
+                    dateLine,
+                    ipText,
+                    signatureCanvas: null,
+                    showSignaturePlaceholder: false
+                });
             }
 
-            adminEditCertifiedIdCardUrl = canvas.toDataURL('image/jpeg', 0.78);
+            adminEditCertifiedIdCardUrl = canvas.toDataURL('image/jpeg', 0.85);
             updateAdminEditIdCardUI(
                 adminEditCertifiedIdCardUrl,
                 autoStamp
-                    ? 'พร้อมบันทึก (ประทับข้อความรับรองสำเนาอัตโนมัติแล้ว — กดบันทึกการแก้ไขด้านล่าง)'
-                    : 'พร้อมบันทึก (ไม่ประทับข้อความซ้ำ — กดบันทึกการแก้ไขด้านล่าง)'
+                    ? 'พร้อมบันทึก (ปรับขาวดำคมชัด + ประทับข้อความรับรองสำเนาอัตโนมัติแล้ว — กดบันทึกการแก้ไขด้านล่าง)'
+                    : 'พร้อมบันทึก (ปรับขาวดำคมชัด ไม่ประทับข้อความซ้ำ — กดบันทึกการแก้ไขด้านล่าง)'
             );
         };
 
