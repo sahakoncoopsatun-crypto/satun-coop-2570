@@ -877,7 +877,7 @@
                                 ระบบตรวจสอบสถานะการยืนยันสิทธิ (เฉพาะบุคคล)
                             </h2>
                             <p class="text-xs sm:text-sm text-sky-100 mt-1">
-                                กรอกเลขทะเบียนสมาชิกของท่านเพื่อตรวจสอบสิทธิ ลำดับคิว กำหนดเวลายืนยัน สถานะการจับคู่ และเปิดพิมพ์เอกสาร A4 (PDPA ปลอดภัย ไม่เปิดเผยรายชื่อผู้อื่น)
+                                กรอกเลขทะเบียนสมาชิกและเลขประจำตัวประชาชน 13 หลักของท่านเพื่อตรวจสอบสิทธิ ลำดับคิว กำหนดเวลายืนยัน สถานะการจับคู่ และเปิดพิมพ์เอกสาร A4 (PDPA ปลอดภัย ไม่เปิดเผยรายชื่อผู้อื่น)
                             </p>
                         </div>
                         <span class="self-start sm:self-auto px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-prompt">
@@ -888,7 +888,7 @@
 
                 <div class="p-5 sm:p-6 space-y-5">
                     <form id="status-check-form" onsubmit="handleStatusCheckSubmit(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <div class="md:col-span-8">
+                        <div class="md:col-span-4">
                             <label class="block text-xs sm:text-sm font-prompt font-semibold text-slate-700 mb-1">
                                 เลขทะเบียนสมาชิกของท่าน <span class="text-rose-500">*</span>
                             </label>
@@ -898,8 +898,18 @@
                                     class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm sm:text-base font-mono">
                             </div>
                         </div>
-                        <div class="md:col-span-4 flex gap-2">
-                            <button type="submit" class="flex-1 py-3 px-5 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+                        <div class="md:col-span-5">
+                            <label class="block text-xs sm:text-sm font-prompt font-semibold text-slate-700 mb-1">
+                                เลขประจำตัวประชาชน 13 หลัก <span class="text-rose-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <i class="fa-solid fa-address-card absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                                <input type="text" id="status-check-nationalId" required maxlength="17" placeholder="เช่น x-xxxx-xxxxx-xx-x"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:border-[#1e3a8a] focus:ring-2 focus:ring-[#1e3a8a]/20 outline-none text-sm sm:text-base font-mono">
+                            </div>
+                        </div>
+                        <div class="md:col-span-3 flex gap-2">
+                            <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm whitespace-nowrap">
                                 <i class="fa-solid fa-magnifying-glass"></i>
                                 <span>ตรวจสอบสถานะ</span>
                             </button>
@@ -948,8 +958,8 @@
                                 <i class="fa-solid fa-eye mr-1"></i> ดูแบบเต็ม (สิทธิ์เจ้าหน้าที่)
                             </button>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
-                            แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • การเปิดดู/พิมพ์เอกสาร A4 รายบุคคลต้องยืนยันตัวตนด้วยเลขสมาชิกและเลข ปชช. 13 หลัก
+                        <p id="roster-subtitle-desc" class="text-xs sm:text-sm text-slate-500 mt-0.5">
+                            แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • สมาชิกสามารถดู/พิมพ์เอกสาร A4 ของตนเองได้ที่แท็บ "2. ตรวจสอบสถานะการยืนยันสิทธิ"
                         </p>
                     </div>
 
@@ -1032,7 +1042,7 @@
                                 <th class="py-3 px-3">สังกัด</th>
                                 <th class="py-3 px-3">กำหนดยืนยันสิทธิ</th>
                                 <th class="py-3 px-3">สถานะ</th>
-                                <th class="py-3 px-3 text-right">เอกสารของท่าน</th>
+                                <th id="roster-doc-col-header" class="py-3 px-3 text-right hidden">เอกสารของท่าน</th>
                             </tr>
                         </thead>
                         <tbody id="members-table-body" class="divide-y divide-slate-100 text-sm">
@@ -1481,6 +1491,10 @@
                             <button type="submit" class="lg:col-span-2 px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-1.5">
                                 <i class="fa-solid fa-plus"></i> เพิ่มรายชื่อ
                             </button>
+                            <label class="sm:col-span-2 lg:col-span-12 flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none pt-0.5">
+                                <input type="checkbox" id="admin-add-hiddenPublic" class="w-4 h-4 rounded accent-[#1e3a8a]">
+                                <span>ซ่อนรายชื่อนี้จากหน้าประกาศรายชื่อ (ยังคงจำนวนสิทธิและสถานะผู้เข้าร่วมโครงการตามปกติ)</span>
+                            </label>
                         </div>
                     </form>
 
@@ -1498,6 +1512,7 @@
                                 <option value="pending">รอดำเนินการ</option>
                                 <option value="declined">สละสิทธิ</option>
                                 <option value="expired">พ้นกำหนดเวลา</option>
+                                <option value="hidden_public">ซ่อนจากหน้าประกาศ</option>
                             </select>
                         </div>
                     </div>
@@ -1855,6 +1870,20 @@
             </div>
         </section>
     </main>
+
+    <!-- Site Footer -->
+    <footer class="no-print mt-auto border-t border-blue-100 bg-white/90 backdrop-blur-sm">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <div class="font-prompt text-center sm:text-left">
+                สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด • โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570
+            </div>
+            <div class="font-prompt flex items-center gap-1.5 text-slate-600">
+                <i class="fa-solid fa-code text-[#1e3a8a]"></i>
+                <span>ผู้พัฒนาระบบ:</span>
+                <span class="font-semibold text-[#1e3a8a]">ดำรงค์ ห. เจ้าหน้าที่ธุรการ</span>
+            </div>
+        </div>
+    </footer>
 
     <!-- ==================== MODAL 1: A4 AGREEMENT & CERTIFIED ID CARD PREVIEW ==================== -->
     <div id="agreement-modal" class="fixed inset-0 z-50 hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
@@ -2241,10 +2270,14 @@
                         </div>
                     </div>
 
-                    <div class="sm:col-span-2">
+                    <div class="sm:col-span-2 space-y-2">
                         <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
                             <input type="checkbox" id="edit-member-locked" class="w-4 h-4 rounded text-[#1e3a8a]">
                             <span>ล็อกไม่ให้สมาชิกแก้ไขแบบฟอร์มด้วยตนเอง (ติ๊กออกเพื่อปลดล็อกให้สมาชิกกรอก/แก้ไขใหม่ได้)</span>
+                        </label>
+                        <label class="flex items-center gap-2 cursor-pointer text-xs font-semibold text-amber-900 bg-amber-50/70 p-3 rounded-xl border border-amber-200">
+                            <input type="checkbox" id="edit-member-hiddenPublic" class="w-4 h-4 rounded accent-amber-600">
+                            <span>ซ่อนรายชื่อนี้จากหน้าประกาศรายชื่อ (ยังคงจำนวนสิทธิและสถานะผู้เข้าร่วมโครงการตามปกติ)</span>
                         </label>
                     </div>
                 </div>
@@ -2335,6 +2368,10 @@
                         <label class="flex items-center gap-1.5 cursor-pointer select-none">
                             <input type="checkbox" id="roster-print-show-sign" checked onchange="renderRosterPrintPreview()" class="rounded text-[#1e3a8a]">
                             <span>แสดงส่วนลงนามท้ายประกาศ</span>
+                        </label>
+                        <label id="roster-print-include-hidden-wrap" class="hidden flex items-center gap-1.5 cursor-pointer select-none text-amber-800 font-medium">
+                            <input type="checkbox" id="roster-print-include-hidden" onchange="renderRosterPrintPreview()" class="rounded accent-amber-600">
+                            <span>รวมรายชื่อที่ซ่อนจากหน้าประกาศ (เฉพาะเจ้าหน้าที่)</span>
                         </label>
                     </div>
                 </div>
@@ -4742,26 +4779,45 @@
         // ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ====================
         window.handleStatusCheckSubmit = function(e) {
             if (e) e.preventDefault();
-            const rawInput = document.getElementById('status-check-memberId')?.value || '';
-            const norm = normalizeMemberId(rawInput);
+            const rawMemberId = document.getElementById('status-check-memberId')?.value || '';
+            const rawNid = document.getElementById('status-check-nationalId')?.value || '';
+            const norm = normalizeMemberId(rawMemberId);
+            const normNid = normalizeDigits(rawNid);
+
             if (!norm) {
                 showToast("กรุณากรอกเลขทะเบียนสมาชิกของท่าน", "warning");
                 return;
             }
-            const member = membersData.find(m => normalizeMemberId(m.memberId) === norm);
-            lastCheckedStatusMemberId = norm;
-            renderStatusCheckCard(member, rawInput.trim());
+            if (normNid.length !== 13) {
+                showToast("กรุณากรอกเลขประจำตัวประชาชนให้ครบ 13 หลัก", "warning");
+                return;
+            }
+
+            const result = verifyMemberCredentials(rawMemberId, rawNid);
+            if (!result.ok) {
+                lastCheckedStatusMemberId = '';
+                renderStatusCheckCard(null, rawMemberId.trim(), result.error);
+                showToast(result.error, "error");
+                return;
+            }
+
+            const member = result.member;
+            lastCheckedStatusMemberId = normalizeMemberId(member.memberId);
+            verifiedMemberSessionId = member.id;
+            renderStatusCheckCard(member, rawMemberId.trim());
         };
 
         window.clearStatusCheckResult = function() {
             lastCheckedStatusMemberId = '';
             const inp = document.getElementById('status-check-memberId');
             if (inp) inp.value = '';
+            const nidInp = document.getElementById('status-check-nationalId');
+            if (nidInp) nidInp.value = '';
             document.getElementById('status-check-result')?.classList.add('hidden');
             document.getElementById('status-check-empty-hint')?.classList.remove('hidden');
         };
 
-        function renderStatusCheckCard(m, searchedText = '') {
+        function renderStatusCheckCard(m, searchedText = '', errorMsg = '') {
             const box = document.getElementById('status-check-result');
             const hint = document.getElementById('status-check-empty-hint');
             if (!box) return;
@@ -4769,13 +4825,14 @@
             if (hint) hint.classList.add('hidden');
 
             if (!m) {
+                const detailText = errorMsg || 'กรุณาตรวจสอบเลขทะเบียนสมาชิกและเลขประจำตัวประชาชน 13 หลักให้ถูกต้องอีกครั้ง (สามารถกรอกเลขสมาชิกแบบมีหรือไม่มีเลข 0 นำหน้าได้) หรือติดต่อเจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด';
                 box.innerHTML = `
                     <div class="p-5 rounded-2xl bg-rose-50 border border-rose-200 flex items-start gap-3">
                         <i class="fa-solid fa-circle-xmark text-rose-600 text-xl mt-0.5"></i>
                         <div>
-                            <div class="font-prompt font-bold text-rose-900">ไม่พบเลขทะเบียนสมาชิก "${escapeHtml(searchedText)}" ในฐานข้อมูลผู้มีสิทธิ</div>
+                            <div class="font-prompt font-bold text-rose-900">ไม่สามารถยืนยันตัวตนเพื่อตรวจสอบสถานะได้${searchedText ? ` (เลขสมาชิก "${escapeHtml(searchedText)}")` : ''}</div>
                             <p class="text-xs sm:text-sm text-rose-700 mt-1">
-                                กรุณาตรวจสอบเลขทะเบียนสมาชิกให้ถูกต้องอีกครั้ง (สามารถกรอกแบบมีหรือไม่มีเลข 0 นำหน้าได้) หรือติดต่อเจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด
+                                ${escapeHtml(detailText)}
                             </p>
                         </div>
                     </div>
@@ -4950,8 +5007,18 @@
             const passcodeGate = document.getElementById('roster-passcode-gate');
             const tableWrapper = document.getElementById('roster-table-wrapper');
             const printBtn = document.getElementById('btn-print-roster-public');
+            const docColHeader = document.getElementById('roster-doc-col-header');
+            const rosterSubtitle = document.getElementById('roster-subtitle-desc');
 
             const useAdminFullView = isAdminAuthenticated && adminBypassRosterMask;
+            const showDocColumn = isAdminAuthenticated;
+
+            if (docColHeader) docColHeader.classList.toggle('hidden', !showDocColumn);
+            if (rosterSubtitle) {
+                rosterSubtitle.textContent = showDocColumn
+                    ? 'แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • เจ้าหน้าที่สามารถเปิดดู/พิมพ์เอกสาร A4 รายบุคคลได้จากคอลัมน์ด้านขวา'
+                    : 'แสดงเฉพาะสถานะตามระดับสิทธิที่เจ้าหน้าที่กำหนด • สมาชิกสามารถดู/พิมพ์เอกสาร A4 ของตนเองได้ที่แท็บ "2. ตรวจสอบสถานะการยืนยันสิทธิ"';
+            }
 
             const modeLabels = {
                 public: { text: 'เปิดสาธารณะ', cls: 'bg-emerald-100 text-emerald-800' },
@@ -5001,8 +5068,8 @@
             const queryStr = (document.getElementById('list-search-input')?.value || '').toLowerCase().trim();
             const statusFilter = document.getElementById('list-status-filter')?.value || 'all';
 
-            const primaryList = membersData.filter(m => m.tier !== 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
-            const waitlistList = membersData.filter(m => m.tier === 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
+            const primaryList = membersData.filter(m => m.tier !== 'waitlist' && !m.hiddenFromPublicRoster).sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
+            const waitlistList = membersData.filter(m => m.tier === 'waitlist' && !m.hiddenFromPublicRoster).sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
             const ordered = [...primaryList, ...waitlistList];
 
             const filtered = ordered.filter(m => {
@@ -5022,7 +5089,7 @@
             });
 
             if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ไม่พบข้อมูลสมาชิกตามเงื่อนไขที่ค้นหา</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="${showDocColumn ? 7 : 6}" class="py-8 text-center text-slate-400">ไม่พบข้อมูลสมาชิกตามเงื่อนไขที่ค้นหา</td></tr>`;
                 return;
             }
 
@@ -5069,6 +5136,7 @@
                         <td class="py-3 px-3 text-slate-600">${escapeHtml(m.affiliation || '-')}</td>
                         <td class="py-3 px-3 whitespace-nowrap">${deadlineText}</td>
                         <td class="py-3 px-3 whitespace-nowrap">${statusBadge}</td>
+                        ${showDocColumn ? `
                         <td class="py-3 px-3 text-right whitespace-nowrap">
                             ${m.status === 'confirmed' ? `
                                 <button type="button" onclick="requestAgreementModalWithAuth('${escapeHtml(m.id)}')" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt transition inline-flex items-center gap-1">
@@ -5076,6 +5144,7 @@
                                 </button>
                             ` : `<span class="text-xs text-slate-400">-</span>`}
                         </td>
+                        ` : ''}
                     </tr>
                 `;
             }).join('');
@@ -5528,11 +5597,16 @@
                 if (filter === 'all') return true;
                 if (filter === 'primary') return m.tier !== 'waitlist';
                 if (filter === 'waitlist') return m.tier === 'waitlist';
+                if (filter === 'hidden_public') return !!m.hiddenFromPublicRoster;
                 return m.status === filter;
             });
 
+            const hiddenCount = membersData.filter(m => !!m.hiddenFromPublicRoster).length;
             const summaryEl = document.getElementById('admin-roster-summary');
-            if (summaryEl) summaryEl.textContent = `แสดง ${combined.length} จากทั้งหมด ${membersData.length} รายการ`;
+            if (summaryEl) {
+                summaryEl.textContent = `แสดง ${combined.length} จากทั้งหมด ${membersData.length} รายการ`
+                    + (hiddenCount > 0 ? ` (ซ่อนจากหน้าประกาศ ${hiddenCount} ราย)` : '');
+            }
 
             if (combined.length === 0) {
                 tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-400">ไม่พบรายชื่อสมาชิกตามเงื่อนไข</td></tr>`;
@@ -5558,15 +5632,19 @@
                     ? `<div class="text-[10px] text-rose-600 font-semibold mt-0.5"><i class="fa-solid fa-clock"></i> เลยกำหนดเวลา</div>`
                     : (m.individualDeadlineAt ? `<div class="text-[10px] text-sky-700 mt-0.5">ถึง ${escapeHtml(formatThaiDateTime(m.individualDeadlineAt))}</div>` : '');
 
+                const hiddenPublicTag = m.hiddenFromPublicRoster
+                    ? `<span class="ml-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-prompt font-semibold"><i class="fa-solid fa-eye-slash"></i> ซ่อนจากหน้าประกาศ</span>`
+                    : '';
+
                 return `
-                    <tr class="hover:bg-slate-50 transition ${isWaitlist ? 'bg-amber-50/20' : ''}">
+                    <tr class="hover:bg-slate-50 transition ${isWaitlist ? 'bg-amber-50/20' : ''} ${m.hiddenFromPublicRoster ? 'bg-amber-50/30' : ''}">
                         <td class="py-2.5 px-3 whitespace-nowrap">
                             ${groupBadge}
                             ${m.replacedFromName ? `<div class="text-[10px] text-amber-700 mt-0.5">แทน: ${escapeHtml(m.replacedFromName)}</div>` : ''}
                         </td>
                         <td class="py-2.5 px-3 font-mono text-xs font-semibold text-slate-700">${escapeHtml(m.memberId)}</td>
                         <td class="py-2.5 px-3">
-                            <div class="font-semibold text-slate-800">${escapeHtml(m.fullName)}</div>
+                            <div class="font-semibold text-slate-800 flex flex-wrap items-center gap-1">${escapeHtml(m.fullName)}${hiddenPublicTag}</div>
                             <div class="text-xs text-slate-500">${escapeHtml(m.affiliation)} ${m.phone ? '• ' + escapeHtml(m.phone) : ''}</div>
                             ${m.address ? `<div class="text-[11px] text-slate-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-slate-400"></i>${escapeHtml(m.address)}</div>` : ''}
                         </td>
@@ -5594,6 +5672,9 @@
                                     <i class="fa-solid fa-file-signature"></i>
                                 </button>
                             ` : ''}
+                            <button type="button" onclick="toggleMemberHiddenFromPublic('${escapeHtml(m.id)}')" title="${m.hiddenFromPublicRoster ? 'แสดงรายชื่อนี้ในหน้าประกาศรายชื่อ' : 'ซ่อนรายชื่อนี้จากหน้าประกาศรายชื่อ (ยังคงสิทธิเข้าร่วมปกติ)'}" class="p-1.5 rounded-lg ${m.hiddenFromPublicRoster ? 'bg-amber-100 hover:bg-amber-200 text-amber-800' : 'bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700'} text-xs transition">
+                                <i class="fa-solid ${m.hiddenFromPublicRoster ? 'fa-eye-slash' : 'fa-eye'}"></i>
+                            </button>
                             <button type="button" onclick="moveQueueOrder('${escapeHtml(m.id)}', -1)" title="เลื่อนลำดับขึ้น" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs">
                                 <i class="fa-solid fa-chevron-up"></i>
                             </button>
@@ -5614,6 +5695,37 @@
                 `;
             }).join('');
         }
+
+        window.toggleMemberHiddenFromPublic = async function(docId) {
+            if (!isAdminAuthenticated) return;
+            const existing = membersData.find(m => m.id === docId);
+            if (!existing) return;
+
+            const nextHidden = !existing.hiddenFromPublicRoster;
+            const updated = {
+                ...existing,
+                hiddenFromPublicRoster: nextHidden,
+                updatedAt: new Date().toISOString()
+            };
+
+            try {
+                await persistMemberRecord(docId, updated);
+                await addAuditLog(
+                    'เจ้าหน้าที่',
+                    nextHidden ? 'ซ่อนรายชื่อจากหน้าประกาศ' : 'แสดงรายชื่อในหน้าประกาศ',
+                    `${updated.fullName} (${updated.memberId}) — ${nextHidden ? 'ซ่อนจากหน้าประกาศรายชื่อ (คงจำนวนสิทธิเข้าร่วมปกติ)' : 'แสดงในหน้าประกาศรายชื่อตามปกติ'}`
+                );
+                showToast(
+                    nextHidden
+                        ? `ซ่อนรายชื่อ ${updated.fullName} จากหน้าประกาศรายชื่อแล้ว (จำนวนสิทธิเข้าร่วมคงเดิม)`
+                        : `แสดงรายชื่อ ${updated.fullName} ในหน้าประกาศรายชื่อแล้ว`,
+                    nextHidden ? 'info' : 'success'
+                );
+            } catch (err) {
+                console.error('Toggle hiddenFromPublicRoster error:', err);
+                showToast('เกิดข้อผิดพลาดในการเปลี่ยนสถานะการแสดงรายชื่อ', 'error');
+            }
+        };
 
         function parseAddressPartsHelper(addrRaw) {
             const addr = String(addrRaw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').replace(/เเ/g, 'แ').replace(/\s+/g, ' ').trim();
@@ -5639,6 +5751,7 @@
             const affiliation = document.getElementById('admin-add-affiliation').value.trim();
             const phone = document.getElementById('admin-add-phone').value.trim();
             const address = (document.getElementById('admin-add-address')?.value || '').trim();
+            const hiddenFromPublicRoster = !!document.getElementById('admin-add-hiddenPublic')?.checked;
             const addrParts = parseAddressPartsHelper(address);
 
             if (nationalIdRaw && !isValidThaiNationalId(nationalIdRaw)) {
@@ -5676,6 +5789,7 @@
                 emergencyContact: '',
                 status: 'pending',
                 submittedLocked: false,
+                hiddenFromPublicRoster,
                 signDay: '',
                 signMonth: '',
                 signYear: '',
@@ -5829,6 +5943,8 @@
             document.getElementById('edit-member-roomPartnerId').value = m.roomPartnerMemberId || '';
             document.getElementById('edit-member-pairingNote').value = m.pairingNote || '';
             document.getElementById('edit-member-locked').checked = !!m.submittedLocked;
+            const editHiddenCb = document.getElementById('edit-member-hiddenPublic');
+            if (editHiddenCb) editHiddenCb.checked = !!m.hiddenFromPublicRoster;
 
             document.getElementById('admin-edit-modal').classList.remove('hidden');
             const bodyEl = document.getElementById('admin-edit-modal-body');
@@ -5897,6 +6013,7 @@
                 pairingNote: document.getElementById('edit-member-pairingNote').value.trim(),
                 certifiedIdCardDataUrl: adminEditIdCardChanged ? adminEditCertifiedIdCardUrl : (existing.certifiedIdCardDataUrl || ''),
                 submittedLocked: document.getElementById('edit-member-locked').checked,
+                hiddenFromPublicRoster: !!document.getElementById('edit-member-hiddenPublic')?.checked,
                 updatedAt: new Date().toISOString()
             };
 
@@ -6392,6 +6509,11 @@
             const maskEl = document.getElementById('roster-print-mask-id');
             if (maskEl) maskEl.checked = !isAdminAuthenticated;
 
+            const includeHiddenWrap = document.getElementById('roster-print-include-hidden-wrap');
+            const includeHiddenEl = document.getElementById('roster-print-include-hidden');
+            if (includeHiddenWrap) includeHiddenWrap.classList.toggle('hidden', !isAdminAuthenticated);
+            if (includeHiddenEl) includeHiddenEl.checked = false;
+
             const signerNameEl = document.getElementById('roster-print-signer-name');
             if (signerNameEl && !signerNameEl.value.trim()) {
                 signerNameEl.value = '';
@@ -6414,9 +6536,11 @@
             const showStatus = document.getElementById('roster-print-show-status')?.checked ?? true;
             const maskId = document.getElementById('roster-print-mask-id')?.checked ?? true;
             const showSign = document.getElementById('roster-print-show-sign')?.checked ?? true;
+            const includeHidden = isAdminAuthenticated && !!document.getElementById('roster-print-include-hidden')?.checked;
 
-            const primaryList = membersData.filter(m => m.tier !== 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
-            const waitlistList = membersData.filter(m => m.tier === 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
+            const visibleMembers = includeHidden ? membersData : membersData.filter(m => !m.hiddenFromPublicRoster);
+            const primaryList = visibleMembers.filter(m => m.tier !== 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
+            const waitlistList = visibleMembers.filter(m => m.tier === 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
 
             let list = [];
             let titleText = 'เรื่อง ประกาศรายชื่อผู้เข้าร่วมโครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐';
@@ -7339,11 +7463,8 @@
                 if (mid) {
                     const statusInp = document.getElementById('status-check-memberId');
                     if (statusInp) statusInp.value = mid;
-                    if (membersData.length > 0) {
-                        const found = membersData.find(m => normalizeMemberId(m.memberId) === normalizeMemberId(mid));
-                        lastCheckedStatusMemberId = normalizeMemberId(mid);
-                        renderStatusCheckCard(found, mid);
-                    }
+                    const statusNidInp = document.getElementById('status-check-nationalId');
+                    if (statusNidInp) statusNidInp.focus();
                 }
             } else if (mode === 'board') {
                 if (btnAdmin) btnAdmin.classList.add('hidden');
@@ -8140,6 +8261,7 @@
                 pairingNote: '',
                 status: 'pending',
                 submittedLocked: false,
+                hiddenFromPublicRoster: false,
                 signDay: '',
                 signMonth: '',
                 signYear: '',
