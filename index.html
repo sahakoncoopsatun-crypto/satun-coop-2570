@@ -5149,7 +5149,7 @@
             const shouldMaskName = !useAdminFullView && accessMode === 'masked';
 
             tbody.innerHTML = filtered.map((m) => {
-                const roundTag = m.round ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(m.round)}</span>` : '';
+                const roundTag = (isAdminAuthenticated && m.round) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(m.round)}</span>` : '';
                 const tierBadge = m.tier === 'waitlist'
                     ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-prompt font-semibold bg-sky-100 text-sky-800">สำรอง #${escapeHtml(m.queueOrder)}</span>${roundTag}`
                     : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-prompt font-semibold bg-slate-100 text-slate-700">ตัวจริง #${escapeHtml(m.queueOrder)}</span>${roundTag}`;
@@ -6642,9 +6642,10 @@
                     expired: 'พ้นกำหนดเวลา'
                 };
                 tbody.innerHTML = list.map((m, i) => {
+                    const roundSuffix = (isAdminAuthenticated && m.round) ? ` (รอบ ${m.round})` : '';
                     const tierLabel = m.tier === 'waitlist'
-                        ? `สำรอง #${m.queueOrder}${m.round ? ` (รอบ ${m.round})` : ''}`
-                        : `ตัวจริง #${m.queueOrder}${m.round ? ` (รอบ ${m.round})` : ''}`;
+                        ? `สำรอง #${m.queueOrder}${roundSuffix}`
+                        : `ตัวจริง #${m.queueOrder}${roundSuffix}`;
                     const memberIdDisplay = maskId ? maskMemberId(m.memberId) : (m.memberId || '-');
                     const noteParts = [];
                     if (m.replacedFromName) noteParts.push(`แทน ${m.replacedFromName}`);
