@@ -1566,18 +1566,34 @@
                         <i class="fa-solid fa-sliders text-emerald-600"></i>
                         ตั้งค่าข้อความในบันทึกข้อตกลง ลายเซ็นเจ้าหน้าที่ และรหัสผ่านผู้ดูแลระบบ
                     </h3>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
-                                ข้อ ๓ กำหนดยืนยันสิทธิภายในวันที่ :
+                                ข้อ ๓ กำหนดยืนยันสิทธิภายในวันที่และเวลา (พ.ศ.) :
                             </label>
-                            <input type="text" id="setting-confirm-deadline" value="20 ธันวาคม 2569" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                            <div class="grid grid-cols-12 gap-1.5">
+                                <select id="setting-confirm-deadline-day" class="col-span-2 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <select id="setting-confirm-deadline-month" class="col-span-4 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <select id="setting-confirm-deadline-year" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <input type="time" id="setting-confirm-deadline-time" value="16:30" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                <i class="fa-solid fa-clock text-emerald-600 mr-1"></i>เมื่อครบวัน-เวลานี้ ระบบจะปิดรับการยืนยันสิทธิรอบหลักอัตโนมัติ (ซิงค์กับเวลาปิดรอบหลัก)
+                            </p>
                         </div>
                         <div>
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
-                                ข้อ ๓ แจ้งยกเลิกภายในวันที่ :
+                                ข้อ ๓ แจ้งยกเลิกภายในวันที่และเวลา (พ.ศ.) :
                             </label>
-                            <input type="text" id="setting-cancel-deadline" value="25 ธันวาคม 2569" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
+                            <div class="grid grid-cols-12 gap-1.5">
+                                <select id="setting-cancel-deadline-day" class="col-span-2 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <select id="setting-cancel-deadline-month" class="col-span-4 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <select id="setting-cancel-deadline-year" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
+                                <input type="time" id="setting-cancel-deadline-time" value="16:30" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-1">
+                                <i class="fa-solid fa-lock text-rose-500 mr-1"></i>เมื่อครบวัน-เวลานี้ ระบบจะปิดรับการแจ้งยกเลิก/สละสิทธิและการดำเนินการทั้งหมดอัตโนมัติ
+                            </p>
                         </div>
                         <div>
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
@@ -2537,12 +2553,14 @@
         let membersData = [];
         let auditLogs = [];
         let projectSettings = {
-            confirmDeadline: "20 ธันวาคม 2569",
-            cancelDeadline: "25 ธันวาคม 2569",
+            confirmDeadline: "20 ธันวาคม 2569 เวลา 16:30 น.",
+            confirmDeadlineAt: "2026-12-20T16:30",
+            cancelDeadline: "25 ธันวาคม 2569 เวลา 16:30 น.",
+            cancelDeadlineAt: "2026-12-25T16:30",
             officerName: "นางสาวนูรีซัน บินสะมะแอ",
             officerSignatureDataUrl: "",
             regOpenAt: "2026-12-10T08:30",
-            regCloseAt: "2026-12-25T16:30",
+            regCloseAt: "2026-12-20T16:30",
             regMode: "auto", // 'auto' | 'force_open' | 'force_closed'
             primaryQuota: 68,
             replacementWindowHours: 48,
@@ -2941,6 +2959,49 @@
         window.clearThaiDateTimePicker = function(prefix) {
             setThaiDateTimePickerValue(prefix, '');
         };
+
+        function parseThaiTextDateTimeToIso(text, fallbackTime = '16:30') {
+            const s = String(text || '').trim();
+            if (!s) return '';
+            if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s)) return s.slice(0, 16);
+            const monthIdx = THAI_MONTHS.findIndex(m => s.includes(m));
+            if (monthIdx === -1) return '';
+            const dayMatch = s.match(/(\d{1,2})\s+/);
+            const yearMatch = s.match(/(25\d{2}|20\d{2})/);
+            if (!dayMatch || !yearMatch) return '';
+            const dd = String(parseInt(dayMatch[1], 10)).padStart(2, '0');
+            const mm = String(monthIdx + 1).padStart(2, '0');
+            let yyyy = parseInt(yearMatch[1], 10);
+            if (yyyy > 2400) yyyy -= 543;
+            const timeMatch = s.match(/(\d{1,2}):(\d{2})/);
+            const hhmm = timeMatch
+                ? `${String(parseInt(timeMatch[1], 10)).padStart(2, '0')}:${timeMatch[2]}`
+                : fallbackTime;
+            return `${yyyy}-${mm}-${dd}T${hhmm}`;
+        }
+
+        function getEffectiveConfirmDeadlineAt() {
+            return projectSettings.confirmDeadlineAt
+                || projectSettings.regCloseAt
+                || parseThaiTextDateTimeToIso(projectSettings.confirmDeadline, '16:30')
+                || '';
+        }
+
+        function getEffectiveCancelDeadlineAt() {
+            return projectSettings.cancelDeadlineAt
+                || parseThaiTextDateTimeToIso(projectSettings.cancelDeadline, '16:30')
+                || '';
+        }
+
+        function isCancelDeadlinePassed() {
+            if (projectSettings.regMode === 'force_closed') return true;
+            if (projectSettings.regMode === 'force_open') return false;
+            const cancelIso = getEffectiveCancelDeadlineAt();
+            if (!cancelIso) return false;
+            const cancelDate = new Date(cancelIso);
+            if (isNaN(cancelDate)) return false;
+            return new Date() > cancelDate;
+        }
 
         function setThaiBirthDatePickerValue(prefix, isoDate) {
             const dEl = document.getElementById(`${prefix}-birthDay`);
@@ -3481,8 +3542,9 @@
                 const d = new Date(member.individualDeadlineAt);
                 if (!isNaN(d)) return d;
             }
-            if (projectSettings.regCloseAt) {
-                const d = new Date(projectSettings.regCloseAt);
+            const confirmIso = getEffectiveConfirmDeadlineAt();
+            if (confirmIso) {
+                const d = new Date(confirmIso);
                 if (!isNaN(d)) return d;
             }
             return null;
@@ -3516,6 +3578,12 @@
             }
 
             const now = new Date();
+            const cancelIso = getEffectiveCancelDeadlineAt();
+            const cancelDate = cancelIso ? new Date(cancelIso) : null;
+            if (cancelDate && !isNaN(cancelDate) && now > cancelDate) {
+                return { allowed: false, reason: `ครบกำหนดแจ้งยกเลิกเมื่อวันที่ ${formatThaiDateTime(cancelDate)} ระบบปิดรับการดำเนินการทั้งหมดโดยอัตโนมัติแล้ว` };
+            }
+
             // If member has an individual replacement deadline, check against it
             if (member.individualDeadlineAt) {
                 const indClose = new Date(member.individualDeadlineAt);
@@ -3527,14 +3595,15 @@
                 }
             }
 
-            // Otherwise check global window
+            // Otherwise check global window (synced with ข้อ ๓ กำหนดยืนยันสิทธิ)
             const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
-            const closeDate = projectSettings.regCloseAt ? new Date(projectSettings.regCloseAt) : null;
+            const closeIso = getEffectiveConfirmDeadlineAt();
+            const closeDate = closeIso ? new Date(closeIso) : null;
             if (openDate && !isNaN(openDate) && now < openDate) {
                 return { allowed: false, reason: `ยังไม่ถึงกำหนดเปิดระบบ (${formatThaiDateTime(openDate)})` };
             }
             if (closeDate && !isNaN(closeDate) && now > closeDate) {
-                return { allowed: false, reason: `ครบกำหนดปิดรับการยืนยันสิทธิรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)}` };
+                return { allowed: false, reason: `ครบกำหนดยืนยันสิทธิรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)} ระบบปิดรับอัตโนมัติแล้ว` };
             }
             return { allowed: true, reason: '' };
         }
@@ -3542,7 +3611,10 @@
         function evaluateRegistrationWindow() {
             const now = new Date();
             const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
-            const closeDate = projectSettings.regCloseAt ? new Date(projectSettings.regCloseAt) : null;
+            const closeIso = getEffectiveConfirmDeadlineAt();
+            const closeDate = closeIso ? new Date(closeIso) : null;
+            const cancelIso = getEffectiveCancelDeadlineAt();
+            const cancelDate = cancelIso ? new Date(cancelIso) : null;
 
             let isOpen = true;
             let statusLabel = "ระบบเปิดให้ยืนยันสิทธิเข้าร่วมโครงการ";
@@ -3560,10 +3632,15 @@
                     isOpen = false;
                     statusLabel = "ยังไม่ถึงกำหนดเปิดให้ยืนยันสิทธิ";
                     closedReason = `ระบบจะเปิดให้ยืนยันสิทธิในวันที่ ${formatThaiDateTime(openDate)}`;
+                } else if (cancelDate && !isNaN(cancelDate) && now > cancelDate) {
+                    isOpen = false;
+                    statusLabel = "ปิดระบบอัตโนมัติแล้ว (ครบกำหนดแจ้งยกเลิก)";
+                    closedReason = `ครบกำหนดแจ้งยกเลิกเมื่อวันที่ ${formatThaiDateTime(cancelDate)} ระบบปิดรับการยืนยันสิทธิและแจ้งยกเลิกทั้งหมดโดยอัตโนมัติ`;
                 } else if (closeDate && !isNaN(closeDate) && now > closeDate) {
                     isOpen = false;
-                    statusLabel = "สิ้นสุดระยะเวลาการยืนยันสิทธิรอบหลักแล้ว";
-                    closedReason = `ครบกำหนดรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)} (สำรองที่ได้รับแจ้งเรียกสิทธิและยังมีเวลารายบุคคลเหลืออยู่ยังสามารถยืนยันตัวตนด้านล่างได้)`;
+                    statusLabel = "ปิดรับการยืนยันสิทธิรอบหลักอัตโนมัติแล้ว";
+                    const cancelHint = (cancelDate && !isNaN(cancelDate)) ? ` • กำหนดแจ้งยกเลิกภายใน ${formatThaiDateTime(cancelDate)}` : '';
+                    closedReason = `ครบกำหนดยืนยันสิทธิรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)} (สำรองที่ได้รับแจ้งเรียกสิทธิและยังมีเวลารายบุคคลเหลืออยู่ยังสามารถยืนยันตัวตนด้านล่างได้${cancelHint})`;
                 }
             }
 
@@ -3575,7 +3652,8 @@
             const adminBadge = document.getElementById('admin-window-badge');
 
             if (openDate && closeDate && !isNaN(openDate) && !isNaN(closeDate)) {
-                periodText.textContent = `รอบหลัก: ${formatThaiDateTime(openDate)} ถึง ${formatThaiDateTime(closeDate)} • สำรองที่ถูกเรียกมีเวลา ${projectSettings.replacementWindowHours || 48} ชม.`;
+                const cancelPart = (cancelDate && !isNaN(cancelDate)) ? ` • แจ้งยกเลิกภายใน ${formatThaiDateTime(cancelDate)}` : '';
+                periodText.textContent = `ยืนยันสิทธิ: ${formatThaiDateTime(openDate)} ถึง ${formatThaiDateTime(closeDate)}${cancelPart}`;
             }
 
             if (isOpen) {
@@ -3962,6 +4040,10 @@
                 showToast("เฉพาะผู้ที่ยืนยันสิทธิแล้วเท่านั้นที่จัดการคู่ที่นั่ง/ห้องพักได้", "error");
                 return;
             }
+            if (isCancelDeadlinePassed()) {
+                showToast("พ้นกำหนดวัน-เวลาปิดระบบแล้ว ไม่สามารถแก้ไขข้อมูลได้", "error");
+                return;
+            }
 
             const seatRes = lookupPartnerInManageCard('seat');
             const roomRes = lookupPartnerInManageCard('room');
@@ -4147,7 +4229,7 @@
             } else {
                 formWrapper.classList.add('hidden');
                 if (managePairingCard) {
-                    if (member.status === 'confirmed' && member.tier !== 'waitlist') {
+                    if (member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed()) {
                         managePairingCard.classList.remove('hidden');
                         populateManagePairingCard(member);
                     } else {
@@ -5982,8 +6064,10 @@
             document.body.classList.remove('print-mode-roster');
             activeModalMember = m;
 
-            document.getElementById('doc-rule-confirm').textContent = projectSettings.confirmDeadline;
-            document.getElementById('doc-rule-cancel').textContent = projectSettings.cancelDeadline;
+            const confirmIso = getEffectiveConfirmDeadlineAt();
+            const cancelIso = getEffectiveCancelDeadlineAt();
+            document.getElementById('doc-rule-confirm').textContent = confirmIso ? formatThaiDateTime(confirmIso) : (projectSettings.confirmDeadline || '-');
+            document.getElementById('doc-rule-cancel').textContent = cancelIso ? formatThaiDateTime(cancelIso) : (projectSettings.cancelDeadline || '-');
 
             document.getElementById('doc-fullName').textContent = m.fullName || '';
             document.getElementById('doc-age').textContent = m.age || '';
@@ -6310,6 +6394,8 @@
                 ...projectSettings,
                 regOpenAt,
                 regCloseAt,
+                confirmDeadlineAt: regCloseAt,
+                confirmDeadline: formatThaiDateTime(regCloseAt),
                 regMode,
                 primaryQuota,
                 replacementWindowHours
@@ -6317,9 +6403,10 @@
 
             try {
                 await persistSettings();
+                updateSettingsUI();
                 evaluateRegistrationWindow();
-                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเวลาและโควตา', `โหมด: ${regMode}, โควตา: ${primaryQuota} คน, เวลาสำรอง: ${replacementWindowHours} ชม.`);
-                showToast("บันทึกการตั้งค่าช่วงเวลา โควตา และระยะเวลาสำรองเรียบร้อยแล้ว", "success");
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเวลาและโควตา', `โหมด: ${regMode}, ปิดรับยืนยันสิทธิ: ${formatThaiDateTime(regCloseAt)}, โควตา: ${primaryQuota} คน, เวลาสำรอง: ${replacementWindowHours} ชม.`);
+                showToast("บันทึกการตั้งค่าช่วงเวลา โควตา และซิงค์กำหนดข้อ ๓ เรียบร้อยแล้ว", "success");
             } catch (err) {
                 console.error("Window save error:", err);
                 showToast("เกิดข้อผิดพลาดในการบันทึกช่วงเวลา", "error");
@@ -6328,17 +6415,36 @@
 
         window.saveProjectSettings = async function() {
             if (!isAdminAuthenticated) return;
-            const confirmDeadline = document.getElementById('setting-confirm-deadline').value.trim();
-            const cancelDeadline = document.getElementById('setting-cancel-deadline').value.trim();
+            const confirmDeadlineAt = getThaiDateTimePickerValue('setting-confirm-deadline');
+            const cancelDeadlineAt = getThaiDateTimePickerValue('setting-cancel-deadline');
             const officerName = document.getElementById('setting-officer-name').value.trim();
             const officerSignatureDataUrl = (hasOfficerSignatureDrawn && officerSigCanvas)
                 ? officerSigCanvas.toDataURL('image/png')
                 : (projectSettings.officerSignatureDataUrl || '');
 
+            if (!confirmDeadlineAt || !cancelDeadlineAt) {
+                showToast("กรุณาเลือกวันและเวลา (พ.ศ.) ให้ครบทั้งกำหนดยืนยันสิทธิและกำหนดแจ้งยกเลิก", "warning");
+                return;
+            }
+            if (new Date(cancelDeadlineAt) < new Date(confirmDeadlineAt)) {
+                showToast("วัน-เวลาแจ้งยกเลิกต้องไม่น้อยกว่าวัน-เวลากำหนดยืนยันสิทธิ", "warning");
+                return;
+            }
+            if (projectSettings.regOpenAt && new Date(confirmDeadlineAt) <= new Date(projectSettings.regOpenAt)) {
+                showToast("วัน-เวลากำหนดยืนยันสิทธิต้องมากกว่าวัน-เวลาเปิดรอบหลัก", "warning");
+                return;
+            }
+
+            const confirmDeadline = formatThaiDateTime(confirmDeadlineAt);
+            const cancelDeadline = formatThaiDateTime(cancelDeadlineAt);
+
             projectSettings = {
                 ...projectSettings,
                 confirmDeadline,
+                confirmDeadlineAt,
                 cancelDeadline,
+                cancelDeadlineAt,
+                regCloseAt: confirmDeadlineAt,
                 officerName,
                 officerSignatureDataUrl
             };
@@ -6346,8 +6452,10 @@
             try {
                 await persistSettings();
                 updateSettingsUI();
-                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเอกสารและลายเซ็น', `ผู้ลงนาม: ${officerName}`);
-                showToast("บันทึกการตั้งค่าเอกสารและลายเซ็นเจ้าหน้าที่เรียบร้อยแล้ว", "success");
+                evaluateRegistrationWindow();
+                renderReplacementQueuePanel();
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเอกสารและลายเซ็น', `ยืนยันสิทธิภายใน: ${confirmDeadline} | แจ้งยกเลิกภายใน: ${cancelDeadline} | ผู้ลงนาม: ${officerName}`);
+                showToast("บันทึกวัน-เวลาข้อ ๓ และซิงค์เวลาปิดระบบอัตโนมัติเรียบร้อยแล้ว", "success");
             } catch (err) {
                 console.error("Settings save error:", err);
                 showToast("เกิดข้อผิดพลาดในการบันทึกการตั้งค่า", "error");
@@ -6711,16 +6819,21 @@
         }
 
         function updateSettingsUI() {
-            document.getElementById('form-rule-confirm-date').textContent = projectSettings.confirmDeadline;
-            document.getElementById('form-rule-cancel-date').textContent = projectSettings.cancelDeadline;
-            document.getElementById('setting-confirm-deadline').value = projectSettings.confirmDeadline;
-            document.getElementById('setting-cancel-deadline').value = projectSettings.cancelDeadline;
+            const confirmIso = getEffectiveConfirmDeadlineAt();
+            const cancelIso = getEffectiveCancelDeadlineAt();
+            const confirmText = confirmIso ? formatThaiDateTime(confirmIso) : (projectSettings.confirmDeadline || '-');
+            const cancelText = cancelIso ? formatThaiDateTime(cancelIso) : (projectSettings.cancelDeadline || '-');
+
+            document.getElementById('form-rule-confirm-date').textContent = confirmText;
+            document.getElementById('form-rule-cancel-date').textContent = cancelText;
+            setThaiDateTimePickerValue('setting-confirm-deadline', confirmIso);
+            setThaiDateTimePickerValue('setting-cancel-deadline', cancelIso);
             document.getElementById('setting-officer-name').value = projectSettings.officerName;
             if (projectSettings.officerSignatureDataUrl) {
                 loadOfficerSignatureToCanvas(projectSettings.officerSignatureDataUrl);
             }
             setThaiDateTimePickerValue('setting-reg-open', projectSettings.regOpenAt || '');
-            setThaiDateTimePickerValue('setting-reg-close', projectSettings.regCloseAt || '');
+            setThaiDateTimePickerValue('setting-reg-close', confirmIso || projectSettings.regCloseAt || '');
             document.getElementById('setting-reg-mode').value = projectSettings.regMode || 'auto';
             document.getElementById('setting-primary-quota').value = projectSettings.primaryQuota || 68;
             document.getElementById('setting-replacement-hours').value = projectSettings.replacementWindowHours || 48;
@@ -7706,6 +7819,8 @@
             populateBirthDateDropdowns('edit-member-birthDay', 'edit-member-birthMonth', 'edit-member-birthYear');
             populateEventDateTimeDropdowns('setting-reg-open');
             populateEventDateTimeDropdowns('setting-reg-close');
+            populateEventDateTimeDropdowns('setting-confirm-deadline');
+            populateEventDateTimeDropdowns('setting-cancel-deadline');
             populateEventDateTimeDropdowns('edit-member-deadline');
             initSignaturePad();
             initOfficerSignaturePad();
@@ -7714,11 +7829,17 @@
             checkVerifyLockout();
             applyUrlModeAndDeepLink();
 
-            // Periodic registration window & overdue refresh (every 30s)
+            // Periodic registration window & overdue refresh (every 30s) — auto-closes live when deadline passes
             setInterval(() => {
                 evaluateRegistrationWindow();
                 renderReplacementQueuePanel();
                 checkVerifyLockout();
+                if (verifiedMemberSessionId) {
+                    const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
+                    if (activeM && (!canMemberSubmitNow(activeM).allowed || isCancelDeadlinePassed())) {
+                        renderVerifiedMemberView(activeM);
+                    }
+                }
             }, 30000);
 
             try {
