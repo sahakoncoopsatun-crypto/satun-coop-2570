@@ -135,6 +135,152 @@
             background: #60a5fa;
             border-radius: 9999px;
         }
+        /* ==================== BUS SEAT LAYOUT (2 DECKS x 45 SEATS) ==================== */
+        .bus-decks {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 20px;
+        }
+        .bus-deck {
+            width: 450px;
+            max-width: 100%;
+            background: #ffffff;
+            border: 2px solid #94a3b8;
+            border-radius: 36px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+        }
+        .bus-front {
+            background: #172b45;
+            color: #ffffff;
+            border-radius: 22px 22px 8px 8px;
+            padding: 10px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .bus-window-label {
+            display: flex;
+            justify-content: space-between;
+            color: #1d4ed8;
+            font-size: 11px;
+            font-weight: 600;
+            margin: 10px 4px 8px;
+        }
+        .bus-layout {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(28px, 0.55fr) repeat(2, minmax(0, 1fr));
+            gap: 5px;
+            padding: 6px;
+            border-left: 7px solid #60a5fa;
+            border-right: 7px solid #60a5fa;
+            border-radius: 8px;
+            background: #f8fafc;
+        }
+        .bus-seat {
+            padding: 4px 2px;
+            min-height: 70px;
+            border-radius: 9px;
+            background: #dcfce7;
+            border: 1.5px solid #86efac;
+            color: #14532d;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 1px;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+            overflow: hidden;
+        }
+        .bus-seat:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 8px rgba(30, 58, 138, 0.15);
+        }
+        .bus-seat.window {
+            background: #dbeafe;
+            border-color: #60a5fa;
+            color: #1e3a8a;
+        }
+        .bus-seat.selected {
+            background: #2563eb;
+            color: #ffffff;
+            border-color: #1d4ed8;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.35);
+        }
+        .bus-seat.partner-selected {
+            background: #4f46e5;
+            color: #ffffff;
+            border-color: #4338ca;
+            box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.35);
+        }
+        .bus-seat.booked {
+            background: #fee2e2;
+            color: #991b1b;
+            border-color: #f87171;
+        }
+        .bus-seat.booked.own-seat {
+            background: #d1fae5;
+            color: #065f46;
+            border-color: #10b981;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+        }
+        .bus-seat svg {
+            width: 19px;
+            height: 19px;
+            flex-shrink: 0;
+        }
+        .bus-seat-num {
+            font-size: 12px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+        .bus-seat-meta {
+            font-size: 9.5px;
+            line-height: 1.15;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            padding: 0 2px;
+        }
+        .bus-facility {
+            background: #e2e8f0;
+            color: #334155;
+            border-radius: 6px;
+            padding: 7px 3px;
+            font-size: 11px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bus-facility.exit {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        .bus-aisle {
+            font-size: 10px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            writing-mode: vertical-rl;
+        }
+        @media (max-width: 480px) {
+            .bus-deck {
+                padding: 10px;
+                border-radius: 26px;
+            }
+            .bus-seat {
+                min-height: 62px;
+            }
+            .bus-seat-meta {
+                font-size: 8.5px;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -158,14 +304,14 @@
     <!-- Header Banner -->
     <header class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] text-white shadow-lg no-print">
         <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 text-center lg:text-left flex-1 min-w-0">
                     <!-- Official Cooperative Emblem -->
                     <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white p-1 shadow-lg ring-2 ring-amber-300/70 flex-shrink-0 flex items-center justify-center overflow-hidden">
                         <img src="./logo-coop.png" alt="ตราสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด" class="coop-logo-img w-full h-full object-contain">
                     </div>
-                    <div>
-                        <div class="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1">
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 mb-1">
                             <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs font-prompt">
                                 สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด
                             </span>
@@ -188,22 +334,13 @@
                     </div>
                 </div>
 
-                <!-- Live Stats Box (Admin Only) -->
-                <div id="header-live-stats" class="hidden items-center gap-3 bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl px-4 py-2.5">
-                    <div class="text-center px-2 border-r border-white/20">
-                        <div class="text-[11px] text-blue-200 font-prompt">ตัวจริง / โควตา</div>
-                        <div class="text-xl sm:text-2xl font-bold font-prompt text-white">
-                            <span id="header-total-count">0</span><span class="text-xs font-normal text-blue-200">/<span id="header-quota-count">0</span></span>
-                        </div>
-                    </div>
-                    <div class="text-center px-2 border-r border-white/20">
-                        <div class="text-[11px] text-emerald-200 font-prompt">ยืนยันแล้ว</div>
-                        <div id="header-confirmed-count" class="text-xl sm:text-2xl font-bold font-prompt text-emerald-300">0</div>
-                    </div>
-                    <div class="text-center px-2">
-                        <div class="text-[11px] text-amber-200 font-prompt">สำรองรอเรียก</div>
-                        <div id="header-waitlist-count" class="text-xl sm:text-2xl font-bold font-prompt text-amber-300">0</div>
-                    </div>
+                <!-- Right Header Area: Officer / Admin Button -->
+                <div class="flex items-center justify-center shrink-0">
+                    <button onclick="switchTab('admin')" id="tab-btn-admin" class="flex items-center gap-2 px-4 py-2.5 rounded-2xl font-prompt text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm shadow-sm relative shrink-0">
+                        <i class="fa-solid fa-user-shield text-amber-300"></i>
+                        <span>เจ้าหน้าที่สหกรณ์ฯ / ผู้ดูแลระบบ</span>
+                        <span id="admin-alert-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-600 text-white shadow">0</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -238,10 +375,9 @@
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span>3. ประกาศรายชื่อผู้มีสิทธิ</span>
                 </button>
-                <button onclick="switchTab('admin')" id="tab-btn-admin" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a] relative">
-                    <i class="fa-solid fa-user-shield"></i>
-                    <span>4. เจ้าหน้าที่สหกรณ์ฯ / ผู้ดูแลระบบ</span>
-                    <span id="admin-alert-badge" class="hidden ml-1 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-600 text-white">0</span>
+                <button onclick="switchTab('bus')" id="tab-btn-bus" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a]">
+                    <i class="fa-solid fa-bus"></i>
+                    <span>4. จองที่นั่งรถบัส (2 คัน)</span>
                 </button>
             </div>
         </div>
@@ -1053,7 +1189,322 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 3: ADMIN / OFFICER DASHBOARD ==================== -->
+        <!-- ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 45 SEATS) ==================== -->
+        <section id="tab-bus" class="tab-content hidden space-y-6">
+            <!-- Header Card -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-r from-[#142b49] via-[#1e3a8a] to-[#2563eb] px-5 sm:px-6 py-5 text-white">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg sm:text-xl font-bold font-prompt flex items-center gap-2">
+                                <i class="fa-solid fa-bus text-amber-300"></i>
+                                ระบบจองที่นั่งรถบัส 2 ชั้น (จำนวน 2 คัน • รวม 90 ที่นั่ง)
+                            </h2>
+                            <p class="text-xs sm:text-sm text-sky-100 mt-1">
+                                ผังรถบัส 2 ชั้น คันละ 45 ที่นั่ง (ชั้นบน 39 ที่นั่ง • ชั้นล่าง 6 ที่นั่ง) • เลขที่สมาชิกที่จับคู่ที่นั่งไว้แล้วจะได้นั่งคู่กันโดยอัตโนมัติ
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 items-center">
+                            <span id="bus-open-status-pill" class="px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-100 text-xs font-prompt font-semibold">
+                                <i class="fa-solid fa-lock mr-1"></i> ยังไม่เปิดให้เลือกที่นั่ง
+                            </span>
+                            <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-prompt">
+                                จองแล้วรวม: <strong id="bus-total-booked-all">0</strong> / 90 ที่นั่ง
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Member Closed Gate (shown to non-admin members when projectSettings.busBookingOpen is false) -->
+                <div id="bus-member-closed-gate" class="hidden p-8 sm:p-12 text-center space-y-4">
+                    <div class="w-20 h-20 rounded-3xl bg-amber-50 border-2 border-amber-200 text-amber-600 flex items-center justify-center text-3xl mx-auto shadow-sm">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <div class="space-y-2 max-w-lg mx-auto">
+                        <h3 class="text-xl sm:text-2xl font-bold font-prompt text-[#1e3a8a]">ยังไม่เปิดให้เลือกที่นั่ง</h3>
+                        <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                            ขณะนี้ระบบจองที่นั่งรถบัสยังไม่เปิดให้สมาชิกดำเนินการ<br>
+                            กรุณารอเจ้าหน้าที่สหกรณ์ฯ เปิดระบบจองที่นั่งในวันและเวลาที่กำหนดครับ
+                        </p>
+                    </div>
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-100 text-slate-600 text-xs font-prompt">
+                        <i class="fa-solid fa-circle-info text-blue-600"></i>
+                        เมื่อเจ้าหน้าที่เปิดระบบแล้ว หน้านี้จะเปิดให้สมาชิกยืนยันตัวตนและกดสุ่มที่นั่งได้ทันที
+                    </div>
+                </div>
+
+                <div id="bus-interactive-workspace" class="p-5 sm:p-6 space-y-5">
+                    <!-- Bus Switcher (Bus 1 & Bus 2) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <button type="button" id="btn-select-bus-1" onclick="selectActiveBus(1)" class="p-4 rounded-2xl border-2 border-[#1e3a8a] bg-blue-50/70 text-left transition flex items-center justify-between gap-3 shadow-sm">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-xl bg-[#1e3a8a] text-white flex items-center justify-center text-lg shadow-sm">
+                                    <i class="fa-solid fa-bus-simple"></i>
+                                </span>
+                                <div>
+                                    <div class="font-prompt font-bold text-sm sm:text-base text-[#1e3a8a]">รถบัสคันที่ 1</div>
+                                    <div class="text-xs text-slate-600">รถบัส 2 ชั้น • 45 ที่นั่ง (บน 39 / ล่าง 6)</div>
+                                </div>
+                            </div>
+                            <div class="text-right font-prompt">
+                                <div class="text-xs text-slate-500">จองแล้ว / ว่าง</div>
+                                <div class="text-sm font-bold"><span id="bus-1-booked-count" class="text-rose-600">0</span> / <span id="bus-1-free-count" class="text-emerald-600">45</span></div>
+                            </div>
+                        </button>
+                        <button type="button" id="btn-select-bus-2" onclick="selectActiveBus(2)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <span class="w-11 h-11 rounded-xl bg-slate-200 text-slate-700 flex items-center justify-center text-lg">
+                                    <i class="fa-solid fa-bus-simple"></i>
+                                </span>
+                                <div>
+                                    <div class="font-prompt font-bold text-sm sm:text-base text-slate-800">รถบัสคันที่ 2</div>
+                                    <div class="text-xs text-slate-500">รถบัส 2 ชั้น • 45 ที่นั่ง (บน 39 / ล่าง 6)</div>
+                                </div>
+                            </div>
+                            <div class="text-right font-prompt">
+                                <div class="text-xs text-slate-500">จองแล้ว / ว่าง</div>
+                                <div class="text-sm font-bold"><span id="bus-2-booked-count" class="text-rose-600">0</span> / <span id="bus-2-free-count" class="text-emerald-600">45</span></div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Member / Admin Booking Control Panel -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <!-- Left: Member Identity & Self-Booking -->
+                        <div class="lg:col-span-7 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <h3 class="font-prompt font-bold text-sm text-[#1e3a8a] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-chair text-blue-600"></i>
+                                    <span id="bus-booking-panel-title">ยืนยันตัวตนเพื่อเลือกจองที่นั่ง</span>
+                                </h3>
+                                <button type="button" id="btn-bus-logout-member" onclick="clearBusVerifiedMember()" class="hidden text-xs font-prompt text-slate-500 hover:text-rose-600 transition">
+                                    <i class="fa-solid fa-right-from-bracket mr-1"></i> เปลี่ยนผู้จอง
+                                </button>
+                            </div>
+
+                            <!-- Member Login Box (shown when not verified and not admin picking someone) -->
+                            <form id="bus-member-verify-form" onsubmit="handleBusMemberVerify(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+                                <div class="sm:col-span-4">
+                                    <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">เลขทะเบียนสมาชิก <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="bus-verify-memberId" required placeholder="เช่น 03373"
+                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:border-[#1e3a8a] outline-none">
+                                </div>
+                                <div class="sm:col-span-5">
+                                    <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">เลขประจำตัวประชาชน 13 หลัก <span class="text-rose-500">*</span></label>
+                                    <input type="text" id="bus-verify-nationalId" required maxlength="17" placeholder="x-xxxx-xxxxx-xx-x"
+                                        class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-mono focus:border-[#1e3a8a] outline-none">
+                                </div>
+                                <div class="sm:col-span-3">
+                                    <button type="submit" class="w-full py-2 px-3 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs sm:text-sm transition">
+                                        <i class="fa-solid fa-user-check mr-1"></i> ยืนยันตัวตน
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Active Booker Info (shown when member verified OR admin selects a member) -->
+                            <div id="bus-active-booker-box" class="hidden space-y-3">
+                                <div id="bus-active-booker-card" class="p-3.5 rounded-xl bg-white border border-blue-200 space-y-2 text-xs sm:text-sm">
+                                    <!-- Populated dynamically -->
+                                </div>
+
+                                <!-- Admin Manual Seat Selection Bar (Admin Only) -->
+                                <div id="bus-manual-select-bar" class="hidden p-3 rounded-xl bg-blue-50/80 border border-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div class="text-xs sm:text-sm">
+                                        <span class="text-slate-600 font-prompt">ที่นั่งที่เลือก (โหมดเจ้าหน้าที่):</span>
+                                        <strong id="bus-selected-seat-label" class="text-[#1e3a8a] ml-1">กรุณาคลิกเลือกที่นั่งว่างบนผังรถด้านล่าง</strong>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        <button type="button" id="btn-bus-confirm-seat" onclick="confirmBusSeatBooking()" disabled
+                                            class="px-4 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] disabled:opacity-45 disabled:cursor-not-allowed text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-check"></i> บันทึกที่นั่ง
+                                        </button>
+                                        <button type="button" onclick="clearBusSeatSelection()"
+                                            class="px-3 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-600 font-prompt text-xs transition">
+                                            ล้างการเลือก
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Member Random Seat Allocation Bar (Members Only) -->
+                                <div id="bus-member-random-bar" class="hidden p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50 to-sky-50 border-2 border-indigo-200 space-y-3.5 shadow-sm">
+                                    <div id="bus-member-random-status" class="text-xs sm:text-sm text-slate-700 font-prompt leading-relaxed">
+                                        <!-- Populated dynamically -->
+                                    </div>
+                                    <div id="bus-member-random-actions" class="pt-1">
+                                        <button type="button" id="btn-bus-random-seat" onclick="randomizeMemberBusSeat()"
+                                            class="w-full py-4 sm:py-5 px-6 rounded-2xl bg-gradient-to-r from-[#1e3a8a] via-[#2563eb] to-[#4f46e5] hover:from-[#1d4ed8] hover:via-[#1e40af] hover:to-[#4338ca] active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed text-white font-prompt font-bold text-base sm:text-xl tracking-wide transition-all flex items-center justify-center gap-3 shadow-lg hover:shadow-xl ring-4 ring-blue-200/70">
+                                            <i class="fa-solid fa-dice text-amber-300 text-2xl sm:text-3xl drop-shadow"></i>
+                                            <span id="btn-bus-random-seat-text">สุ่มเลือกที่นั่ง (รถบัสคันที่ 1)</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Admin Quick Assignment & Auto-Pair Tools (Visible to Admin Only) / Info Card for Members -->
+                        <div class="lg:col-span-5 space-y-3">
+                            <!-- Admin Controls -->
+                            <div id="bus-admin-controls" class="hidden p-4 rounded-2xl bg-indigo-50/80 border border-indigo-200 space-y-3">
+                                <div class="font-prompt font-bold text-xs sm:text-sm text-indigo-900 flex items-center justify-between gap-2">
+                                    <span class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-user-shield text-indigo-600"></i>
+                                        เครื่องมือจัดที่นั่ง (สิทธิ์เจ้าหน้าที่)
+                                    </span>
+                                </div>
+                                <!-- Admin Open/Close Switch for Members -->
+                                <div class="p-3 rounded-xl bg-white border border-indigo-200 flex flex-wrap items-center justify-between gap-2">
+                                    <div class="text-xs font-prompt">
+                                        <div class="text-slate-500">ระบบจองที่นั่งสำหรับสมาชิก</div>
+                                        <div id="bus-admin-open-status-text" class="font-bold text-rose-700 mt-0.5">
+                                            <i class="fa-solid fa-lock mr-1"></i> ปิดอยู่ (สมาชิกเห็นว่า "ยังไม่เปิดให้เลือกที่นั่ง")
+                                        </div>
+                                    </div>
+                                    <button type="button" id="btn-toggle-bus-booking" onclick="toggleBusBookingOpen()"
+                                        class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-lock-open"></i> เปิดให้สมาชิกจอง
+                                    </button>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-xs font-prompt font-semibold text-slate-700">เลือกสมาชิกเพื่อจัดที่นั่งบนผังรถ</label>
+                                    <select id="bus-admin-member-select" onchange="onBusAdminSelectMember()" class="w-full px-3 py-2 rounded-xl border border-indigo-300 bg-white text-xs sm:text-sm outline-none focus:border-[#1e3a8a]">
+                                        <option value="">-- เลือกรายชื่อสมาชิก --</option>
+                                    </select>
+                                    <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                                        <input type="checkbox" id="bus-admin-auto-pair" checked onchange="clearBusSeatSelection()" class="w-4 h-4 rounded accent-[#1e3a8a]">
+                                        <span>จัดนั่งคู่กับคู่ที่จับคู่ไว้โดยอัตโนมัติ (เมื่อคลิกที่นั่งว่าง)</span>
+                                    </label>
+                                </div>
+                                <div class="space-y-2 pt-1">
+                                    <button type="button" onclick="autoAssignPairedBusSeats()" class="w-full px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> จัดที่นั่งคู่ที่จับคู่แล้วอัตโนมัติ
+                                    </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" onclick="printBusSeatReport()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-file-pdf"></i> พิมพ์รายงาน PDF
+                                        </button>
+                                        <button type="button" onclick="exportBusSeatsExcel()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-file-excel"></i> ส่งออก Excel
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Member Info Card (shown when NOT admin) -->
+                            <div id="bus-member-guide-card" class="p-4 rounded-2xl bg-sky-50/70 border border-sky-200 text-xs text-slate-700 space-y-1.5">
+                                <div class="font-prompt font-bold text-sm text-[#1e3a8a] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-info text-sky-600"></i> กติกาการจองที่นั่งรถบัส (ระบบสุ่ม)
+                                </div>
+                                <ul class="list-disc list-inside space-y-1">
+                                    <li>ยืนยันตัวตนด้วย <strong>เลขทะเบียนสมาชิก</strong> และ <strong>เลขบัตรประชาชน 13 หลัก</strong></li>
+                                    <li>ผังรถสำหรับสมาชิกจะแสดงเฉพาะสถานะ <strong>ว่าง / ไม่ว่าง</strong> (ไม่เปิดเผยชื่อผู้จองท่านอื่น)</li>
+                                    <li>สมาชิก<strong>ไม่สามารถคลิกเลือกที่นั่งเองได้</strong> ให้เลือกคันรถที่ต้องการแล้วกดปุ่ม <strong>"สุ่มเลือกที่นั่ง"</strong></li>
+                                    <li>หากท่านจับคู่ที่นั่งไว้แล้ว ระบบจะ<strong>สุ่มที่นั่งคู่ติดกันให้ท่านและคู่ของท่านพร้อมกัน</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bar & Floor Filter -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
+                            <div class="text-[11px] font-prompt text-slate-500">ที่นั่งทั้งหมด (คันที่ <span class="bus-active-num-label">1</span>)</div>
+                            <div class="text-xl font-bold font-prompt text-slate-800">45</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
+                            <div class="text-[11px] font-prompt text-emerald-700">ว่าง</div>
+                            <div id="bus-stat-free" class="text-xl font-bold font-prompt text-emerald-700">45</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-center">
+                            <div class="text-[11px] font-prompt text-blue-700">กำลังเลือก</div>
+                            <div id="bus-stat-chosen" class="text-xl font-bold font-prompt text-blue-700">0</div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200 text-center">
+                            <div class="text-[11px] font-prompt text-rose-700">จองแล้ว</div>
+                            <div id="bus-stat-booked" class="text-xl font-bold font-prompt text-rose-700">0</div>
+                        </div>
+                    </div>
+
+                    <!-- Deck Filter & Legend -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
+                        <div class="flex flex-wrap gap-2" id="bus-floor-tabs">
+                            <button type="button" data-bus-floor="all" onclick="setBusFloorFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-[#1e3a8a] text-white transition">ทั้งหมด (บน + ล่าง)</button>
+                            <button type="button" data-bus-floor="upper" onclick="setBusFloorFilter('upper')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ชั้นบน (39 ที่นั่ง)</button>
+                            <button type="button" data-bus-floor="lower" onclick="setBusFloorFilter('lower')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ชั้นล่าง (6 ที่นั่ง)</button>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-prompt">
+                            <span class="px-2.5 py-1 rounded-lg bg-[#dbeafe] text-[#1e3a8a] border border-[#60a5fa]">ว่าง (ริมหน้าต่าง)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#dcfce7] text-[#14532d] border border-[#86efac]">ว่าง (ที่นั่งอื่น)</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#ecfdf5] text-[#065f46] border-2 border-[#10b981] font-semibold">ที่นั่งของท่าน</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-[#fee2e2] text-[#991b1b] border border-[#f87171]">ไม่ว่าง / จองแล้ว</span>
+                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-[#2563eb] text-white">กำลังเลือก</span>
+                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-[#4f46e5] text-white">คู่ที่นั่ง (จับคู่)</span>
+                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 border border-sky-200">♂ ชาย</span>
+                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-pink-100 text-pink-800 border border-pink-200">♀ หญิง</span>
+                        </div>
+                    </div>
+
+                    <!-- Selected Seat Info Banner (when clicking a booked seat to inspect) -->
+                    <div id="bus-seat-inspect-banner" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                        <div id="bus-seat-inspect-text" class="text-amber-950"></div>
+                        <button type="button" onclick="document.getElementById('bus-seat-inspect-banner').classList.add('hidden')" class="text-xs text-amber-700 hover:underline font-prompt">ปิด</button>
+                    </div>
+
+                    <!-- Interactive 2-Deck Bus Layout -->
+                    <div class="bus-decks py-2" id="bus-decks-container">
+                        <!-- Populated dynamically by renderBusSeatSystem() -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passenger List Table (Admin Only — hidden from members for PDPA) -->
+            <div id="bus-passenger-table-card" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-base font-bold font-prompt text-[#1e3a8a] flex items-center gap-2">
+                            <i class="fa-solid fa-users-rectangle text-blue-600"></i>
+                            รายชื่อผู้โดยสารที่จองที่นั่งแล้ว
+                        </h3>
+                        <p class="text-xs text-slate-500">แสดงเลขที่สมาชิก ชื่อ - สกุล เพศ ตำแหน่งที่นั่ง และสถานะการนั่งคู่</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="bus-roster-filter" onchange="renderBusPassengerTable()" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm outline-none focus:border-[#1e3a8a]">
+                            <option value="active">เฉพาะรถบัสคันที่กำลังดู</option>
+                            <option value="all">รวมทั้ง 2 คัน</option>
+                            <option value="1">เฉพาะคันที่ 1</option>
+                            <option value="2">เฉพาะคันที่ 2</option>
+                        </select>
+                        <input type="text" id="bus-roster-search" oninput="renderBusPassengerTable()" placeholder="ค้นหาเลขสมาชิก / ชื่อ..."
+                            class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm outline-none focus:border-[#1e3a8a]">
+                        <button type="button" onclick="printBusSeatReport()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-pdf"></i> PDF
+                        </button>
+                        <button type="button" onclick="exportBusSeatsExcel()" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-file-excel"></i> Excel
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 text-slate-600 text-xs font-prompt border-b border-slate-200">
+                                <th class="py-2.5 px-3">คัน / ที่นั่ง</th>
+                                <th class="py-2.5 px-3">ชั้น / ตำแหน่ง</th>
+                                <th class="py-2.5 px-3">เลขที่สมาชิก</th>
+                                <th class="py-2.5 px-3">ชื่อ - นามสกุล</th>
+                                <th class="py-2.5 px-3">เพศ</th>
+                                <th class="py-2.5 px-3">คู่ที่นั่ง</th>
+                                <th class="py-2.5 px-3 text-right">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bus-passengers-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== TAB 5: ADMIN / OFFICER DASHBOARD ==================== -->
         <section id="tab-admin" class="tab-content hidden space-y-6">
 
             <!-- Admin Login Gate -->
@@ -2683,6 +3134,7 @@
             rosterAccessMode: "public", // 'public' | 'masked' | 'passcode' | 'admin_only'
             rosterPasscodeHash: "",
             allowPublicRosterPrint: true,
+            busBookingOpen: false,
             requireConfirmLinkToken: false,
             confirmLinkToken: "",
             publicSiteBaseUrl: "https://satun-coop-2570.vercel.app/",
@@ -5244,12 +5696,6 @@
 
         // ==================== ADMIN AUTHENTICATION ====================
         function updateAdminAuthUI() {
-            const headerStats = document.getElementById('header-live-stats');
-            if (headerStats) {
-                headerStats.classList.toggle('hidden', !isAdminAuthenticated);
-                headerStats.classList.toggle('flex', isAdminAuthenticated);
-            }
-
             const gate = document.getElementById('admin-login-gate');
             const content = document.getElementById('admin-dashboard-content');
             if (!gate || !content) return;
@@ -5263,6 +5709,7 @@
                 content.classList.add('hidden');
             }
             renderMemberTable();
+            renderBusSeatSystem();
             evaluateConfirmLinkAccess();
             refreshGeneratedLinksUI();
         }
@@ -7484,6 +7931,7 @@
             const btnForm = document.getElementById('tab-btn-form');
             const btnStatus = document.getElementById('tab-btn-status');
             const btnList = document.getElementById('tab-btn-list');
+            const btnBus = document.getElementById('tab-btn-bus');
             const btnAdmin = document.getElementById('tab-btn-admin');
             const directBanner = document.getElementById('confirm-direct-link-banner');
             const directTitle = document.getElementById('confirm-direct-link-title');
@@ -7492,6 +7940,7 @@
             if (mode === 'confirm') {
                 // Standalone Confirmation Link Mode: hide Admin & full Roster tabs
                 if (btnList) btnList.classList.add('hidden');
+                if (btnBus) btnBus.classList.add('hidden');
                 if (btnAdmin) btnAdmin.classList.add('hidden');
                 if (directBanner) directBanner.classList.remove('hidden');
                 if (mid) {
@@ -7512,6 +7961,7 @@
                 // Standalone Status Verification Mode: show ONLY Status Check
                 if (btnForm) btnForm.classList.add('hidden');
                 if (btnList) btnList.classList.add('hidden');
+                if (btnBus) btnBus.classList.add('hidden');
                 if (btnAdmin) btnAdmin.classList.add('hidden');
                 switchTab('status');
                 if (mid) {
@@ -7523,6 +7973,9 @@
             } else if (mode === 'board') {
                 if (btnAdmin) btnAdmin.classList.add('hidden');
                 switchTab('list');
+            } else if (mode === 'bus') {
+                if (btnAdmin) btnAdmin.classList.add('hidden');
+                switchTab('bus');
             } else if (mode === 'admin') {
                 switchTab('admin');
             }
@@ -7853,11 +8306,6 @@
             const expired = primaryList.filter(m => m.status === 'expired').length;
             const activePrimary = confirmed + pending;
 
-            document.getElementById('header-total-count').textContent = activePrimary;
-            document.getElementById('header-quota-count').textContent = projectSettings.primaryQuota || activePrimary;
-            document.getElementById('header-confirmed-count').textContent = confirmed;
-            document.getElementById('header-waitlist-count').textContent = waitlistList.length;
-
             document.getElementById('stat-active-primary').textContent = activePrimary;
             document.getElementById('stat-quota').textContent = projectSettings.primaryQuota || activePrimary;
             document.getElementById('stat-confirmed').textContent = confirmed;
@@ -7867,9 +8315,1510 @@
             document.getElementById('stat-expired').textContent = expired;
         }
 
+        // ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 45 SEATS) ====================
+        const BUS_UPPER_ROWS = [
+            [4, 3, 0, 2, 1],
+            [8, 7, 0, 6, 5],
+            [12, 11, 0, 10, 9],
+            [16, 15, 0, 14, 13],
+            [20, 19, 0, 18, 17],
+            ['TV', null, 0, 22, 21],
+            ['บันไดขึ้น–ลง', null, 0, 24, 23],
+            [26, 25, 0, 28, 27],
+            [30, 29, 0, 32, 31],
+            [34, 33, 0, 0, 'ทางออกฉุกเฉิน'],
+            [39, 38, 37, 36, 35]
+        ];
+        const BUS_LOWER_ROWS = [
+            [42, 43, 0, 40, 41],
+            [44, 45, 0, 0, 0]
+        ];
+        const BUS_WINDOW_SEATS = new Set([1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 23, 26, 27, 30, 31, 34, 35, 39, 41, 42, 44]);
+        const BUS_ADJACENT_PAIRS = [
+            [4, 3], [2, 1],
+            [8, 7], [6, 5],
+            [12, 11], [10, 9],
+            [16, 15], [14, 13],
+            [20, 19], [18, 17],
+            [22, 21], [24, 23],
+            [26, 25], [28, 27],
+            [30, 29], [32, 31],
+            [34, 33],
+            [39, 38], [36, 35],
+            [42, 43], [40, 41], [44, 45]
+        ];
+        const BUS_SEAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="13" rx="4"/><path d="M5 10H3v9h18v-9h-2M3 22v-3m18 3v-3M5 15h14"/></svg>';
+
+        let activeBusNumber = 1;
+        let activeBusFloor = 'all';
+        let selectedBusSeatNum = null;
+        let selectedBusPartnerSeatNum = null;
+        let busAdminSelectedMemberId = '';
+        let isBusRandomizing = false;
+
+        function pickRandomIndex(len) {
+            if (len <= 1) return 0;
+            if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+                const arr = new Uint32Array(1);
+                window.crypto.getRandomValues(arr);
+                return arr[0] % len;
+            }
+            return Math.floor(Math.random() * len);
+        }
+
+        function getMemberGender(member) {
+            if (!member) return 'ไม่ระบุ';
+            if (member.gender === 'ชาย' || member.gender === 'หญิง') return member.gender;
+            const name = String(member.fullName || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+            if (/^นาย/.test(name)) return 'ชาย';
+            if (/^(?:นางสาว|น\.ส\.|นส\.|นาง)/.test(name)) return 'หญิง';
+            return 'ไม่ระบุ';
+        }
+
+        function getGenderBadgeHtml(gender, compact = false) {
+            if (gender === 'ชาย') {
+                return compact
+                    ? `<span class="inline-block px-1 py-0 rounded bg-sky-100 text-sky-800 text-[8.5px] font-bold leading-tight">♂ ชาย</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 text-xs font-prompt font-semibold"><i class="fa-solid fa-mars text-[10px]"></i> ชาย</span>`;
+            }
+            if (gender === 'หญิง') {
+                return compact
+                    ? `<span class="inline-block px-1 py-0 rounded bg-pink-100 text-pink-800 text-[8.5px] font-bold leading-tight">♀ หญิง</span>`
+                    : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-100 text-pink-800 border border-pink-200 text-xs font-prompt font-semibold"><i class="fa-solid fa-venus text-[10px]"></i> หญิง</span>`;
+            }
+            return compact
+                ? `<span class="inline-block px-1 py-0 rounded bg-slate-100 text-slate-600 text-[8.5px] leading-tight">-</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-xs font-prompt">ไม่ระบุ</span>`;
+        }
+
+        function getShortDisplayName(fullName) {
+            const stripped = stripThaiNamePrefix(fullName || '');
+            const first = stripped.split(/\s+/)[0] || fullName || '';
+            return first.length > 9 ? first.slice(0, 8) + '…' : first;
+        }
+
+        function getBusSeatBookingsMap(busNum) {
+            const map = new Map();
+            for (const m of membersData) {
+                if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= 45) {
+                    if (m.status !== 'declined' && m.status !== 'expired') {
+                        map.set(Number(m.busSeat), m);
+                    }
+                }
+            }
+            return map;
+        }
+
+        function getAdjacentBusSeat(seatNum, seatMap = null, allowedIds = new Set()) {
+            for (const [a, b] of BUS_ADJACENT_PAIRS) {
+                if (a === seatNum) return b;
+                if (b === seatNum) return a;
+            }
+            // Middle rear seat 37: try 38 then 36
+            if (seatNum === 37) {
+                if (!seatMap) return 38;
+                const occ38 = seatMap.get(38);
+                if (!occ38 || allowedIds.has(occ38.id)) return 38;
+                const occ36 = seatMap.get(36);
+                if (!occ36 || allowedIds.has(occ36.id)) return 36;
+                return 38;
+            }
+            return null;
+        }
+
+        function getSeatPositionLabel(seatNum) {
+            const n = Number(seatNum);
+            if (BUS_WINDOW_SEATS.has(n)) return 'ริมหน้าต่าง';
+            if (n === 37) return 'ตรงกลางท้ายรถ';
+            return 'ริมทางเดิน';
+        }
+
+        function getActiveBusBookerMember() {
+            if (isAdminAuthenticated && busAdminSelectedMemberId) {
+                const adminTarget = membersData.find(m => m.id === busAdminSelectedMemberId);
+                if (adminTarget) return adminTarget;
+            }
+            if (verifiedMemberSessionId) {
+                return membersData.find(m => m.id === verifiedMemberSessionId) || null;
+            }
+            return null;
+        }
+
+        function getPairedSeatPartnerForBooking(member) {
+            if (!member) return null;
+            const status = getPairingMatchStatus(member, 'seat');
+            if (status === 'mutual' || status === 'one_way') {
+                const partner = findMemberByMemberId(member.seatPartnerMemberId);
+                if (partner && partner.id !== member.id && partner.status !== 'declined' && partner.status !== 'expired') {
+                    return { partner, matchStatus: status };
+                }
+            }
+            // Also check if another active member listed this member and we didn't specify anyone else
+            const myCode = normalizeMemberId(member.memberId);
+            if (!normalizeMemberId(member.seatPartnerMemberId)) {
+                const incoming = membersData.find(other =>
+                    other.id !== member.id &&
+                    other.status !== 'declined' &&
+                    other.status !== 'expired' &&
+                    normalizeMemberId(other.seatPartnerMemberId) === myCode
+                );
+                if (incoming) return { partner: incoming, matchStatus: 'one_way' };
+            }
+            return null;
+        }
+
+        function shouldAutoPairOnBusSelect(member) {
+            const pairInfo = getPairedSeatPartnerForBooking(member);
+            if (!pairInfo) return null;
+            if (isAdminAuthenticated && busAdminSelectedMemberId) {
+                const cb = document.getElementById('bus-admin-auto-pair');
+                if (cb && !cb.checked) return null;
+            }
+            return pairInfo;
+        }
+
+        window.selectActiveBus = function(busNum) {
+            activeBusNumber = Number(busNum) === 2 ? 2 : 1;
+            selectedBusSeatNum = null;
+            selectedBusPartnerSeatNum = null;
+            document.getElementById('bus-seat-inspect-banner')?.classList.add('hidden');
+            renderBusSeatSystem();
+        };
+
+        window.setBusFloorFilter = function(floorVal) {
+            activeBusFloor = floorVal;
+            document.querySelectorAll('[data-bus-floor]').forEach(btn => {
+                const active = btn.dataset.busFloor === floorVal;
+                btn.className = active
+                    ? 'px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-[#1e3a8a] text-white transition'
+                    : 'px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+            });
+            renderBusDecksOnly();
+        };
+
+        window.toggleBusBookingOpen = async function() {
+            if (!isAdminAuthenticated) return;
+            const nextState = !Boolean(projectSettings.busBookingOpen);
+            projectSettings.busBookingOpen = nextState;
+            try {
+                await persistSettings();
+                await addAuditLog('เจ้าหน้าที่', nextState ? 'เปิดระบบจองที่นั่งรถบัส' : 'ปิดระบบจองที่นั่งรถบัส', nextState ? 'เปิดให้สมาชิกยืนยันตัวตนและสุ่มจองที่นั่งรถบัสได้' : 'ปิดระบบจองที่นั่งรถบัสสำหรับสมาชิก (แสดงข้อความ ยังไม่เปิดให้เลือกที่นั่ง)');
+                showToast(nextState ? 'เปิดระบบจองที่นั่งรถบัสให้สมาชิกเรียบร้อยแล้ว' : 'ปิดระบบจองที่นั่งรถบัสสำหรับสมาชิกแล้ว', nextState ? 'success' : 'info');
+                renderBusSeatSystem();
+            } catch (err) {
+                console.error('Toggle bus booking open error:', err);
+                showToast('ไม่สามารถบันทึกสถานะเปิด-ปิดระบบจองที่นั่งได้', 'error');
+            }
+        };
+
+        window.handleBusMemberVerify = function(e) {
+            if (e) e.preventDefault();
+            if (!isAdminAuthenticated && !projectSettings.busBookingOpen) {
+                showToast('ยังไม่เปิดให้เลือกที่นั่ง กรุณารอเจ้าหน้าที่เปิดระบบ', 'warning');
+                return;
+            }
+            const rawMid = document.getElementById('bus-verify-memberId')?.value || '';
+            const rawNid = document.getElementById('bus-verify-nationalId')?.value || '';
+            if (!normalizeMemberId(rawMid) || normalizeDigits(rawNid).length !== 13) {
+                showToast('กรุณากรอกเลขทะเบียนสมาชิกและเลขบัตรประชาชนให้ครบ 13 หลัก', 'warning');
+                return;
+            }
+            const res = verifyMemberCredentials(rawMid, rawNid);
+            if (!res.ok) {
+                showToast(res.error, 'error');
+                return;
+            }
+            if (res.member.status === 'declined' || res.member.status === 'expired') {
+                showToast('สมาชิกท่านนี้สละสิทธิหรือพ้นกำหนดเวลาแล้ว ไม่สามารถจองที่นั่งได้', 'warning');
+                return;
+            }
+            verifiedMemberSessionId = res.member.id;
+            verifiedSessionNationalId = res.formattedNid;
+            selectedBusSeatNum = null;
+            selectedBusPartnerSeatNum = null;
+            if (res.member.busNumber) activeBusNumber = Number(res.member.busNumber);
+            showToast(`ยืนยันตัวตนสำเร็จ: ${res.member.fullName}`, 'success');
+            renderBusSeatSystem();
+        };
+
+        window.clearBusVerifiedMember = function() {
+            if (isAdminAuthenticated && busAdminSelectedMemberId) {
+                busAdminSelectedMemberId = '';
+                const sel = document.getElementById('bus-admin-member-select');
+                if (sel) sel.value = '';
+            } else {
+                verifiedMemberSessionId = null;
+                verifiedSessionNationalId = '';
+            }
+            selectedBusSeatNum = null;
+            selectedBusPartnerSeatNum = null;
+            renderBusSeatSystem();
+        };
+
+        window.onBusAdminSelectMember = function() {
+            const sel = document.getElementById('bus-admin-member-select');
+            busAdminSelectedMemberId = sel ? sel.value : '';
+            selectedBusSeatNum = null;
+            selectedBusPartnerSeatNum = null;
+            const m = membersData.find(x => x.id === busAdminSelectedMemberId);
+            if (m && m.busNumber) activeBusNumber = Number(m.busNumber);
+            renderBusSeatSystem();
+        };
+
+        window.clearBusSeatSelection = function() {
+            selectedBusSeatNum = null;
+            selectedBusPartnerSeatNum = null;
+            renderBusSeatSystem();
+        };
+
+        window.handleBusSeatClick = function(seatNum) {
+            if (isBusRandomizing) return;
+            const n = Number(seatNum);
+            const seatMap = getBusSeatBookingsMap(activeBusNumber);
+            const occupant = seatMap.get(n);
+            const booker = getActiveBusBookerMember();
+            const bookerPartnerId = (booker && getPairedSeatPartnerForBooking(booker)?.partner?.id) || null;
+
+            // Clicking an already-booked seat
+            if (occupant) {
+                const isOwn = Boolean(booker && occupant.id === booker.id);
+                const isOwnPartner = Boolean(bookerPartnerId && occupant.id === bookerPartnerId);
+                const canSeeDetails = isAdminAuthenticated || isOwn || isOwnPartner;
+
+                if (!canSeeDetails) {
+                    document.getElementById('bus-seat-inspect-banner')?.classList.add('hidden');
+                    showToast(`รถบัสคันที่ ${activeBusNumber} ที่นั่ง ${String(n).padStart(2, '0')} ไม่ว่าง (สงวนข้อมูลผู้จอง)`, 'info');
+                    return;
+                }
+
+                const g = getMemberGender(occupant);
+                const pairInfo = getPairedSeatPartnerForBooking(occupant);
+                const pairStr = pairInfo
+                    ? ` • คู่ที่นั่ง: ${escapeHtml(pairInfo.partner.memberId)} ${escapeHtml(pairInfo.partner.fullName)}${pairInfo.partner.busSeat ? ` (คันที่ ${pairInfo.partner.busNumber} ที่นั่ง ${String(pairInfo.partner.busSeat).padStart(2, '0')})` : ''}`
+                    : '';
+                const banner = document.getElementById('bus-seat-inspect-banner');
+                const textEl = document.getElementById('bus-seat-inspect-text');
+                if (banner && textEl) {
+                    const rolePrefix = !isAdminAuthenticated ? (isOwn ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-prompt font-semibold mr-1">ที่นั่งของท่าน</span>' : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-prompt font-semibold mr-1">คู่นั่งของท่าน</span>') : '';
+                    textEl.innerHTML = `${rolePrefix}<strong>รถบัสคันที่ ${activeBusNumber} • ที่นั่ง ${String(n).padStart(2, '0')}</strong> (${n <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(n)}) — เลขสมาชิก <span class="font-mono font-bold">${escapeHtml(occupant.memberId)}</span> • <strong>${escapeHtml(occupant.fullName)}</strong> ${getGenderBadgeHtml(g)}${pairStr}`;
+                    banner.classList.remove('hidden');
+                }
+                return;
+            }
+
+            // Members CANNOT manually select a seat — must use the random seat button
+            if (!isAdminAuthenticated) {
+                showToast(
+                    booker
+                        ? 'สมาชิกไม่สามารถเลือกที่นั่งด้วยตนเองได้ กรุณากดปุ่ม "สุ่มเลือกที่นั่ง" ด้านบน'
+                        : 'กรุณายืนยันตัวตนด้วยเลขสมาชิกและเลขบัตรประชาชน แล้วกดปุ่ม "สุ่มเลือกที่นั่ง"',
+                    'info'
+                );
+                return;
+            }
+
+            if (!booker) {
+                showToast('กรุณาเลือกรายชื่อสมาชิกจากช่องด้านขวา ก่อนคลิกเลือกที่นั่ง', 'warning');
+                return;
+            }
+
+            if (selectedBusSeatNum === n) {
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+                renderBusSeatSystem();
+                return;
+            }
+
+            const pairInfo = shouldAutoPairOnBusSelect(booker);
+            if (pairInfo) {
+                const allowedIds = new Set([booker.id, pairInfo.partner.id]);
+                const adjSeat = getAdjacentBusSeat(n, seatMap, allowedIds);
+                const adjOcc = adjSeat ? seatMap.get(adjSeat) : null;
+                if (!adjSeat || (adjOcc && !allowedIds.has(adjOcc.id))) {
+                    showToast(`ท่านจับคู่ที่นั่งไว้กับ ${pairInfo.partner.fullName} (${pairInfo.partner.memberId}) กรุณาเลือกที่นั่งคู่ที่ว่างติดกันทั้ง 2 ที่นั่ง`, 'warning');
+                    return;
+                }
+                selectedBusSeatNum = n;
+                selectedBusPartnerSeatNum = adjSeat;
+            } else {
+                selectedBusSeatNum = n;
+                selectedBusPartnerSeatNum = null;
+            }
+            document.getElementById('bus-seat-inspect-banner')?.classList.add('hidden');
+            renderBusSeatSystem();
+        };
+
+        window.randomizeMemberBusSeat = async function() {
+            if (isBusRandomizing) return;
+            if (!isAdminAuthenticated && !projectSettings.busBookingOpen) {
+                showToast('ยังไม่เปิดให้เลือกที่นั่ง กรุณารอเจ้าหน้าที่เปิดระบบ', 'warning');
+                return;
+            }
+            const booker = getActiveBusBookerMember();
+            if (!booker) {
+                showToast('กรุณายืนยันตัวตนด้วยเลขสมาชิกและเลขบัตรประชาชนก่อนกดสุ่มที่นั่ง', 'warning');
+                return;
+            }
+            if (booker.busSeat) {
+                showToast(`ท่านได้รับที่นั่งแล้ว (คันที่ ${booker.busNumber} ที่นั่ง ${String(booker.busSeat).padStart(2, '0')}) ไม่สามารถสุ่มซ้ำได้`, 'info');
+                return;
+            }
+
+            const pairInfo = getPairedSeatPartnerForBooking(booker);
+            const partner = pairInfo ? pairInfo.partner : null;
+            let targetBus = activeBusNumber;
+            let candidates = [];
+            let assignPartnerToo = false;
+
+            if (partner && partner.busSeat) {
+                // Partner is already seated: try to place booker in the adjacent seat on partner's bus
+                const pBus = Number(partner.busNumber);
+                const pMap = getBusSeatBookingsMap(pBus);
+                const adj = getAdjacentBusSeat(Number(partner.busSeat), pMap, new Set([booker.id]));
+                if (adj && !pMap.has(adj)) {
+                    targetBus = pBus;
+                    activeBusNumber = pBus;
+                    candidates = [[adj, null]];
+                    assignPartnerToo = false;
+                } else {
+                    showToast(`คู่ของท่าน (${partner.fullName}) ได้รับที่นั่งคันที่ ${pBus} ที่นั่ง ${String(partner.busSeat).padStart(2, '0')} แล้ว แต่ที่นั่งติดกันไม่ว่าง กรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ`, 'warning');
+                    return;
+                }
+            } else if (partner) {
+                // Both booker and partner need adjacent seats together
+                const seatMap = getBusSeatBookingsMap(targetBus);
+                const pairPool = [];
+                for (const [a, b] of BUS_ADJACENT_PAIRS) {
+                    if (!seatMap.has(a) && !seatMap.has(b)) pairPool.push([a, b]);
+                }
+                if (pairPool.length === 0) {
+                    // Rear 5-seat bench fallback (38-37 or 37-36)
+                    if (!seatMap.has(38) && !seatMap.has(37)) pairPool.push([38, 37]);
+                    if (!seatMap.has(37) && !seatMap.has(36)) pairPool.push([37, 36]);
+                }
+                if (pairPool.length === 0) {
+                    const otherBus = targetBus === 1 ? 2 : 1;
+                    showToast(`รถบัสคันที่ ${targetBus} ไม่มีที่นั่งคู่ว่างแล้ว กรุณาสลับไปรถบัสคันที่ ${otherBus} เพื่อกดสุ่ม`, 'warning');
+                    return;
+                }
+                candidates = pairPool;
+                assignPartnerToo = true;
+            } else {
+                // Solo member: pick any free seat on activeBusNumber
+                const seatMap = getBusSeatBookingsMap(targetBus);
+                for (let s = 1; s <= 45; s++) {
+                    if (!seatMap.has(s)) candidates.push([s, null]);
+                }
+                if (candidates.length === 0) {
+                    const otherBus = targetBus === 1 ? 2 : 1;
+                    showToast(`รถบัสคันที่ ${targetBus} เต็มแล้ว กรุณาสลับไปรถบัสคันที่ ${otherBus} เพื่อกดสุ่ม`, 'warning');
+                    return;
+                }
+            }
+
+            const chosen = candidates[pickRandomIndex(candidates.length)];
+            const [finalSeat1, finalSeat2] = chosen;
+
+            isBusRandomizing = true;
+            const rndBtn = document.getElementById('btn-bus-random-seat');
+            if (rndBtn) rndBtn.disabled = true;
+
+            // Brief visual spin highlight (650ms) before locking the random result
+            const spinSteps = Math.min(7, Math.max(1, candidates.length));
+            for (let step = 0; step < spinSteps; step++) {
+                const preview = candidates[pickRandomIndex(candidates.length)];
+                selectedBusSeatNum = preview[0];
+                selectedBusPartnerSeatNum = preview[1];
+                renderBusDecksOnly();
+                await new Promise(r => setTimeout(r, 90));
+            }
+
+            selectedBusSeatNum = finalSeat1;
+            selectedBusPartnerSeatNum = finalSeat2;
+            renderBusDecksOnly();
+
+            // Re-verify seats are still free right before saving
+            const latestMap = getBusSeatBookingsMap(targetBus);
+            if (latestMap.has(finalSeat1) || (assignPartnerToo && finalSeat2 && latestMap.has(finalSeat2))) {
+                isBusRandomizing = false;
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+                renderBusSeatSystem();
+                showToast('ที่นั่งที่สุ่มได้ถูกจองไปพอดี กรุณากดสุ่มใหม่อีกครั้ง', 'warning');
+                return;
+            }
+
+            const nowIso = new Date().toISOString();
+            const updates = [
+                { ...booker, busNumber: targetBus, busSeat: finalSeat1, busBookedAt: nowIso, updatedAt: nowIso }
+            ];
+            if (assignPartnerToo && partner && finalSeat2) {
+                updates.push({ ...partner, busNumber: targetBus, busSeat: finalSeat2, busBookedAt: nowIso, updatedAt: nowIso });
+            }
+
+            try {
+                if (isCloudMode && db && currentUser) {
+                    const batch = writeBatch(db);
+                    for (const u of updates) {
+                        const { id, ...payload } = u;
+                        batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id), payload, { merge: true });
+                    }
+                    await batch.commit();
+                } else {
+                    for (const u of updates) {
+                        const idx = membersData.findIndex(x => x.id === u.id);
+                        if (idx >= 0) membersData[idx] = u;
+                    }
+                    saveToLocalStorage();
+                }
+
+                const s1Str = String(finalSeat1).padStart(2, '0');
+                if (assignPartnerToo && partner && finalSeat2) {
+                    const s2Str = String(finalSeat2).padStart(2, '0');
+                    await addAuditLog(booker.fullName, 'สุ่มจองที่นั่งรถบัส (แบบคู่)', `${booker.memberId} ${booker.fullName} (คันที่ ${targetBus} ที่นั่ง ${s1Str}) คู่กับ ${partner.memberId} ${partner.fullName} (ที่นั่ง ${s2Str})`);
+                    showToast(`สุ่มได้รถบัสคันที่ ${targetBus} ที่นั่ง ${s1Str} คู่กับ ที่นั่ง ${s2Str} เรียบร้อยแล้ว!`, 'success');
+                } else {
+                    await addAuditLog(booker.fullName, 'สุ่มจองที่นั่งรถบัส', `${booker.memberId} ${booker.fullName} (คันที่ ${targetBus} ที่นั่ง ${s1Str})`);
+                    showToast(`สุ่มได้รถบัสคันที่ ${targetBus} ที่นั่ง ${s1Str} เรียบร้อยแล้ว!`, 'success');
+                }
+            } catch (err) {
+                console.error('Randomize bus seat error:', err);
+                showToast('เกิดข้อผิดพลาดในการบันทึกที่นั่ง กรุณาลองใหม่อีกครั้ง', 'error');
+            } finally {
+                isBusRandomizing = false;
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+                refreshAllUI();
+            }
+        };
+
+        window.confirmBusSeatBooking = async function() {
+            const booker = getActiveBusBookerMember();
+            if (!booker || !selectedBusSeatNum) return;
+
+            const seatMap = getBusSeatBookingsMap(activeBusNumber);
+            const occ1 = seatMap.get(selectedBusSeatNum);
+            if (occ1 && occ1.id !== booker.id) {
+                showToast(`ที่นั่ง ${String(selectedBusSeatNum).padStart(2, '0')} ถูกจองไปแล้ว กรุณาเลือกที่นั่งใหม่`, 'error');
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+                renderBusSeatSystem();
+                return;
+            }
+
+            const pairInfo = shouldAutoPairOnBusSelect(booker);
+            const partner = (pairInfo && selectedBusPartnerSeatNum) ? pairInfo.partner : null;
+            if (partner) {
+                const occ2 = seatMap.get(selectedBusPartnerSeatNum);
+                if (occ2 && occ2.id !== partner.id && occ2.id !== booker.id) {
+                    showToast(`ที่นั่งคู่ ${String(selectedBusPartnerSeatNum).padStart(2, '0')} ถูกจองไปแล้ว กรุณาเลือกที่นั่งคู่ใหม่`, 'error');
+                    selectedBusSeatNum = null;
+                    selectedBusPartnerSeatNum = null;
+                    renderBusSeatSystem();
+                    return;
+                }
+            }
+
+            const nowIso = new Date().toISOString();
+            const updates = [
+                { ...booker, busNumber: activeBusNumber, busSeat: selectedBusSeatNum, busBookedAt: nowIso, updatedAt: nowIso }
+            ];
+            if (partner) {
+                updates.push({ ...partner, busNumber: activeBusNumber, busSeat: selectedBusPartnerSeatNum, busBookedAt: nowIso, updatedAt: nowIso });
+            }
+
+            try {
+                if (isCloudMode && db && currentUser) {
+                    const batch = writeBatch(db);
+                    for (const u of updates) {
+                        const { id, ...payload } = u;
+                        batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id), payload, { merge: true });
+                    }
+                    await batch.commit();
+                } else {
+                    for (const u of updates) {
+                        const idx = membersData.findIndex(x => x.id === u.id);
+                        if (idx >= 0) membersData[idx] = u;
+                    }
+                    saveToLocalStorage();
+                }
+
+                const seatLabel1 = `คันที่ ${activeBusNumber} ที่นั่ง ${String(selectedBusSeatNum).padStart(2, '0')}`;
+                const actor = isAdminAuthenticated ? 'เจ้าหน้าที่' : booker.fullName;
+                if (partner) {
+                    const seatLabel2 = `ที่นั่ง ${String(selectedBusPartnerSeatNum).padStart(2, '0')}`;
+                    await addAuditLog(actor, 'จองที่นั่งรถบัส (แบบคู่)', `${booker.memberId} ${booker.fullName} (${seatLabel1}) คู่กับ ${partner.memberId} ${partner.fullName} (${seatLabel2})`);
+                    showToast(`บันทึกที่นั่งคู่เรียบร้อยแล้ว: ${seatLabel1} และ ${seatLabel2}`, 'success');
+                } else {
+                    await addAuditLog(actor, 'จองที่นั่งรถบัส', `${booker.memberId} ${booker.fullName} (${seatLabel1})`);
+                    showToast(`บันทึกที่นั่งเรียบร้อยแล้ว: ${seatLabel1}`, 'success');
+                }
+
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+                refreshAllUI();
+            } catch (err) {
+                console.error('Confirm bus seat booking error:', err);
+                showToast('เกิดข้อผิดพลาดในการบันทึกที่นั่ง กรุณาลองใหม่อีกครั้ง', 'error');
+            }
+        };
+
+        window.cancelBusSeatBooking = function(memberDocId) {
+            const target = membersData.find(m => m.id === memberDocId);
+            if (!target || !target.busSeat) return;
+
+            if (!isAdminAuthenticated) {
+                showToast('การยกเลิกหรือเปลี่ยนแปลงที่นั่งสามารถดำเนินการได้โดยเจ้าหน้าที่สหกรณ์ฯ เท่านั้น', 'warning');
+                return;
+            }
+
+            const seatDesc = `คันที่ ${target.busNumber} ที่นั่ง ${String(target.busSeat).padStart(2, '0')}`;
+            openConfirmModal(
+                'ยืนยันการยกเลิกที่นั่งรถบัส',
+                `ต้องการยกเลิก ${seatDesc} ของ ${target.fullName} (${target.memberId}) ใช่หรือไม่?`,
+                async () => {
+                    const updated = { ...target, busNumber: null, busSeat: null, busBookedAt: '', updatedAt: new Date().toISOString() };
+                    try {
+                        await persistMemberRecord(target.id, updated);
+                        await addAuditLog(isAdminAuthenticated ? 'เจ้าหน้าที่' : target.fullName, 'ยกเลิกที่นั่งรถบัส', `${target.memberId} ${target.fullName} (เดิม ${seatDesc})`);
+                        showToast(`ยกเลิก ${seatDesc} เรียบร้อยแล้ว`, 'info');
+                    } catch (err) {
+                        console.error('Cancel bus seat error:', err);
+                        showToast('เกิดข้อผิดพลาดในการยกเลิกที่นั่ง', 'error');
+                    }
+                }
+            );
+        };
+
+        window.autoAssignPairedBusSeats = function() {
+            if (!isAdminAuthenticated) return;
+
+            // Collect unique active seat pairs where at least one partner is not yet seated together
+            const seenPairs = new Set();
+            const pairsToSeat = [];
+            const activeMembers = membersData
+                .filter(m => m.tier !== 'waitlist' && m.status !== 'declined' && m.status !== 'expired')
+                .sort((a, b) => {
+                    if (a.status === 'confirmed' && b.status !== 'confirmed') return -1;
+                    if (b.status === 'confirmed' && a.status !== 'confirmed') return 1;
+                    return (a.queueOrder || 999) - (b.queueOrder || 999);
+                });
+
+            for (const m of activeMembers) {
+                const pairInfo = getPairedSeatPartnerForBooking(m);
+                if (!pairInfo) continue;
+                const p = pairInfo.partner;
+                const pairKey = [m.id, p.id].sort().join('__');
+                if (seenPairs.has(pairKey)) continue;
+                seenPairs.add(pairKey);
+
+                // Skip if both are already seated on the same bus in adjacent seats
+                if (m.busNumber && p.busNumber && Number(m.busNumber) === Number(p.busNumber)) {
+                    const adj = getAdjacentBusSeat(Number(m.busSeat));
+                    if (adj === Number(p.busSeat)) continue;
+                }
+                // Only auto-place pairs where neither is seated yet (so we don't overwrite manual placements)
+                if (!m.busSeat && !p.busSeat) {
+                    pairsToSeat.push([m, p]);
+                }
+            }
+
+            if (pairsToSeat.length === 0) {
+                showToast('ไม่มีคู่ที่นั่งที่ยังไม่ได้จัดที่นั่ง (ทุกคู่ที่จับคู่ไว้จัดที่นั่งเรียบร้อยแล้ว)', 'info');
+                return;
+            }
+
+            openConfirmModal(
+                'จัดที่นั่งคู่ที่จับคู่แล้วอัตโนมัติ',
+                `พบคู่ที่นั่งที่ยังไม่ได้จัดที่นั่งจำนวน ${pairsToSeat.length} คู่ (${pairsToSeat.length * 2} คน) ระบบจะจัดให้นั่งคู่ติดกันบนที่นั่งว่างของรถบัสคันที่ 1 และคันที่ 2 ตามลำดับ ยืนยันดำเนินการหรือไม่?`,
+                async () => {
+                    const occupied = {
+                        1: new Set(getBusSeatBookingsMap(1).keys()),
+                        2: new Set(getBusSeatBookingsMap(2).keys())
+                    };
+                    const updates = [];
+                    const nowIso = new Date().toISOString();
+                    let placedCount = 0;
+
+                    for (const [m1, m2] of pairsToSeat) {
+                        let placed = false;
+                        for (const busNum of [1, 2]) {
+                            for (const [s1, s2] of BUS_ADJACENT_PAIRS) {
+                                if (!occupied[busNum].has(s1) && !occupied[busNum].has(s2)) {
+                                    occupied[busNum].add(s1);
+                                    occupied[busNum].add(s2);
+                                    updates.push({ ...m1, busNumber: busNum, busSeat: s1, busBookedAt: nowIso, updatedAt: nowIso });
+                                    updates.push({ ...m2, busNumber: busNum, busSeat: s2, busBookedAt: nowIso, updatedAt: nowIso });
+                                    placedCount++;
+                                    placed = true;
+                                    break;
+                                }
+                            }
+                            if (placed) break;
+                        }
+                    }
+
+                    if (updates.length === 0) {
+                        showToast('ไม่มีที่นั่งคู่ว่างเพียงพอบนรถบัสทั้ง 2 คัน', 'warning');
+                        return;
+                    }
+
+                    try {
+                        if (isCloudMode && db && currentUser) {
+                            const batch = writeBatch(db);
+                            for (const u of updates) {
+                                const { id, ...payload } = u;
+                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id), payload, { merge: true });
+                            }
+                            await batch.commit();
+                        } else {
+                            for (const u of updates) {
+                                const idx = membersData.findIndex(x => x.id === u.id);
+                                if (idx >= 0) membersData[idx] = u;
+                            }
+                            saveToLocalStorage();
+                        }
+                        await addAuditLog('เจ้าหน้าที่', 'จัดที่นั่งรถบัสคู่จับคู่อัตโนมัติ', `จัดที่นั่งคู่สำเร็จ ${placedCount} คู่ (${updates.length} คน)`);
+                        showToast(`จัดที่นั่งคู่ที่จับคู่แล้วสำเร็จ ${placedCount} คู่ (${updates.length} คน)`, 'success');
+                        refreshAllUI();
+                    } catch (err) {
+                        console.error('Auto assign bus seats error:', err);
+                        showToast('เกิดข้อผิดพลาดในการจัดที่นั่งอัตโนมัติ', 'error');
+                    }
+                },
+                'bg-indigo-700 hover:bg-indigo-800'
+            );
+        };
+
+        window.exportBusSeatsCSV = function() {
+            const q = v => '"' + String(v ?? '').replace(/^[\s]*[=+@-]/, m => "'" + m).replaceAll('"', '""') + '"';
+            const rows = [['รถบัสคันที่', 'ที่นั่ง', 'ชั้น', 'ตำแหน่ง', 'เลขที่สมาชิก', 'ชื่อ-สกุล', 'เพศ', 'สังกัด', 'คู่ที่นั่ง']];
+            const seated = membersData
+                .filter(m => m.busNumber && m.busSeat && m.status !== 'declined' && m.status !== 'expired')
+                .sort((a, b) => (Number(a.busNumber) - Number(b.busNumber)) || (Number(a.busSeat) - Number(b.busSeat)));
+
+            for (const m of seated) {
+                const pairInfo = getPairedSeatPartnerForBooking(m);
+                const partnerText = pairInfo ? `${pairInfo.partner.memberId} ${pairInfo.partner.fullName}` : '-';
+                rows.push([
+                    `คันที่ ${m.busNumber}`,
+                    String(m.busSeat).padStart(2, '0'),
+                    Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง',
+                    getSeatPositionLabel(m.busSeat),
+                    m.memberId || '-',
+                    m.fullName || '-',
+                    getMemberGender(m),
+                    m.affiliation || '-',
+                    partnerText
+                ]);
+            }
+
+            const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `ผังที่นั่งรถบัส_2คัน_${getTodayLocalDateKey()}.csv`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+
+        function getBusReportBusesAndData() {
+            const filterVal = document.getElementById('bus-roster-filter')?.value || 'all';
+            let targetBuses = [1, 2];
+            if (filterVal === '1') targetBuses = [1];
+            else if (filterVal === '2') targetBuses = [2];
+            else if (filterVal === 'active') targetBuses = [activeBusNumber];
+
+            const byBus = {};
+            for (const b of targetBuses) {
+                byBus[b] = membersData
+                    .filter(m => Number(m.busNumber) === b && Number(m.busSeat) >= 1 && Number(m.busSeat) <= 45 && m.status !== 'declined' && m.status !== 'expired')
+                    .sort((a, bItem) => Number(a.busSeat) - Number(bItem.busSeat));
+            }
+            return { targetBuses, byBus };
+        }
+
+        window.exportBusSeatsExcel = function() {
+            if (!isAdminAuthenticated) {
+                showToast('เฉพาะเจ้าหน้าที่สหกรณ์ฯ เท่านั้นที่สามารถส่งออกรายงานได้', 'warning');
+                return;
+            }
+            const { targetBuses, byBus } = getBusReportBusesAndData();
+            const now = new Date();
+            const thaiDate = `${now.getDate()} ${THAI_MONTHS[now.getMonth()]} ${now.getFullYear() + 543} เวลา ${formatThaiClockTime(now)}`;
+
+            let grandTotal = 0;
+            let grandMale = 0;
+            let grandFemale = 0;
+            let sectionsHtml = '';
+
+            for (const busNum of targetBuses) {
+                const list = byBus[busNum] || [];
+                const maleCount = list.filter(m => getMemberGender(m) === 'ชาย').length;
+                const femaleCount = list.filter(m => getMemberGender(m) === 'หญิง').length;
+                grandTotal += list.length;
+                grandMale += maleCount;
+                grandFemale += femaleCount;
+
+                const rowsHtml = list.length > 0
+                    ? list.map((m, idx) => {
+                        const pairInfo = getPairedSeatPartnerForBooking(m);
+                        const partnerTxt = pairInfo
+                            ? `${pairInfo.partner.memberId} ${pairInfo.partner.fullName}${pairInfo.partner.busSeat ? ` (คัน ${pairInfo.partner.busNumber} #${String(pairInfo.partner.busSeat).padStart(2, '0')})` : ''}`
+                            : '-';
+                        return `
+                            <tr>
+                                <td style="text-align:center;">${idx + 1}</td>
+                                <td style="text-align:center;">คันที่ ${busNum}</td>
+                                <td style="text-align:center;font-weight:bold;mso-number-format:'\\@';">${String(m.busSeat).padStart(2, '0')}</td>
+                                <td style="text-align:center;">${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'}</td>
+                                <td>${escapeHtml(getSeatPositionLabel(m.busSeat))}</td>
+                                <td style="text-align:center;mso-number-format:'\\@';">${escapeHtml(m.memberId || '-')}</td>
+                                <td>${escapeHtml(m.fullName || '-')}</td>
+                                <td style="text-align:center;">${escapeHtml(getMemberGender(m))}</td>
+                                <td>${escapeHtml(m.affiliation || '-')}</td>
+                                <td style="mso-number-format:'\\@';">${escapeHtml(m.phone || '-')}</td>
+                                <td>${escapeHtml(partnerTxt)}</td>
+                            </tr>
+                        `;
+                    }).join('')
+                    : `<tr><td colspan="11" style="text-align:center;color:#64748b;padding:12px;">ยังไม่มีผู้โดยสารที่จองที่นั่งบนรถบัสคันที่ ${busNum}</td></tr>`;
+
+                sectionsHtml += `
+                    <tr><td colspan="11" style="background:#dbeafe;color:#1e3a8a;font-weight:bold;font-size:13pt;padding:8px;">รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / 45 ที่นั่ง • ชาย ${maleCount} คน • หญิง ${femaleCount} คน • ว่าง ${45 - list.length} ที่นั่ง)</td></tr>
+                    <tr style="background:#1e3a8a;color:#ffffff;font-weight:bold;text-align:center;">
+                        <th>ลำดับ</th>
+                        <th>รถบัส</th>
+                        <th>ที่นั่ง</th>
+                        <th>ชั้น</th>
+                        <th>ตำแหน่ง</th>
+                        <th>เลขที่สมาชิก</th>
+                        <th>ชื่อ - นามสกุล</th>
+                        <th>เพศ</th>
+                        <th>สังกัด</th>
+                        <th>เบอร์โทรศัพท์</th>
+                        <th>คู่ที่นั่ง</th>
+                    </tr>
+                    ${rowsHtml}
+                    <tr style="background:#f1f5f9;font-weight:bold;">
+                        <td colspan="11" style="padding:6px;">สรุปรถบัสคันที่ ${busNum}: ผู้โดยสาร ${list.length} คน (ชาย ${maleCount} คน / หญิง ${femaleCount} คน) • ที่นั่งว่าง ${45 - list.length} ที่นั่ง</td>
+                    </tr>
+                    <tr><td colspan="11" style="border:none;height:12px;"></td></tr>
+                `;
+            }
+
+            const excelHtml = `
+                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
+                <head>
+                    <meta charset="UTF-8">
+                    <style>
+                        body { font-family: 'Sarabun', 'TH SarabunPSK', Tahoma, sans-serif; font-size: 11pt; }
+                        table { border-collapse: collapse; width: 100%; }
+                        th, td { border: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: middle; }
+                    </style>
+                </head>
+                <body>
+                    <table>
+                        <tr><td colspan="11" style="border:none;font-size:15pt;font-weight:bold;color:#1e3a8a;text-align:center;">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</td></tr>
+                        <tr><td colspan="11" style="border:none;font-size:13pt;font-weight:bold;text-align:center;">รายงานรายชื่อผู้โดยสารและที่นั่งรถบัส 2 ชั้น • โครงการศึกษาดูงาน ประจำปี 2570</td></tr>
+                        <tr><td colspan="11" style="border:none;font-size:10pt;color:#475569;text-align:center;">พิมพ์ข้อมูลเมื่อวันที่ ${escapeHtml(thaiDate)} • รวมผู้โดยสารทั้งหมด ${grandTotal} คน (ชาย ${grandMale} คน / หญิง ${grandFemale} คน)</td></tr>
+                        <tr><td colspan="11" style="border:none;height:10px;"></td></tr>
+                        ${sectionsHtml}
+                    </table>
+                </body>
+                </html>
+            `;
+
+            const blob = new Blob(['\ufeff' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const scopeTag = targetBuses.length === 2 ? '2คัน' : `คันที่${targetBuses[0]}`;
+            a.href = url;
+            a.download = `รายงานที่นั่งรถบัส_${scopeTag}_${getTodayLocalDateKey()}.xls`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast(`ส่งออกไฟล์ Excel รายงานที่นั่งรถบัส (${scopeTag}) เรียบร้อยแล้ว`, 'success');
+        };
+
+        function buildPrintBusDeckHtml(busNum, which, seatMap) {
+            const isUpper = which === 'upper';
+            const rows = isUpper ? BUS_UPPER_ROWS : BUS_LOWER_ROWS;
+            const fac = (label, span = 1, extra = '') =>
+                `<div class="p-fac ${extra}" style="grid-column:span ${span}">${escapeHtml(label)}</div>`;
+
+            const cell = (n) => {
+                if (n === null) return '';
+                if (typeof n === 'string') return fac(n, n === 'ทางออกฉุกเฉิน' ? 1 : 2, n.includes('ฉุกเฉิน') ? 'exit' : '');
+                if (!n) return '<div class="p-aisle"></div>';
+                const occ = seatMap.get(n);
+                const isWin = BUS_WINDOW_SEATS.has(n);
+                const numStr = String(n).padStart(2, '0');
+                if (occ) {
+                    const g = getMemberGender(occ);
+                    const gBadge = g === 'ชาย'
+                        ? '<span class="p-g p-gm">♂</span>'
+                        : (g === 'หญิง' ? '<span class="p-g p-gf">♀</span>' : '');
+                    const shortName = getShortDisplayName(occ.fullName);
+                    return `
+                        <div class="p-seat booked">
+                            <div class="p-seat-top"><span class="p-num">${numStr}</span>${gBadge}</div>
+                            <div class="p-mid">${escapeHtml(occ.memberId || '')}</div>
+                            <div class="p-name">${escapeHtml(shortName)}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="p-seat ${isWin ? 'win' : 'free'}">
+                        <div class="p-num">${numStr}</div>
+                        <div class="p-free-lbl">${isWin ? 'ริมกระจก' : 'ว่าง'}</div>
+                    </div>
+                `;
+            };
+
+            const topHtml = isUpper
+                ? fac('ประตูหน้า / บันได', 2) + '<div style="grid-column:span 3"></div>'
+                : fac('โซฟาด้านหน้า', 5) + fac('โต๊ะ', 2) + '<div></div>' + fac('โต๊ะ', 2);
+            const rowsHtml = rows.map((r, i) =>
+                r.map((n, j) => (n === 0 && j === 2 && i === 2) ? '<div class="p-aisle">ทางเดิน</div>' : cell(n)).join('')
+            ).join('');
+            const bottomHtml = isUpper
+                ? ''
+                : fac('ประตูกลาง / บันได', 2) + '<div></div>' + fac('ห้องน้ำ', 2)
+                  + fac('ทางออกฉุกเฉิน', 5, 'exit')
+                  + fac('จุดบริการเครื่องดื่ม', 5)
+                  + fac('โซฟา AIRBUS · STAFF ONLY', 5);
+
+            return `
+                <div class="p-deck">
+                    <div class="p-deck-title">รถบัสคันที่ ${busNum} • ${isUpper ? 'ชั้นบน (39 ที่นั่ง)' : 'ชั้นล่าง (6 ที่นั่ง)'}</div>
+                    <div class="p-front">↑ ด้านหน้ารถ (TV)</div>
+                    <div class="p-win-bar"><span>◀ หน้าต่างซ้าย</span><span>หน้าต่างขวา ▶</span></div>
+                    <div class="p-grid">${topHtml}${rowsHtml}${bottomHtml}</div>
+                    <div class="p-rear">ด้านท้ายรถ</div>
+                </div>
+            `;
+        }
+
+        window.printBusSeatReport = function() {
+            if (!isAdminAuthenticated) {
+                showToast('เฉพาะเจ้าหน้าที่สหกรณ์ฯ เท่านั้นที่สามารถพิมพ์รายงานได้', 'warning');
+                return;
+            }
+            const { targetBuses, byBus } = getBusReportBusesAndData();
+            const now = new Date();
+            const thaiDate = `${now.getDate()} ${THAI_MONTHS[now.getMonth()]} ${now.getFullYear() + 543} เวลา ${formatThaiClockTime(now)}`;
+            const officerName = projectSettings.officerName || 'เจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด';
+
+            const busPagesHtml = targetBuses.map((busNum, idx) => {
+                const list = byBus[busNum] || [];
+                const seatMap = new Map(list.map(m => [Number(m.busSeat), m]));
+                const maleCount = list.filter(m => getMemberGender(m) === 'ชาย').length;
+                const femaleCount = list.filter(m => getMemberGender(m) === 'หญิง').length;
+                const upperCount = list.filter(m => Number(m.busSeat) <= 39).length;
+                const lowerCount = list.filter(m => Number(m.busSeat) > 39).length;
+
+                const tbodyHtml = list.length > 0
+                    ? list.map((m, i) => {
+                        const pairInfo = getPairedSeatPartnerForBooking(m);
+                        const partnerTxt = pairInfo
+                            ? `${pairInfo.partner.memberId} ${pairInfo.partner.fullName}${pairInfo.partner.busSeat ? ` (#${String(pairInfo.partner.busSeat).padStart(2, '0')})` : ''}`
+                            : '-';
+                        return `
+                            <tr>
+                                <td class="c">${i + 1}</td>
+                                <td class="c b">${String(m.busSeat).padStart(2, '0')}</td>
+                                <td class="c">${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} (${escapeHtml(getSeatPositionLabel(m.busSeat))})</td>
+                                <td class="c mono">${escapeHtml(m.memberId || '-')}</td>
+                                <td class="b">${escapeHtml(m.fullName || '-')}</td>
+                                <td class="c">${escapeHtml(getMemberGender(m))}</td>
+                                <td>${escapeHtml(m.affiliation || '-')}</td>
+                                <td class="c">${escapeHtml(m.phone || '-')}</td>
+                                <td>${escapeHtml(partnerTxt)}</td>
+                            </tr>
+                        `;
+                    }).join('')
+                    : `<tr><td colspan="9" class="c muted" style="padding:18px;">ยังไม่มีผู้โดยสารที่จองที่นั่งบนรถบัสคันที่ ${busNum}</td></tr>`;
+
+                const decksHtml = `
+                    <div class="p-decks-wrap">
+                        ${buildPrintBusDeckHtml(busNum, 'upper', seatMap)}
+                        ${buildPrintBusDeckHtml(busNum, 'lower', seatMap)}
+                    </div>
+                    <div class="p-legend">
+                        <span class="lg-item"><i class="lg-box lg-win"></i> ว่าง (ริมหน้าต่าง)</span>
+                        <span class="lg-item"><i class="lg-box lg-free"></i> ว่าง (ริมทางเดิน)</span>
+                        <span class="lg-item"><i class="lg-box lg-booked"></i> จองแล้ว</span>
+                        <span class="lg-item"><span class="p-g p-gm">♂</span> ชาย</span>
+                        <span class="lg-item"><span class="p-g p-gf">♀</span> หญิง</span>
+                    </div>
+                `;
+
+                return `
+                    <!-- Page A: Visual 2-Deck Bus Layout -->
+                    <div class="report-section ${idx > 0 ? 'page-break' : ''}">
+                        <div class="doc-header">
+                            <div class="org">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
+                            <div class="title">ผังที่นั่งรถบัสคันที่ ${busNum} (รถบัส 2 ชั้น 45 ที่นั่ง)</div>
+                            <div class="sub">โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 • พิมพ์เมื่อวันที่ ${escapeHtml(thaiDate)}</div>
+                        </div>
+                        <div class="kpi-row">
+                            <div class="kpi"><span>จองแล้ว</span><strong>${list.length} / 45</strong></div>
+                            <div class="kpi"><span>ที่นั่งว่าง</span><strong>${45 - list.length}</strong></div>
+                            <div class="kpi"><span>ชั้นบน / ชั้นล่าง</span><strong>${upperCount} / ${lowerCount}</strong></div>
+                            <div class="kpi"><span>ชาย / หญิง</span><strong>${maleCount} / ${femaleCount}</strong></div>
+                        </div>
+                        ${decksHtml}
+                    </div>
+
+                    <!-- Page B: Detailed Passenger List Table -->
+                    <div class="report-section page-break">
+                        <div class="doc-header">
+                            <div class="org">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
+                            <div class="title">รายชื่อผู้โดยสารและตำแหน่งที่นั่ง — รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / 45 ที่นั่ง)</div>
+                            <div class="sub">โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 • พิมพ์เมื่อวันที่ ${escapeHtml(thaiDate)}</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:36px;">ลำดับ</th>
+                                    <th style="width:48px;">ที่นั่ง</th>
+                                    <th style="width:115px;">ชั้น / ตำแหน่ง</th>
+                                    <th style="width:68px;">เลขสมาชิก</th>
+                                    <th>ชื่อ - นามสกุล</th>
+                                    <th style="width:45px;">เพศ</th>
+                                    <th>สังกัด</th>
+                                    <th style="width:88px;">เบอร์โทร</th>
+                                    <th>คู่ที่นั่ง</th>
+                                </tr>
+                            </thead>
+                            <tbody>${tbodyHtml}</tbody>
+                        </table>
+                        <div class="sign-row">
+                            <div class="sign-box">
+                                <div>ลงชื่อ..................................................................ผู้จัดทำรายงาน</div>
+                                <div class="sign-name">(${escapeHtml(officerName)})</div>
+                                <div class="sign-role">เจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const printWin = window.open('', '_blank', 'width=1024,height=780');
+            if (!printWin) {
+                showToast('เบราว์เซอร์บล็อกหน้าต่างพิมพ์ กรุณาอนุญาต Pop-up แล้วลองใหม่อีกครั้ง', 'warning');
+                return;
+            }
+            printWin.document.open();
+            printWin.document.write(`<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>รายงานผังและรายชื่อผู้โดยสารรถบัส 2 ชั้น • สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    body { font-family: 'Sarabun', 'TH SarabunPSK', sans-serif; color: #0f172a; margin: 0; padding: 14px; background: #f8fafc; font-size: 12.5px; }
+    .toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+    .toolbar button { padding: 8px 16px; border-radius: 8px; border: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .btn-print { background: #1e3a8a; color: #fff; }
+    .btn-close { background: #e2e8f0; color: #334155; }
+    .report-section { background: #fff; padding: 14px 18px; border-radius: 10px; box-shadow: 0 2px 10px rgba(15,23,42,.06); margin-bottom: 16px; }
+    .doc-header { text-align: center; border-bottom: 2px solid #1e3a8a; padding-bottom: 8px; margin-bottom: 10px; }
+    .org { font-size: 16px; font-weight: 700; color: #1e3a8a; }
+    .title { font-size: 14.5px; font-weight: 700; margin-top: 1px; }
+    .sub { font-size: 11.5px; color: #475569; margin-top: 1px; }
+    .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 10px; }
+    .kpi { border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 8px; text-align: center; background: #f8fafc; }
+    .kpi span { display: block; font-size: 10.5px; color: #475569; }
+    .kpi strong { font-size: 14.5px; color: #1e3a8a; }
+
+    /* Print Bus 2-Deck Visual Map */
+    .p-decks-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+    .p-deck { border: 2px solid #94a3b8; border-radius: 14px; padding: 8px; background: #f8fafc; text-align: center; }
+    .p-deck-title { font-size: 12.5px; font-weight: 700; color: #1e3a8a; margin-bottom: 5px; }
+    .p-front { background: #1e3a8a; color: #fff; font-weight: 700; font-size: 11px; padding: 5px; border-radius: 8px; margin-bottom: 4px; }
+    .p-win-bar { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: #1d4ed8; padding: 0 2px; margin-bottom: 4px; }
+    .p-grid { display: grid; grid-template-columns: 1fr 1fr 22px 1fr 1fr; gap: 3px; }
+    .p-aisle { display: flex; align-items: center; justify-content: center; font-size: 8px; color: #94a3b8; writing-mode: vertical-rl; }
+    .p-fac { background: #e2e8f0; border: 1px solid #cbd5e1; border-radius: 5px; padding: 4px 2px; font-size: 9.5px; font-weight: 700; color: #334155; display: flex; align-items: center; justify-content: center; min-height: 24px; }
+    .p-fac.exit { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .p-seat { border-radius: 6px; padding: 2px 2px; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; overflow: hidden; }
+    .p-seat.win { background: #dbeafe; border: 1.5px solid #60a5fa; color: #1e3a8a; }
+    .p-seat.free { background: #dcfce7; border: 1.5px solid #86efac; color: #14532d; }
+    .p-seat.booked { background: #fee2e2; border: 1.5px solid #f87171; color: #7f1d1d; }
+    .p-seat-top { display: flex; align-items: center; justify-content: center; gap: 2px; }
+    .p-num { font-size: 11px; font-weight: 700; }
+    .p-mid { font-family: monospace; font-size: 9px; font-weight: 700; color: #0f172a; margin-top: 1px; }
+    .p-name { font-size: 8.5px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p-free-lbl { font-size: 8px; opacity: 0.8; margin-top: 2px; }
+    .p-g { display: inline-block; font-size: 8.5px; font-weight: 700; padding: 0 3px; border-radius: 3px; line-height: 1.2; }
+    .p-gm { background: #e0f2fe; color: #0369a1; }
+    .p-gf { background: #fce7f3; color: #be185d; }
+    .p-rear { font-size: 10px; color: #64748b; margin-top: 5px; }
+    .p-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; font-size: 11px; color: #334155; }
+    .lg-item { display: inline-flex; align-items: center; gap: 4px; }
+    .lg-box { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+    .lg-win { background: #dbeafe; border: 1px solid #60a5fa; }
+    .lg-free { background: #dcfce7; border: 1px solid #86efac; }
+    .lg-booked { background: #fee2e2; border: 1px solid #f87171; }
+
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    th, td { border: 1px solid #94a3b8; padding: 4px 6px; vertical-align: middle; }
+    th { background: #e2e8f0; color: #0f172a; font-weight: 700; text-align: center; }
+    .c { text-align: center; }
+    .b { font-weight: 700; }
+    .mono { font-family: monospace; font-weight: 700; }
+    .muted { color: #64748b; }
+    .sign-row { display: flex; justify-content: flex-end; margin-top: 24px; }
+    .sign-box { text-align: center; font-size: 12.5px; line-height: 1.7; }
+    .sign-name { font-weight: 700; }
+    .sign-role { font-size: 11.5px; color: #475569; }
+    .page-break { page-break-before: always; break-before: page; }
+    @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar { display: none; }
+        .report-section { box-shadow: none; padding: 0; margin: 0; border-radius: 0; }
+    }
+</style>
+</head>
+<body>
+    <div class="toolbar">
+        <button class="btn-print" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
+        <button class="btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+    </div>
+    ${busPagesHtml}
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() { window.print(); }, 400);
+        });
+    <\/script>
+</body>
+</html>`);
+            printWin.document.close();
+        };
+
+        function buildBusFacilityHtml(label, span = 1, extra = '') {
+            return `<div class="bus-facility ${extra}" style="grid-column:span ${span}">${label}</div>`;
+        }
+
+        function buildBusSeatCellHtml(n, seatMap, activeBooker) {
+            if (n === null) return '';
+            if (typeof n === 'string') {
+                return buildBusFacilityHtml(n, n === 'ทางออกฉุกเฉิน' ? 1 : 2, n.includes('ฉุกเฉิน') ? 'exit' : '');
+            }
+            if (!n) return '<div class="bus-aisle"></div>';
+
+            const occupant = seatMap.get(n);
+            const isWin = BUS_WINDOW_SEATS.has(n);
+            const isSelected = selectedBusSeatNum === n;
+            const isPartnerSelected = selectedBusPartnerSeatNum === n;
+            const activePartnerId = (activeBooker && getPairedSeatPartnerForBooking(activeBooker)?.partner?.id) || null;
+            const isOwn = Boolean(occupant && activeBooker && occupant.id === activeBooker.id);
+            const isOwnPartner = Boolean(occupant && activePartnerId && occupant.id === activePartnerId);
+            const canSeeDetails = isAdminAuthenticated || isOwn || isOwnPartner;
+
+            let cls = 'bus-seat';
+            if (isWin) cls += ' window';
+            if (occupant) cls += ' booked';
+            if (isOwn || (!isAdminAuthenticated && isOwnPartner)) cls += ' own-seat';
+            if (isSelected) cls += ' selected';
+            if (isPartnerSelected) cls += ' partner-selected';
+
+            const seatNumStr = String(n).padStart(2, '0');
+            if (occupant) {
+                if (canSeeDetails) {
+                    const gender = getMemberGender(occupant);
+                    const shortName = getShortDisplayName(occupant.fullName);
+                    const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | ${occupant.memberId} | ${occupant.fullName} (${gender})`;
+                    return `
+                        <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="${escapeHtml(tip)}">
+                            <div class="flex items-center gap-1">
+                                <span class="bus-seat-num">${seatNumStr}</span>
+                                ${getGenderBadgeHtml(gender, true)}
+                            </div>
+                            <div class="bus-seat-meta font-mono font-bold">${escapeHtml(occupant.memberId)}</div>
+                            <div class="bus-seat-meta">${escapeHtml(shortName)}</div>
+                        </button>
+                    `;
+                }
+                // Member view of another person's booked seat: privacy-protected ("ไม่ว่าง" only)
+                return `
+                    <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} - ไม่ว่าง" style="cursor:default">
+                        <span class="bus-seat-num">${seatNumStr}</span>
+                        <i class="fa-solid fa-lock text-[11px] opacity-75 my-0.5"></i>
+                        <span class="bus-seat-meta font-semibold">ไม่ว่าง</span>
+                    </button>
+                `;
+            }
+
+            const statusSub = isSelected
+                ? (isBusRandomizing ? 'กำลังสุ่ม...' : 'กำลังเลือก')
+                : (isPartnerSelected ? (isBusRandomizing ? 'กำลังสุ่ม...' : 'ที่นั่งคู่') : (isWin ? 'ว่าง·ริมกระจก' : (n === 37 ? 'ว่าง·กลาง' : 'ว่าง')));
+            const cursorStyle = !isAdminAuthenticated ? ' style="cursor:default"' : '';
+            const freeTip = isAdminAuthenticated
+                ? `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(n)}) - ว่าง (คลิกเพื่อจัดที่นั่ง)`
+                : `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(n)}) - ว่าง`;
+            return `
+                <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="${escapeHtml(freeTip)}"${cursorStyle}>
+                    ${BUS_SEAT_SVG}
+                    <span class="bus-seat-num">${seatNumStr}</span>
+                    <span class="bus-seat-meta">${statusSub}</span>
+                </button>
+            `;
+        }
+
+        function buildBusDeckHtml(which, seatMap, activeBooker) {
+            const isUpper = which === 'upper';
+            const rows = isUpper ? BUS_UPPER_ROWS : BUS_LOWER_ROWS;
+            const topHtml = isUpper
+                ? buildBusFacilityHtml('ประตูหน้า / บันได', 2) + '<div style="grid-column:span 3"></div>'
+                : buildBusFacilityHtml('โซฟาด้านหน้า', 5) + buildBusFacilityHtml('โต๊ะ', 2) + '<div></div>' + buildBusFacilityHtml('โต๊ะ', 2);
+            const rowsHtml = rows.map((r, i) =>
+                r.map((n, j) => (n === 0 && j === 2 && i === 2) ? '<div class="bus-aisle">ทางเดิน</div>' : buildBusSeatCellHtml(n, seatMap, activeBooker)).join('')
+            ).join('');
+            const bottomHtml = isUpper
+                ? ''
+                : buildBusFacilityHtml('ประตูกลาง / บันได', 2) + '<div></div>' + buildBusFacilityHtml('ห้องน้ำ', 2)
+                  + buildBusFacilityHtml('ทางออกฉุกเฉิน', 5, 'exit')
+                  + buildBusFacilityHtml('จุดบริการเครื่องดื่ม', 5)
+                  + buildBusFacilityHtml('โซฟา AIRBUS · STAFF ONLY', 5);
+
+            return `
+                <div class="bus-deck">
+                    <div class="font-prompt font-bold text-sm sm:text-base text-[#1e3a8a] mb-2">
+                        รถบัสคันที่ ${activeBusNumber} • ${isUpper ? 'ชั้นบน · 39 ที่นั่ง' : 'ชั้นล่าง · 6 ที่นั่ง'}
+                    </div>
+                    <div class="bus-front">↑ ด้านหน้ารถ<br><span class="text-[11px] text-sky-200 font-normal">TV</span></div>
+                    <div class="bus-window-label"><span>◀ หน้าต่างซ้าย</span><span>หน้าต่างขวา ▶</span></div>
+                    <div class="bus-layout">${topHtml}${rowsHtml}${bottomHtml}</div>
+                    <div class="text-xs text-slate-400 font-prompt mt-2">ด้านท้ายรถ</div>
+                </div>
+            `;
+        }
+
+        function renderBusDecksOnly() {
+            const container = document.getElementById('bus-decks-container');
+            if (!container) return;
+            const seatMap = getBusSeatBookingsMap(activeBusNumber);
+            const activeBooker = getActiveBusBookerMember();
+            const floors = activeBusFloor === 'all' ? ['upper', 'lower'] : [activeBusFloor];
+            container.innerHTML = floors.map(f => buildBusDeckHtml(f, seatMap, activeBooker)).join('');
+        }
+
+        window.renderBusPassengerTable = function() {
+            const card = document.getElementById('bus-passenger-table-card');
+            if (card) card.classList.toggle('hidden', !isAdminAuthenticated);
+            if (!isAdminAuthenticated) return;
+
+            const tbody = document.getElementById('bus-passengers-tbody');
+            if (!tbody) return;
+
+            const filterVal = document.getElementById('bus-roster-filter')?.value || 'active';
+            const q = (document.getElementById('bus-roster-search')?.value || '').toLowerCase().trim();
+
+            const seated = membersData
+                .filter(m => m.busNumber && m.busSeat && m.status !== 'declined' && m.status !== 'expired')
+                .filter(m => {
+                    if (filterVal === 'active') return Number(m.busNumber) === activeBusNumber;
+                    if (filterVal === '1') return Number(m.busNumber) === 1;
+                    if (filterVal === '2') return Number(m.busNumber) === 2;
+                    return true;
+                })
+                .filter(m => {
+                    if (!q) return true;
+                    return (m.fullName && m.fullName.toLowerCase().includes(q))
+                        || (m.memberId && m.memberId.toLowerCase().includes(q))
+                        || String(m.busSeat).includes(q);
+                })
+                .sort((a, b) => (Number(a.busNumber) - Number(b.busNumber)) || (Number(a.busSeat) - Number(b.busSeat)));
+
+            if (seated.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400">ยังไม่มีผู้โดยสารที่จองที่นั่งตามเงื่อนไขที่เลือก</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = seated.map(m => {
+                const gender = getMemberGender(m);
+                const pairInfo = getPairedSeatPartnerForBooking(m);
+                let partnerHtml = '<span class="text-slate-400">-</span>';
+                if (pairInfo) {
+                    const p = pairInfo.partner;
+                    const sameBusAdj = p.busNumber && Number(p.busNumber) === Number(m.busNumber) && getAdjacentBusSeat(Number(m.busSeat)) === Number(p.busSeat);
+                    partnerHtml = `
+                        <div class="text-xs">
+                            <span class="font-mono font-semibold text-indigo-700">${escapeHtml(p.memberId)}</span> ${escapeHtml(p.fullName)}
+                            ${sameBusAdj
+                                ? `<span class="ml-1 inline-block px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-prompt font-semibold">นั่งคู่ที่นั่ง ${String(p.busSeat).padStart(2, '0')}</span>`
+                                : (p.busSeat ? `<span class="ml-1 text-[10px] text-amber-700">(คัน ${p.busNumber} #${String(p.busSeat).padStart(2, '0')})</span>` : '<span class="ml-1 text-[10px] text-slate-400">(ยังไม่จอง)</span>')}
+                        </div>
+                    `;
+                }
+                const canCancel = isAdminAuthenticated || (verifiedMemberSessionId === m.id);
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-2.5 px-3 whitespace-nowrap font-prompt font-semibold text-[#1e3a8a]">
+                            คันที่ ${escapeHtml(m.busNumber)} • ที่นั่ง ${String(m.busSeat).padStart(2, '0')}
+                        </td>
+                        <td class="py-2.5 px-3 whitespace-nowrap text-xs text-slate-600">
+                            ${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(m.busSeat)}
+                        </td>
+                        <td class="py-2.5 px-3 font-mono font-semibold text-slate-700">${escapeHtml(m.memberId)}</td>
+                        <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(m.fullName)}</td>
+                        <td class="py-2.5 px-3 whitespace-nowrap">${getGenderBadgeHtml(gender)}</td>
+                        <td class="py-2.5 px-3">${partnerHtml}</td>
+                        <td class="py-2.5 px-3 text-right whitespace-nowrap">
+                            ${canCancel ? `
+                                <button type="button" onclick="cancelBusSeatBooking('${escapeHtml(m.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-prompt font-medium transition">
+                                    <i class="fa-solid fa-xmark mr-0.5"></i> ยกเลิก
+                                </button>
+                            ` : '<span class="text-xs text-slate-300">-</span>'}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        window.renderBusSeatSystem = function() {
+            const decksContainer = document.getElementById('bus-decks-container');
+            if (!decksContainer) return;
+
+            const isBusOpen = Boolean(projectSettings.busBookingOpen);
+
+            // Update header status pill
+            const statusPill = document.getElementById('bus-open-status-pill');
+            if (statusPill) {
+                if (isBusOpen) {
+                    statusPill.className = 'px-3 py-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/50 text-emerald-100 text-xs font-prompt font-semibold';
+                    statusPill.innerHTML = '<i class="fa-solid fa-lock-open mr-1"></i> เปิดให้สมาชิกสุ่มจองที่นั่งแล้ว';
+                } else {
+                    statusPill.className = 'px-3 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-100 text-xs font-prompt font-semibold';
+                    statusPill.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> ยังไม่เปิดให้เลือกที่นั่ง';
+                }
+            }
+
+            // Update Admin Open/Close button & text
+            const adminStatusText = document.getElementById('bus-admin-open-status-text');
+            const toggleBtn = document.getElementById('btn-toggle-bus-booking');
+            if (adminStatusText && toggleBtn) {
+                if (isBusOpen) {
+                    adminStatusText.className = 'font-bold text-emerald-700 mt-0.5';
+                    adminStatusText.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> เปิดให้สมาชิกสุ่มจองที่นั่งแล้ว';
+                    toggleBtn.className = 'px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm';
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-lock"></i> ปิดระบบจองที่นั่ง';
+                } else {
+                    adminStatusText.className = 'font-bold text-rose-700 mt-0.5';
+                    adminStatusText.innerHTML = '<i class="fa-solid fa-lock mr-1"></i> ปิดอยู่ (สมาชิกเห็นว่า "ยังไม่เปิดให้เลือกที่นั่ง")';
+                    toggleBtn.className = 'px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm';
+                    toggleBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i> เปิดให้สมาชิกจอง';
+                }
+            }
+
+            // Gate for non-admin members when bus booking is CLOSED
+            const closedGate = document.getElementById('bus-member-closed-gate');
+            const workspace = document.getElementById('bus-interactive-workspace');
+            const showClosedGate = (!isAdminAuthenticated && !isBusOpen);
+            if (closedGate) closedGate.classList.toggle('hidden', !showClosedGate);
+            if (workspace) workspace.classList.toggle('hidden', showClosedGate);
+            if (showClosedGate) {
+                const tableCard = document.getElementById('bus-passenger-table-card');
+                if (tableCard) tableCard.classList.add('hidden');
+            }
+
+            const map1 = getBusSeatBookingsMap(1);
+            const map2 = getBusSeatBookingsMap(2);
+            const activeMap = activeBusNumber === 1 ? map1 : map2;
+
+            // Update bus switcher cards
+            const b1Booked = map1.size;
+            const b2Booked = map2.size;
+            const totalBookedAll = b1Booked + b2Booked;
+            const elTotalAll = document.getElementById('bus-total-booked-all');
+            if (elTotalAll) elTotalAll.textContent = totalBookedAll;
+            if (document.getElementById('bus-1-booked-count')) document.getElementById('bus-1-booked-count').textContent = b1Booked;
+            if (document.getElementById('bus-1-free-count')) document.getElementById('bus-1-free-count').textContent = 45 - b1Booked;
+            if (document.getElementById('bus-2-booked-count')) document.getElementById('bus-2-booked-count').textContent = b2Booked;
+            if (document.getElementById('bus-2-free-count')) document.getElementById('bus-2-free-count').textContent = 45 - b2Booked;
+
+            const btn1 = document.getElementById('btn-select-bus-1');
+            const btn2 = document.getElementById('btn-select-bus-2');
+            if (btn1 && btn2) {
+                btn1.className = activeBusNumber === 1
+                    ? 'p-4 rounded-2xl border-2 border-[#1e3a8a] bg-blue-50/70 text-left transition flex items-center justify-between gap-3 shadow-sm'
+                    : 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition flex items-center justify-between gap-3';
+                btn2.className = activeBusNumber === 2
+                    ? 'p-4 rounded-2xl border-2 border-[#1e3a8a] bg-blue-50/70 text-left transition flex items-center justify-between gap-3 shadow-sm'
+                    : 'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition flex items-center justify-between gap-3';
+            }
+
+            // Update active bus stats
+            document.querySelectorAll('.bus-active-num-label').forEach(el => { el.textContent = String(activeBusNumber); });
+            const chosenCount = (selectedBusSeatNum ? 1 : 0) + (selectedBusPartnerSeatNum ? 1 : 0);
+            if (document.getElementById('bus-stat-booked')) document.getElementById('bus-stat-booked').textContent = activeMap.size;
+            if (document.getElementById('bus-stat-chosen')) document.getElementById('bus-stat-chosen').textContent = chosenCount;
+            if (document.getElementById('bus-stat-free')) document.getElementById('bus-stat-free').textContent = Math.max(0, 45 - activeMap.size - chosenCount);
+
+            // Toggle Admin vs Member guide panel, legend badges & passenger table
+            const adminBox = document.getElementById('bus-admin-controls');
+            const memberGuide = document.getElementById('bus-member-guide-card');
+            if (adminBox) adminBox.classList.toggle('hidden', !isAdminAuthenticated);
+            if (memberGuide) memberGuide.classList.toggle('hidden', isAdminAuthenticated);
+            document.querySelectorAll('.bus-admin-only-legend').forEach(el => {
+                el.classList.toggle('hidden', !isAdminAuthenticated);
+            });
+            if (!isAdminAuthenticated) {
+                document.getElementById('bus-seat-inspect-banner')?.classList.add('hidden');
+            }
+
+            // Populate Admin member dropdown
+            if (isAdminAuthenticated) {
+                const sel = document.getElementById('bus-admin-member-select');
+                if (sel) {
+                    const prevVal = busAdminSelectedMemberId || sel.value;
+                    const eligible = membersData
+                        .filter(m => m.tier !== 'waitlist' && m.status !== 'declined' && m.status !== 'expired')
+                        .sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
+                    sel.innerHTML = '<option value="">-- เลือกรายชื่อสมาชิกเพื่อจัดที่นั่ง --</option>' + eligible.map(m => {
+                        const g = getMemberGender(m);
+                        const seatTag = m.busSeat ? ` [คัน ${m.busNumber} #${String(m.busSeat).padStart(2, '0')}]` : ' [ยังไม่จอง]';
+                        const pairInfo = getPairedSeatPartnerForBooking(m);
+                        const pairTag = pairInfo ? ` • คู่ ${pairInfo.partner.memberId}` : '';
+                        return `<option value="${escapeHtml(m.id)}">${escapeHtml(m.memberId)} - ${escapeHtml(m.fullName)} (${g})${seatTag}${pairTag}</option>`;
+                    }).join('');
+                    if (prevVal && eligible.some(m => m.id === prevVal)) {
+                        sel.value = prevVal;
+                    }
+                }
+            }
+
+            // Update Active Booker panel
+            const activeBooker = getActiveBusBookerMember();
+            const verifyForm = document.getElementById('bus-member-verify-form');
+            const activeBox = document.getElementById('bus-active-booker-box');
+            const activeCard = document.getElementById('bus-active-booker-card');
+            const panelTitle = document.getElementById('bus-booking-panel-title');
+            const logoutBtn = document.getElementById('btn-bus-logout-member');
+
+            if (activeBooker) {
+                if (verifyForm) verifyForm.classList.add('hidden');
+                if (activeBox) activeBox.classList.remove('hidden');
+                if (logoutBtn) logoutBtn.classList.remove('hidden');
+                if (panelTitle) panelTitle.textContent = isAdminAuthenticated && busAdminSelectedMemberId ? 'กำลังจัดที่นั่งให้สมาชิก (โหมดเจ้าหน้าที่)' : 'ข้อมูลผู้จองที่นั่ง';
+
+                const gender = getMemberGender(activeBooker);
+                const pairInfo = getPairedSeatPartnerForBooking(activeBooker);
+                const currentSeatHtml = activeBooker.busSeat
+                    ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-prompt font-semibold text-xs">คันที่ ${activeBooker.busNumber} • ที่นั่ง ${String(activeBooker.busSeat).padStart(2, '0')}</span>
+                       ${isAdminAuthenticated ? `<button type="button" onclick="cancelBusSeatBooking('${escapeHtml(activeBooker.id)}')" class="ml-1 text-xs text-rose-600 hover:underline font-prompt">(ยกเลิกที่นั่งเดิม)</button>` : ''}`
+                    : `<span class="text-xs text-amber-700 font-prompt">ยังไม่ได้จองที่นั่ง</span>`;
+
+                let pairBlockHtml = '';
+                if (pairInfo) {
+                    const p = pairInfo.partner;
+                    const pGender = getMemberGender(p);
+                    const willAutoPair = !!shouldAutoPairOnBusSelect(activeBooker);
+                    const partnerSeatBadge = p.busSeat
+                        ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-prompt font-semibold">คันที่ ${p.busNumber} ที่นั่ง ${String(p.busSeat).padStart(2, '0')}</span>`
+                        : '';
+                    pairBlockHtml = `
+                        <div class="pt-2 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
+                                <span class="text-indigo-700 font-prompt font-semibold"><i class="fa-solid fa-user-group mr-1"></i>คู่ที่นั่ง:</span>
+                                <span class="font-mono font-bold text-slate-800">${escapeHtml(p.memberId)}</span>
+                                <span class="font-semibold text-slate-900">${escapeHtml(p.fullName)}</span>
+                                ${getGenderBadgeHtml(pGender)}
+                                ${partnerSeatBadge}
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full text-[11px] font-prompt font-semibold ${willAutoPair ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-600'}">
+                                ${willAutoPair ? (isAdminAuthenticated ? 'ระบบจะจองที่นั่งติดกันให้อัตโนมัติ' : 'สุ่มได้นั่งคู่ติดกันอัตโนมัติ') : 'จองเดี่ยว (ไม่จับคู่อัตโนมัติ)'}
+                            </span>
+                        </div>
+                    `;
+                }
+
+                if (activeCard) {
+                    activeCard.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="px-2 py-0.5 rounded-md bg-slate-100 font-mono font-bold text-slate-800">${escapeHtml(activeBooker.memberId)}</span>
+                                <span class="font-bold text-slate-900">${escapeHtml(activeBooker.fullName)}</span>
+                                ${getGenderBadgeHtml(gender)}
+                            </div>
+                            <div>${currentSeatHtml}</div>
+                        </div>
+                        ${pairBlockHtml}
+                    `;
+                }
+
+                // Separate Admin Manual Bar vs Member Random Bar
+                const manualBar = document.getElementById('bus-manual-select-bar');
+                const randomBar = document.getElementById('bus-member-random-bar');
+                if (manualBar) manualBar.classList.toggle('hidden', !isAdminAuthenticated);
+                if (randomBar) randomBar.classList.toggle('hidden', isAdminAuthenticated);
+
+                if (isAdminAuthenticated) {
+                    const selLabel = document.getElementById('bus-selected-seat-label');
+                    const confirmBtn = document.getElementById('btn-bus-confirm-seat');
+                    if (selLabel && confirmBtn) {
+                        if (selectedBusSeatNum) {
+                            const s1 = String(selectedBusSeatNum).padStart(2, '0');
+                            if (selectedBusPartnerSeatNum && pairInfo) {
+                                const s2 = String(selectedBusPartnerSeatNum).padStart(2, '0');
+                                selLabel.textContent = `คันที่ ${activeBusNumber} • ที่นั่ง ${s1} (${activeBooker.memberId}) คู่กับ ที่นั่ง ${s2} (${pairInfo.partner.memberId})`;
+                            } else {
+                                selLabel.textContent = `คันที่ ${activeBusNumber} • ที่นั่ง ${s1} (${getSeatPositionLabel(selectedBusSeatNum)})`;
+                            }
+                            confirmBtn.disabled = false;
+                        } else {
+                            selLabel.textContent = 'กรุณาคลิกเลือกที่นั่งว่างบนผังรถด้านล่าง';
+                            confirmBtn.disabled = true;
+                        }
+                    }
+                } else {
+                    const rndStatus = document.getElementById('bus-member-random-status');
+                    const rndActions = document.getElementById('bus-member-random-actions');
+                    const rndBtn = document.getElementById('btn-bus-random-seat');
+                    const rndBtnText = document.getElementById('btn-bus-random-seat-text');
+                    if (activeBooker.busSeat) {
+                        const mySeatStr = String(activeBooker.busSeat).padStart(2, '0');
+                        const partnerTxt = (pairInfo && pairInfo.partner.busSeat)
+                            ? ` • คู่นั่งของท่าน: <strong>คันที่ ${pairInfo.partner.busNumber} ที่นั่ง ${String(pairInfo.partner.busSeat).padStart(2, '0')}</strong>`
+                            : '';
+                        const jumpBtnHtml = Number(activeBooker.busNumber) !== activeBusNumber
+                            ? ` <button type="button" onclick="selectActiveBus(${Number(activeBooker.busNumber)})" class="ml-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-prompt font-semibold transition"><i class="fa-solid fa-bus"></i> ดูที่นั่งของท่าน (คันที่ ${activeBooker.busNumber})</button>`
+                            : '';
+                        if (rndStatus) {
+                            rndStatus.innerHTML = `<div class="text-emerald-800 text-sm sm:text-base"><i class="fa-solid fa-circle-check mr-1.5"></i>ท่านได้รับที่นั่งแล้ว: <strong>รถบัสคันที่ ${activeBooker.busNumber} ที่นั่ง ${mySeatStr}</strong> (${Number(activeBooker.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(activeBooker.busSeat)})${partnerTxt}${jumpBtnHtml}</div><div class="text-xs text-slate-500 mt-1">1 สิทธิจองได้ 1 ที่นั่งเท่านั้น (ไม่สามารถสุ่มซ้ำหรือจองอีกคันได้ หากต้องการเปลี่ยนแปลงกรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ)</div>`;
+                        }
+                        if (rndActions) rndActions.classList.add('hidden');
+                    } else {
+                        if (rndStatus) {
+                            rndStatus.innerHTML = pairInfo
+                                ? `<i class="fa-solid fa-shuffle text-indigo-600 mr-1"></i>ระบบจะสุ่ม<strong>ที่นั่งคู่ติดกัน</strong>บน <strong>รถบัสคันที่ ${activeBusNumber}</strong> ให้ท่านและคู่ของท่าน (${escapeHtml(pairInfo.partner.memberId)}) พร้อมกัน (สลับเลือกคันที่ 1 / คันที่ 2 ด้านบนก่อนกดสุ่มได้)`
+                                : `<i class="fa-solid fa-shuffle text-indigo-600 mr-1"></i>ระบบจะสุ่ม<strong>ที่นั่งว่าง 1 ที่นั่ง</strong>บน <strong>รถบัสคันที่ ${activeBusNumber}</strong> ให้ท่านโดยอัตโนมัติ (สลับเลือกคันที่ 1 / คันที่ 2 ด้านบนก่อนกดสุ่มได้)`;
+                        }
+                        if (rndActions) rndActions.classList.remove('hidden');
+                        if (rndBtn) rndBtn.disabled = isBusRandomizing;
+                        if (rndBtnText) rndBtnText.textContent = pairInfo ? `สุ่มเลือกที่นั่งคู่ (รถบัสคันที่ ${activeBusNumber})` : `สุ่มเลือกที่นั่ง (รถบัสคันที่ ${activeBusNumber})`;
+                    }
+                }
+            } else {
+                if (verifyForm) verifyForm.classList.remove('hidden');
+                if (activeBox) activeBox.classList.add('hidden');
+                if (logoutBtn) logoutBtn.classList.add('hidden');
+                if (panelTitle) panelTitle.textContent = 'ยืนยันตัวตนเพื่อเลือกจองที่นั่ง';
+            }
+
+            renderBusDecksOnly();
+            renderBusPassengerTable();
+        };
+
         function refreshAllUI() {
             updateStatsAndHeader();
             renderMemberTable();
+            renderBusSeatSystem();
             renderReplacementQueuePanel();
             renderAdminRosterTable();
             renderAdminPairingSummary();
@@ -7927,16 +9876,31 @@
                 const wasHidden = btn.classList.contains('hidden');
                 btn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a] relative" + (wasHidden ? " hidden" : "");
             });
-            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
-            if (activeBtn) {
-                const wasHidden = activeBtn.classList.contains('hidden');
-                activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#1e3a8a] text-white shadow-md relative" + (wasHidden ? " hidden" : "");
+
+            if (tabName !== 'admin') {
+                const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+                if (activeBtn) {
+                    const wasHidden = activeBtn.classList.contains('hidden');
+                    activeBtn.className = "tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap bg-[#1e3a8a] text-white shadow-md relative" + (wasHidden ? " hidden" : "");
+                }
+            }
+
+            // Style header Admin button cleanly for dark-blue header
+            const adminHeaderBtn = document.getElementById('tab-btn-admin');
+            if (adminHeaderBtn) {
+                const wasHidden = adminHeaderBtn.classList.contains('hidden');
+                const isAdminActive = (tabName === 'admin');
+                adminHeaderBtn.className = isAdminActive
+                    ? "flex items-center gap-2 px-4 py-2.5 rounded-2xl font-prompt text-xs sm:text-sm font-bold transition-all whitespace-nowrap bg-white text-[#1e3a8a] border border-white shadow-md relative shrink-0" + (wasHidden ? " hidden" : "")
+                    : "flex items-center gap-2 px-4 py-2.5 rounded-2xl font-prompt text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-white/15 hover:bg-white/25 text-white border border-white/30 backdrop-blur-sm shadow-sm relative shrink-0" + (wasHidden ? " hidden" : "");
             }
 
             if (tabName === 'admin') {
                 updateAdminAuthUI();
             } else if (tabName === 'list') {
                 renderMemberTable();
+            } else if (tabName === 'bus') {
+                renderBusSeatSystem();
             } else if (tabName === 'form') {
                 evaluateConfirmLinkAccess();
                 if (verifiedMemberSessionId) {
@@ -8081,6 +10045,7 @@
                     updateSettingsUI();
                     updateStatsAndHeader();
                     renderMemberTable();
+                    renderBusSeatSystem();
                     renderReplacementQueuePanel();
                     evaluateConfirmLinkAccess();
                 }
