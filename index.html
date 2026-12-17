@@ -38,53 +38,71 @@
             font-weight: 600;
         }
         /* Print Styles for Exact A4 Multi-Page Form & Official Roster Announcement */
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+        @page roster-page {
+            size: A4 portrait;
+            margin: 14mm 16mm;
+        }
         @media print {
-            body * {
-                visibility: hidden;
+            html, body {
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
-            body:not(.print-mode-roster):not(.print-mode-batch-agreement) #print-area,
-            body:not(.print-mode-roster):not(.print-mode-batch-agreement) #print-area * {
-                visibility: visible;
+            /* Hide everything on the page except the active printable modal */
+            body > * {
+                display: none !important;
             }
-            body:not(.print-mode-roster):not(.print-mode-batch-agreement) #print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 0;
+            body:not(.print-mode-roster):not(.print-mode-batch-agreement) > #agreement-modal:not(.hidden),
+            body.print-mode-roster > #roster-print-modal:not(.hidden),
+            body.print-mode-batch-agreement > #batch-agreement-modal:not(.hidden) {
+                display: block !important;
+                position: static !important;
+                inset: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                min-height: 0 !important;
+                overflow: visible !important;
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            #agreement-modal > div,
+            #roster-print-modal > div,
+            #batch-agreement-modal > div {
+                display: block !important;
+                min-height: 0 !important;
+                height: auto !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: visible !important;
+            }
+            #print-area,
+            #roster-print-area,
+            #batch-agreement-print-area {
+                position: static !important;
+                display: block !important;
+                width: 100% !important;
+                max-width: none !important;
+                margin: 0 !important;
+                padding: 0 !important;
                 box-shadow: none !important;
                 background: #ffffff !important;
+                overflow: visible !important;
             }
-            body.print-mode-roster #roster-print-area,
-            body.print-mode-roster #roster-print-area * {
-                visibility: visible;
-            }
-            body.print-mode-roster #roster-print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 0;
-                box-shadow: none !important;
-                background: #ffffff !important;
-            }
-            body.print-mode-batch-agreement #batch-agreement-print-area,
-            body.print-mode-batch-agreement #batch-agreement-print-area * {
-                visibility: visible;
-            }
-            body.print-mode-batch-agreement #batch-agreement-print-area {
-                position: absolute;
-                left: 0;
-                top: 0;
-                width: 100%;
-                margin: 0;
-                padding: 0;
-                box-shadow: none !important;
-                background: #ffffff !important;
-            }
-            body.print-mode-batch-agreement #batch-agreement-print-area > * + * {
+            #print-area > * + *,
+            #batch-agreement-print-area > * + * {
                 margin-top: 0 !important;
             }
             .a4-sheet {
@@ -98,16 +116,31 @@
                 break-inside: avoid;
             }
             .a4-roster-sheet {
-                width: 210mm !important;
-                padding: 14mm 16mm !important;
+                page: roster-page;
+                display: block !important;
+                width: 100% !important;
+                min-height: auto !important;
+                padding: 0 !important;
                 margin: 0 !important;
                 box-shadow: none !important;
                 border-radius: 0 !important;
+                overflow: visible !important;
+            }
+            .a4-roster-sheet table {
+                width: 100% !important;
+                border-collapse: collapse !important;
             }
             .a4-roster-sheet thead {
                 display: table-header-group;
             }
+            .a4-roster-sheet tfoot {
+                display: table-footer-group;
+            }
             .a4-roster-sheet tr {
+                page-break-inside: avoid;
+                break-inside: avoid;
+            }
+            #roster-doc-sign-block {
                 page-break-inside: avoid;
                 break-inside: avoid;
             }
@@ -117,10 +150,6 @@
             }
             .no-print {
                 display: none !important;
-            }
-            @page {
-                size: A4 portrait;
-                margin: 0;
             }
         }
         /* Custom Scrollbar */
@@ -580,7 +609,7 @@
 
             <!-- Step 2: Main Agreement & Confirmation Form (Visible ONLY after verified & eligible) -->
             <div id="agreement-form-wrapper" class="hidden">
-                <form id="agreement-form" onsubmit="submitAgreementForm(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <form id="agreement-form" novalidate onsubmit="submitAgreementForm(event)" class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
                     <div class="bg-slate-50 px-5 sm:px-8 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-base sm:text-lg font-bold text-[#1e3a8a]">
@@ -3061,9 +3090,10 @@
             <div id="result-popup-icon-wrap" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-700 mx-auto flex items-center justify-center text-3xl shadow-sm">
                 <i id="result-popup-icon" class="fa-solid fa-circle-check"></i>
             </div>
-            <div class="space-y-1.5">
+            <div class="space-y-2">
                 <h3 id="result-popup-title" class="font-prompt font-bold text-lg text-[#1e3a8a]">ดำเนินการสำเร็จ</h3>
                 <p id="result-popup-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                <ul id="result-popup-list" class="hidden text-left text-xs sm:text-sm rounded-2xl p-3.5 space-y-1.5 max-h-56 overflow-y-auto border"></ul>
             </div>
             <div id="result-popup-actions" class="flex flex-col sm:flex-row gap-2 pt-2">
                 <button type="button" onclick="closeActionResultPopup()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-sm transition">
@@ -4779,23 +4809,37 @@
             e.preventDefault();
             const member = membersData.find(m => m.id === verifiedMemberSessionId);
             if (!member || member.status !== 'confirmed') {
-                showToast("เฉพาะผู้ที่ยืนยันสิทธิแล้วเท่านั้นที่จัดการคู่ที่นั่ง/ห้องพักได้", "error");
+                const msg = "เฉพาะผู้ที่ยืนยันสิทธิแล้วเท่านั้นที่จัดการคู่ที่นั่ง/ห้องพักได้";
+                showToast(msg, "error");
+                showActionResultPopup({ type: 'error', title: 'ไม่สามารถบันทึกข้อมูลได้', message: msg });
                 return;
             }
             if (isCancelDeadlinePassed()) {
-                showToast("พ้นกำหนดวัน-เวลาปิดระบบแล้ว ไม่สามารถแก้ไขข้อมูลได้", "error");
+                const msg = "พ้นกำหนดวัน-เวลาปิดระบบแล้ว ไม่สามารถแก้ไขข้อมูลได้";
+                showToast(msg, "error");
+                showActionResultPopup({ type: 'error', title: 'ไม่สามารถบันทึกข้อมูลได้', message: msg });
                 return;
             }
 
             const seatRes = lookupPartnerInManageCard('seat');
             const roomRes = lookupPartnerInManageCard('room');
+            const pairingIssues = [];
 
             if (['self', 'not_found', 'ineligible_status'].includes(seatRes.status)) {
-                showToast(`คู่ที่นั่งเดินทาง: ${seatRes.message}`, "error");
-                return;
+                pairingIssues.push(`คู่ที่นั่งเดินทาง: ${seatRes.message}`);
             }
             if (['self', 'not_found', 'ineligible_status'].includes(roomRes.status)) {
-                showToast(`คู่ห้องพัก (ที่นอน): ${roomRes.message}`, "error");
+                pairingIssues.push(`คู่ห้องพัก (ที่นอน): ${roomRes.message}`);
+            }
+
+            if (pairingIssues.length > 0) {
+                showToast("ข้อมูลการจับคู่ไม่ถูกต้อง กรุณาตรวจสอบก่อนบันทึก", "warning");
+                showActionResultPopup({
+                    type: 'warning',
+                    title: 'ข้อมูลการจับคู่ไม่สมบูรณ์หรือไม่ถูกต้อง',
+                    message: 'กรุณาตรวจสอบเลขสมาชิกคู่ที่นั่ง/คู่ห้องพักให้ถูกต้องแล้วลองบันทึกใหม่อีกครั้ง',
+                    items: pairingIssues
+                });
                 return;
             }
 
@@ -4818,9 +4862,23 @@
                 );
                 showToast("บันทึกข้อมูลการจับคู่ที่นั่งและห้องพักเรียบร้อยแล้ว", "success");
                 renderVerifiedMemberView(updated);
+                showActionResultPopup({
+                    type: 'success',
+                    title: 'บันทึกข้อมูลการจับคู่สำเร็จ',
+                    message: 'ระบบบันทึกข้อมูลคู่ที่นั่งเดินทางและคู่ห้องพักของท่านเรียบร้อยแล้ว',
+                    items: [
+                        `คู่ที่นั่งเดินทาง: ${updated.seatPartnerName ? `${updated.seatPartnerName} (${updated.seatPartnerMemberId})` : 'ไม่ระบุ (ให้สหกรณ์ฯ จัดให้)'}`,
+                        `คู่ห้องพัก / ที่นอน: ${updated.roomPartnerName ? `${updated.roomPartnerName} (${updated.roomPartnerMemberId})` : 'ไม่ระบุ (ให้สหกรณ์ฯ จัดให้)'}`
+                    ]
+                });
             } catch (err) {
                 console.error("Save pairing error:", err);
                 showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูลการจับคู่", "error");
+                showActionResultPopup({
+                    type: 'error',
+                    title: 'บันทึกข้อมูลไม่สำเร็จ',
+                    message: 'เกิดข้อผิดพลาดระหว่างการบันทึกข้อมูลการจับคู่ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองใหม่อีกครั้ง'
+                });
             }
         };
 
@@ -5102,65 +5160,159 @@
         };
 
         // ==================== SUBMIT FORM & SAVE ====================
+        function clearFormValidationHighlights() {
+            document.querySelectorAll('#agreement-form .field-invalid-highlight').forEach(el => {
+                el.classList.remove('field-invalid-highlight', 'ring-2', 'ring-rose-500', 'border-rose-500');
+            });
+        }
+
+        function markFieldInvalid(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.classList.add('field-invalid-highlight', 'ring-2', 'ring-rose-500', 'border-rose-500');
+            const clearOnce = () => {
+                el.classList.remove('field-invalid-highlight', 'ring-2', 'ring-rose-500', 'border-rose-500');
+                el.removeEventListener('input', clearOnce);
+                el.removeEventListener('change', clearOnce);
+                el.removeEventListener('pointerdown', clearOnce);
+            };
+            el.addEventListener('input', clearOnce);
+            el.addEventListener('change', clearOnce);
+            el.addEventListener('pointerdown', clearOnce);
+        }
+
+        function focusInvalidField(elementId) {
+            const el = document.getElementById(elementId);
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof el.focus === 'function' && ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(el.tagName)) {
+                setTimeout(() => el.focus({ preventScroll: true }), 250);
+            }
+        }
+
         window.submitAgreementForm = async function(e) {
             e.preventDefault();
+            clearFormValidationHighlights();
 
             const targetDocId = document.getElementById('member-doc-id').value;
             const existingRecord = membersData.find(m => m.id === targetDocId);
 
             if (!existingRecord || existingRecord.id !== verifiedMemberSessionId) {
-                showToast("กรุณายืนยันตัวตนสมาชิกก่อนบันทึกข้อมูล", "error");
+                const msg = "กรุณายืนยันตัวตนสมาชิกก่อนบันทึกข้อมูล";
+                showToast(msg, "error");
+                showActionResultPopup({
+                    type: 'error',
+                    title: 'ไม่สามารถยื่นข้อมูลได้',
+                    message: msg
+                });
                 return;
             }
 
             const eligibility = canMemberSubmitNow(existingRecord);
             if (!eligibility.allowed) {
                 showToast(eligibility.reason, "error");
+                showActionResultPopup({
+                    type: 'error',
+                    title: 'ไม่สามารถยื่นข้อมูลได้',
+                    message: eligibility.reason
+                });
                 return;
             }
 
-            const status = document.querySelector('input[name="participationStatus"]:checked').value;
+            const status = document.querySelector('input[name="participationStatus"]:checked')?.value || 'confirmed';
+            const missingItems = [];
+            const addIssue = (label, elementId) => {
+                missingItems.push({ label, elementId });
+                if (elementId) markFieldInvalid(elementId);
+            };
+
+            // Validate common required fields
+            const fullNameVal = document.getElementById('field-fullName').value.trim();
+            if (!fullNameVal) addIssue('กรุณากรอก ชื่อ - นามสกุล (คำนำหน้า ชื่อ นามสกุล)', 'field-fullName');
+
+            const ageRaw = document.getElementById('field-age').value.trim();
+            const ageNum = Number(ageRaw);
+            if (!ageRaw || Number.isNaN(ageNum) || ageNum < 18 || ageNum > 99) {
+                addIssue('กรุณากรอก อายุ (ปี) ให้ถูกต้อง (18 - 99 ปี)', 'field-age');
+            }
+
+            const affiliationVal = document.getElementById('field-affiliation').value.trim();
+            if (!affiliationVal) addIssue('กรุณากรอก สังกัด (หน่วยงาน/โรงพยาบาล/รพ.สต.)', 'field-affiliation');
+
+            const phoneVal = document.getElementById('field-phone').value.trim();
+            const phoneDigits = normalizeDigits(phoneVal);
+            if (!phoneVal || phoneDigits.length < 9) {
+                addIssue('กรุณากรอก เบอร์โทรติดต่อ ให้ครบถ้วน (อย่างน้อย 9 หลัก)', 'field-phone');
+            }
 
             if (status === 'confirmed') {
-                if (!document.getElementById('field-agreeTerms').checked) {
-                    showToast("กรุณาติ๊กยอมรับเงื่อนไขบันทึกข้อตกลงทั้ง ๔ ข้อก่อนบันทึก", "warning");
-                    return;
+                if (!document.getElementById('field-religion').value.trim()) {
+                    addIssue('กรุณาเลือก ศาสนา', 'field-religion');
+                }
+                if (!document.getElementById('field-subdistrict').value.trim()) {
+                    addIssue('กรุณากรอก ตำบล', 'field-subdistrict');
+                }
+                if (!document.getElementById('field-district').value.trim()) {
+                    addIssue('กรุณากรอก อำเภอ', 'field-district');
+                }
+                if (!document.getElementById('field-province').value.trim()) {
+                    addIssue('กรุณากรอก จังหวัด', 'field-province');
+                }
+                if (!document.getElementById('field-emergencyContact').value.trim()) {
+                    addIssue('กรุณากรอก ชื่อและเบอร์โทรผู้ติดต่อกรณีฉุกเฉิน (ญาติ/ผู้รับผลประโยชน์ประกัน)', 'field-emergencyContact');
                 }
                 const seatCheck = lookupPartnerInForm('seat');
                 if (['self', 'not_found', 'ineligible_status'].includes(seatCheck.status)) {
-                    showToast(`คู่ที่นั่งเดินทาง: ${seatCheck.message}`, "error");
-                    return;
+                    addIssue(`คู่ที่นั่งเดินทาง: ${seatCheck.message}`, 'field-seatPartnerId');
                 }
                 const roomCheck = lookupPartnerInForm('room');
                 if (['self', 'not_found', 'ineligible_status'].includes(roomCheck.status)) {
-                    showToast(`คู่ห้องพัก (ที่นอน): ${roomCheck.message}`, "error");
-                    return;
+                    addIssue(`คู่ห้องพัก (ที่นอน): ${roomCheck.message}`, 'field-roomPartnerId');
+                }
+                if (!document.getElementById('field-agreeTerms').checked) {
+                    addIssue('กรุณาติ๊กยอมรับเงื่อนไขบันทึกข้อตกลงทั้ง ๔ ข้อ', 'terms-confirm-box');
                 }
                 if (!hasSignatureDrawn && !existingRecord.signatureDataUrl) {
-                    showToast("กรุณาวาดลายมือชื่ออิเล็กทรอนิกส์ของท่านก่อนบันทึก", "warning");
-                    return;
+                    addIssue('กรุณาวาดลายมือชื่ออิเล็กทรอนิกส์ของท่านในกรอบลายเซ็น', 'signature-canvas');
                 }
                 if (!rawIdCardImageObj && !existingRecord.certifiedIdCardDataUrl) {
-                    showToast("กรุณาอัปโหลดรูปสำเนาบัตรประจำตัวประชาชนเพื่อทำประกันการเดินทาง", "warning");
-                    return;
-                }
-                if (rawIdCardImageObj && !isLoadedFromSavedCertified) {
-                    renderCertifiedIdCardCanvas();
+                    addIssue('กรุณาอัปโหลดรูปสำเนาบัตรประจำตัวประชาชนเพื่อทำประกันการเดินทาง', 'idcard-upload-col');
                 }
             } else {
-                if (!document.getElementById('field-agreeDecline').checked) {
-                    showToast("กรุณาติ๊กยืนยันความประสงค์สละสิทธิด้วยตนเองก่อนบันทึก", "warning");
-                    return;
-                }
                 if (!document.getElementById('field-declineReason').value.trim()) {
-                    showToast("กรุณาระบุเหตุผลการสละสิทธิ", "warning");
-                    return;
+                    addIssue('กรุณาระบุ เหตุผลที่ไม่สามารถเข้าร่วมโครงการได้', 'field-declineReason');
+                }
+                if (!document.getElementById('field-agreeDecline').checked) {
+                    addIssue('กรุณาติ๊กยืนยันความประสงค์สละสิทธิด้วยตนเอง', 'terms-decline-box');
                 }
                 if (!hasSignatureDrawn && !existingRecord.signatureDataUrl) {
-                    showToast("กรุณาลงลายมือชื่ออิเล็กทรอนิกส์เพื่อยืนยันเจตนาสละสิทธิ", "warning");
-                    return;
+                    addIssue('กรุณาลงลายมือชื่ออิเล็กทรอนิกส์เพื่อยืนยันเจตนาสละสิทธิ', 'signature-canvas');
                 }
             }
+
+            if (missingItems.length > 0) {
+                const firstTargetId = missingItems[0].elementId;
+                showToast(`ข้อมูลยังไม่ครบถ้วนสมบูรณ์ (${missingItems.length} รายการ) กรุณาตรวจสอบก่อนยื่นข้อมูล`, "warning");
+                showActionResultPopup({
+                    type: 'warning',
+                    title: 'ยื่นข้อมูลไม่สำเร็จ — ข้อมูลยังไม่สมบูรณ์',
+                    message: `พบข้อมูลที่ยังไม่ครบถ้วนหรือไม่ถูกต้องจำนวน ${missingItems.length} รายการ กรุณาแก้ไขให้เรียบร้อยแล้วกดยื่นข้อมูลใหม่อีกครั้ง`,
+                    items: missingItems.map(item => item.label),
+                    primaryLabel: 'ไปที่ช่องที่ต้องแก้ไข',
+                    onPrimary: () => focusInvalidField(firstTargetId)
+                });
+                return;
+            }
+
+            if (status === 'confirmed' && rawIdCardImageObj && !isLoadedFromSavedCertified) {
+                renderCertifiedIdCardCanvas();
+            }
+
+            const submitBtn = document.getElementById('btn-submit-form');
+            const submitTextEl = document.getElementById('btn-submit-text');
+            const prevBtnText = submitTextEl ? submitTextEl.textContent : '';
+            if (submitBtn) submitBtn.disabled = true;
+            if (submitTextEl) submitTextEl.textContent = 'กำลังบันทึกข้อมูล...';
 
             // Stamp exact real system date, time & public IP at moment of submission
             const submitNow = new Date();
@@ -5194,10 +5346,10 @@
 
             const recordPayload = {
                 ...existingRecord,
-                fullName: document.getElementById('field-fullName').value.trim(),
-                age: document.getElementById('field-age').value.trim(),
-                affiliation: document.getElementById('field-affiliation').value.trim(),
-                phone: document.getElementById('field-phone').value.trim(),
+                fullName: fullNameVal,
+                age: ageRaw,
+                affiliation: affiliationVal,
+                phone: phoneVal,
                 religion: document.getElementById('field-religion').value,
                 address: document.getElementById('field-address').value.trim(),
                 subdistrict: document.getElementById('field-subdistrict').value.trim(),
@@ -5239,7 +5391,7 @@
 
                 showToast(
                     status === 'confirmed'
-                        ? "บันทึกข้อมูลยืนยันสิทธิเรียบร้อยแล้ว (ข้อมูลถูกล็อกเพื่อความปลอดภัย)"
+                        ? "ยื่นข้อมูลและบันทึกยืนยันสิทธิสำเร็จเรียบร้อยแล้ว (ข้อมูลถูกล็อกเพื่อความปลอดภัย)"
                         : "บันทึกการแจ้งสละสิทธิเรียบร้อยแล้ว เจ้าหน้าที่จะตรวจสอบและเรียกลำดับสำรองถัดไป",
                     "success"
                 );
@@ -5249,8 +5401,12 @@
                 if (status === 'confirmed') {
                     showActionResultPopup({
                         type: 'success',
-                        title: 'บันทึกยืนยันสิทธิเรียบร้อยแล้ว',
+                        title: 'ยื่นข้อมูลสำเร็จเรียบร้อยแล้ว',
                         message: `ขอบคุณคุณ ${recordPayload.fullName} (สมาชิกเลขที่ ${recordPayload.memberId}) ระบบบันทึกและล็อกข้อมูลการยืนยันสิทธิของท่านอย่างปลอดภัยแล้ว ท่านสามารถเปิดดูหรือพิมพ์แบบฟอร์มบันทึกข้อตกลง A4 (PDF) ได้ทันที`,
+                        items: [
+                            `สถานะ: ยืนยันสิทธิเข้าร่วมโครงการเรียบร้อยแล้ว`,
+                            `วัน-เวลาที่ยื่นข้อมูล: ${realSignDay} ${realSignMonth} ${realSignYear} เวลา ${realSignTime}`
+                        ],
                         primaryLabel: 'เปิดดู / พิมพ์เอกสาร A4 (PDF)',
                         onPrimary: () => openAgreementModal(recordPayload)
                     });
@@ -5263,7 +5419,15 @@
                 }
             } catch (err) {
                 console.error("Save error:", err);
-                showToast("เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง", "error");
+                showToast("ยื่นข้อมูลไม่สำเร็จ เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง", "error");
+                showActionResultPopup({
+                    type: 'error',
+                    title: 'ยื่นข้อมูลไม่สำเร็จ',
+                    message: 'เกิดข้อผิดพลาดระหว่างการบันทึกข้อมูลลงระบบ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองกดยื่นข้อมูลใหม่อีกครั้ง หากยังพบปัญหาโปรดติดต่อเจ้าหน้าที่สหกรณ์ฯ'
+                });
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+                if (submitTextEl && prevBtnText) submitTextEl.textContent = prevBtnText;
             }
         };
 
@@ -8263,26 +8427,69 @@
 
         let activeResultPopupPrimaryCb = null;
 
-        function showActionResultPopup({ type = 'success', title = 'ดำเนินการสำเร็จ', message = '', primaryLabel = '', onPrimary = null } = {}) {
+        function showActionResultPopup({ type = 'success', title = 'ดำเนินการสำเร็จ', message = '', items = [], primaryLabel = '', onPrimary = null } = {}) {
             const modal = document.getElementById('action-result-popup-modal');
             const iconWrap = document.getElementById('result-popup-icon-wrap');
             const iconEl = document.getElementById('result-popup-icon');
             const titleEl = document.getElementById('result-popup-title');
             const msgEl = document.getElementById('result-popup-message');
+            const listEl = document.getElementById('result-popup-list');
             const actionsEl = document.getElementById('result-popup-actions');
             if (!modal) return;
 
             const styleMap = {
-                success: { wrap: 'bg-emerald-100 text-emerald-700', icon: 'fa-solid fa-circle-check' },
-                warning: { wrap: 'bg-amber-100 text-amber-700', icon: 'fa-solid fa-triangle-exclamation' },
-                error: { wrap: 'bg-rose-100 text-rose-700', icon: 'fa-solid fa-circle-xmark' },
-                info: { wrap: 'bg-blue-100 text-[#1e3a8a]', icon: 'fa-solid fa-circle-info' }
+                success: {
+                    wrap: 'bg-emerald-100 text-emerald-700',
+                    icon: 'fa-solid fa-circle-check',
+                    title: 'text-emerald-800',
+                    listBox: 'bg-emerald-50/80 border-emerald-200 text-emerald-900',
+                    bullet: 'fa-solid fa-check text-emerald-600'
+                },
+                warning: {
+                    wrap: 'bg-amber-100 text-amber-700',
+                    icon: 'fa-solid fa-triangle-exclamation',
+                    title: 'text-amber-800',
+                    listBox: 'bg-amber-50/80 border-amber-200 text-amber-950',
+                    bullet: 'fa-solid fa-circle-exclamation text-amber-600'
+                },
+                error: {
+                    wrap: 'bg-rose-100 text-rose-700',
+                    icon: 'fa-solid fa-circle-xmark',
+                    title: 'text-rose-800',
+                    listBox: 'bg-rose-50/80 border-rose-200 text-rose-950',
+                    bullet: 'fa-solid fa-circle-xmark text-rose-600'
+                },
+                info: {
+                    wrap: 'bg-blue-100 text-[#1e3a8a]',
+                    icon: 'fa-solid fa-circle-info',
+                    title: 'text-[#1e3a8a]',
+                    listBox: 'bg-blue-50/80 border-blue-200 text-slate-800',
+                    bullet: 'fa-solid fa-circle-info text-[#1e3a8a]'
+                }
             };
             const st = styleMap[type] || styleMap.info;
             if (iconWrap) iconWrap.className = `w-16 h-16 rounded-full mx-auto flex items-center justify-center text-3xl shadow-sm ${st.wrap}`;
             if (iconEl) iconEl.className = st.icon;
-            if (titleEl) titleEl.textContent = title;
+            if (titleEl) {
+                titleEl.className = `font-prompt font-bold text-lg ${st.title}`;
+                titleEl.textContent = title;
+            }
             if (msgEl) msgEl.textContent = message;
+
+            if (listEl) {
+                if (Array.isArray(items) && items.length > 0) {
+                    listEl.className = `text-left text-xs sm:text-sm rounded-2xl p-3.5 space-y-1.5 max-h-56 overflow-y-auto border ${st.listBox}`;
+                    listEl.innerHTML = items.map(item => `
+                        <li class="flex items-start gap-2 leading-snug">
+                            <i class="${st.bullet} mt-0.5 flex-shrink-0"></i>
+                            <span>${escapeHtml(String(item))}</span>
+                        </li>
+                    `).join('');
+                } else {
+                    listEl.className = 'hidden';
+                    listEl.innerHTML = '';
+                }
+            }
 
             activeResultPopupPrimaryCb = onPrimary;
             if (actionsEl) {
@@ -8308,6 +8515,11 @@
 
         window.closeActionResultPopup = function() {
             document.getElementById('action-result-popup-modal')?.classList.add('hidden');
+            const listEl = document.getElementById('result-popup-list');
+            if (listEl) {
+                listEl.className = 'hidden';
+                listEl.innerHTML = '';
+            }
             activeResultPopupPrimaryCb = null;
         };
 
