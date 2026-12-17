@@ -375,7 +375,7 @@
                     <i class="fa-solid fa-clipboard-list"></i>
                     <span>3. ประกาศรายชื่อผู้มีสิทธิ</span>
                 </button>
-                <button onclick="switchTab('bus')" id="tab-btn-bus" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a]">
+                <button onclick="switchTab('bus')" id="tab-btn-bus" class="tab-btn flex items-center gap-2 px-4 py-2.5 rounded-xl font-prompt text-sm sm:text-base font-medium transition-all whitespace-nowrap text-slate-600 hover:bg-slate-100 hover:text-[#1e3a8a] hidden">
                     <i class="fa-solid fa-bus"></i>
                     <span>4. จองที่นั่งรถบัส (2 คัน)</span>
                 </button>
@@ -5708,6 +5708,18 @@
                 gate.classList.remove('hidden');
                 content.classList.add('hidden');
             }
+
+            // Show bus booking tab only to authenticated staff/admin (unless in standalone confirm/status URL mode)
+            const btnBus = document.getElementById('tab-btn-bus');
+            if (btnBus) {
+                const canShowBusTab = isAdminAuthenticated && activeUrlMode !== 'confirm' && activeUrlMode !== 'status';
+                btnBus.classList.toggle('hidden', !canShowBusTab);
+            }
+            const tabBusSection = document.getElementById('tab-bus');
+            if (!isAdminAuthenticated && tabBusSection && !tabBusSection.classList.contains('hidden')) {
+                switchTab('form');
+            }
+
             renderMemberTable();
             renderBusSeatSystem();
             evaluateConfirmLinkAccess();
@@ -7974,8 +7986,11 @@
                 if (btnAdmin) btnAdmin.classList.add('hidden');
                 switchTab('list');
             } else if (mode === 'bus') {
-                if (btnAdmin) btnAdmin.classList.add('hidden');
-                switchTab('bus');
+                if (isAdminAuthenticated) {
+                    switchTab('bus');
+                } else {
+                    switchTab('admin');
+                }
             } else if (mode === 'admin') {
                 switchTab('admin');
             }
@@ -9867,6 +9882,10 @@
         });
 
         window.switchTab = function(tabName) {
+            if (tabName === 'bus' && !isAdminAuthenticated) {
+                showToast("ระบบจองที่นั่งรถบัสสงวนสิทธิ์เฉพาะเจ้าหน้าที่สหกรณ์ฯ เท่านั้น กรุณาเข้าสู่ระบบเจ้าหน้าที่ก่อน", "warning");
+                tabName = 'admin';
+            }
             const targetSection = document.getElementById(`tab-${tabName}`);
             if (!targetSection) return;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
