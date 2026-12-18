@@ -330,6 +330,22 @@
         </div>
     </div>
 
+    <!-- Cloud Offline Warning Sticky Banner -->
+    <div id="cloud-offline-banner" class="hidden bg-gradient-to-r from-rose-700 via-rose-600 to-red-600 text-white shadow-md no-print sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-prompt">
+            <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></span>
+                <span>
+                    <strong>ยังไม่ได้เชื่อมต่อฐานข้อมูลกลาง (Cloud):</strong>
+                    ไม่สามารถส่งข้อมูลยืนยันสิทธิได้ในขณะนี้ • หากเปิดลิงก์จากแอป LINE กรุณากดเมนูมุมขวาบนแล้วเลือก <strong>"เปิดในเบราว์เซอร์เริ่มต้น (Chrome / Safari)"</strong>
+                </span>
+            </div>
+            <button type="button" onclick="retryFirebaseConnection(false)" class="px-3.5 py-1.5 rounded-lg bg-white text-rose-700 hover:bg-rose-50 font-semibold text-xs shadow-sm transition flex items-center gap-1.5 shrink-0">
+                <i class="fa-solid fa-rotate"></i> ลองเชื่อมต่อใหม่
+            </button>
+        </div>
+    </div>
+
     <!-- Header Banner -->
     <header class="bg-gradient-to-r from-[#0f294a] via-[#1e40af] to-[#2563eb] text-white shadow-lg no-print">
         <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6">
@@ -3143,6 +3159,8 @@
         let auth = null;
         let currentUser = null;
         let isCloudMode = false;
+        let manualOfflineMode = false;
+        let hasAttemptedCloudInit = false;
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'satun-coop-2570';
 
         let membersData = [];
@@ -4267,6 +4285,35 @@
             ctx.restore();
         }
 
+        function computeCertifiedCardDimensions(imgWidth, imgHeight, maxW = 800, maxH = 800) {
+            const safeW = Math.max(1, imgWidth || 800);
+            const safeH = Math.max(1, imgHeight || 500);
+            const scale = Math.min(maxW / safeW, maxH / safeH);
+            return {
+                width: Math.max(320, Math.round(safeW * scale)),
+                height: Math.max(220, Math.round(safeH * scale))
+            };
+        }
+
+        function exportCompressedIdCardDataUrl(canvas, maxChars = 220000) {
+            const qualities = [0.78, 0.70, 0.62, 0.54, 0.45, 0.36];
+            let dataUrl = '';
+            for (const q of qualities) {
+                dataUrl = canvas.toDataURL('image/jpeg', q);
+                if (dataUrl.length <= maxChars) return dataUrl;
+            }
+            const small = document.createElement('canvas');
+            small.width = Math.max(320, Math.round(canvas.width * 0.75));
+            small.height = Math.max(220, Math.round(canvas.height * 0.75));
+            const sctx = small.getContext('2d');
+            if (sctx) {
+                sctx.drawImage(canvas, 0, 0, small.width, small.height);
+                const reduced = small.toDataURL('image/jpeg', 0.52);
+                if (reduced.length < dataUrl.length) return reduced;
+            }
+            return dataUrl;
+        }
+
         window.renderCertifiedIdCardCanvas = function() {
             // Prevent double-stamping over an already-certified saved image
             if (!rawIdCardImageObj || isLoadedFromSavedCertified) return;
@@ -4274,9 +4321,12 @@
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
 
-            const targetW = 900;
-            const ratio = rawIdCardImageObj.height / rawIdCardImageObj.width;
-            const targetH = Math.round(targetW * ratio);
+            const { width: targetW, height: targetH } = computeCertifiedCardDimensions(
+                rawIdCardImageObj.width,
+                rawIdCardImageObj.height,
+                800,
+                800
+            );
             canvas.width = targetW;
             canvas.height = targetH;
 
@@ -4306,7 +4356,7 @@
                 showSignaturePlaceholder: !(hasSignatureDrawn && sigCanvas)
             });
 
-            certifiedIdCardDataUrl = canvas.toDataURL('image/jpeg', 0.85);
+            certifiedIdCardDataUrl = exportCompressedIdCardDataUrl(canvas, 220000);
         };
 
         // ==================== REGISTRATION WINDOW & DEADLINE EVALUATOR ====================
@@ -4790,10 +4840,18 @@
                     roomPartnerName: acceptRoom ? partner.fullName : (member.roomPartnerName || ''),
                     updatedAt: new Date().toISOString()
                 };
-                await persistMemberRecord(member.id, updated);
-                await addAuditLog(`สมาชิก ${member.memberId}`, 'ตอบรับการจับคู่ที่นั่ง/ห้องพัก', `${member.fullName} ตอบรับจับคู่กับ ${partner.fullName} (${partner.memberId})`);
-                showToast(`ตอบรับการจับคู่กับ ${partner.fullName} เรียบร้อยแล้ว`, "success");
-                renderVerifiedMemberView(updated);
+                try {
+                    await persistMemberRecord(member.id, updated);
+                    await addAuditLog(`สมาชิก ${member.memberId}`, 'ตอบรับการจับคู่ที่นั่ง/ห้องพัก', `${member.fullName} ตอบรับจับคู่กับ ${partner.fullName} (${partner.memberId})`);
+                    showToast(`ตอบรับการจับคู่กับ ${partner.fullName} เรียบร้อยแล้ว`, "success");
+                    renderVerifiedMemberView(updated);
+                } catch (err) {
+                    console.error("Accept pairing error:", err);
+                    const msg = err?.code === 'CLOUD_OFFLINE'
+                        ? "ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ ข้อมูลการจับคู่ยังไม่ถูกบันทึก กรุณาเปิดผ่าน Chrome/Safari หรือลองใหม่อีกครั้ง"
+                        : "ไม่สามารถบันทึกการตอบรับการจับคู่ได้ กรุณาลองใหม่อีกครั้ง";
+                    showToast(msg, "error");
+                }
             }
         };
 
@@ -5419,12 +5477,31 @@
                 }
             } catch (err) {
                 console.error("Save error:", err);
-                showToast("ยื่นข้อมูลไม่สำเร็จ เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง", "error");
-                showActionResultPopup({
-                    type: 'error',
-                    title: 'ยื่นข้อมูลไม่สำเร็จ',
-                    message: 'เกิดข้อผิดพลาดระหว่างการบันทึกข้อมูลลงระบบ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองกดยื่นข้อมูลใหม่อีกครั้ง หากยังพบปัญหาโปรดติดต่อเจ้าหน้าที่สหกรณ์ฯ'
-                });
+                if (err?.code === 'CLOUD_OFFLINE') {
+                    showToast("ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ ข้อมูลยังไม่ถูกบันทึกเข้าสู่ระบบ", "error");
+                    showActionResultPopup({
+                        type: 'error',
+                        title: 'ไม่สามารถเชื่อมต่อฐานข้อมูลกลางได้ (ข้อมูลยังไม่ถูกบันทึก)',
+                        message: 'อุปกรณ์ของท่านไม่สามารถเชื่อมต่อฐานข้อมูลกลาง (Firebase Cloud) ได้ในขณะนี้ ข้อมูลจึงยังไม่ถูกส่งเข้าสู่ระบบสหกรณ์ฯ กรุณาตรวจสอบสัญญาณอินเทอร์เน็ต หรือหากเปิดลิงก์ผ่านแอป LINE กรุณากดเปิดในเบราว์เซอร์ Chrome / Safari แล้วลองกดยื่นข้อมูลใหม่อีกครั้ง',
+                        primaryLabel: 'ลองเชื่อมต่อฐานข้อมูลกลางใหม่',
+                        onPrimary: () => retryFirebaseConnection(false)
+                    });
+                } else if (err?.code === 'DOC_TOO_LARGE' || err?.code === 'invalid-argument') {
+                    showToast("ขนาดไฟล์รูปบัตรประชาชนใหญ่เกินกำหนด กรุณาอัปโหลดรูปใหม่อีกครั้ง", "error");
+                    showActionResultPopup({
+                        type: 'error',
+                        title: 'ขนาดไฟล์รูปภาพใหญ่เกินกำหนด',
+                        message: 'ไฟล์รูปสำเนาบัตรประชาชนมีขนาดใหญ่เกินกว่าที่ฐานข้อมูลรองรับ กรุณาเลือกไฟล์รูปใหม่หรือถ่ายภาพใหม่อีกครั้งแล้วกดยื่นข้อมูลใหม่'
+                    });
+                } else {
+                    const errCodeNote = err?.code ? ` (${err.code})` : '';
+                    showToast(`ยื่นข้อมูลไม่สำเร็จ เกิดข้อผิดพลาดในการบันทึกข้อมูล${errCodeNote} กรุณาลองใหม่อีกครั้ง`, "error");
+                    showActionResultPopup({
+                        type: 'error',
+                        title: 'ยื่นข้อมูลไม่สำเร็จ',
+                        message: `เกิดข้อผิดพลาดระหว่างการบันทึกข้อมูลลงระบบ${errCodeNote} กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองกดยื่นข้อมูลใหม่อีกครั้ง หากยังพบปัญหาโปรดติดต่อเจ้าหน้าที่สหกรณ์ฯ`
+                    });
+                }
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
                 if (submitTextEl && prevBtnText) submitTextEl.textContent = prevBtnText;
@@ -5433,16 +5510,39 @@
 
         async function persistMemberRecord(docId, fullPayload) {
             const { id, ...cleanPayload } = fullPayload;
-            if (isCloudMode && db && currentUser) {
-                const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId);
-                await setDoc(docRef, cleanPayload, { merge: true });
-            } else {
+
+            // Sandbox/Simulation mode or explicit admin manual-offline mode: local memory/storage only
+            if (isSimulationMode || (isAdminAuthenticated && manualOfflineMode)) {
                 const idx = membersData.findIndex(m => m.id === docId);
                 if (idx !== -1) membersData[idx] = { id: docId, ...cleanPayload };
                 else membersData.push({ id: docId, ...cleanPayload });
                 saveToLocalStorage();
                 refreshAllUI();
+                return;
             }
+
+            // Ensure active Cloud Firestore connection; attempt one automatic reconnect if configured
+            let activeUser = currentUser || auth?.currentUser || null;
+            if (!isCloudMode || !db || !activeUser) {
+                const reconnected = await retryFirebaseConnection(true);
+                activeUser = currentUser || auth?.currentUser || null;
+                if (!reconnected || !isCloudMode || !db || !activeUser) {
+                    const offlineErr = new Error("Not connected to Firebase Cloud");
+                    offlineErr.code = 'CLOUD_OFFLINE';
+                    throw offlineErr;
+                }
+            }
+
+            // Guard against Firestore's 1 MiB per-document limit
+            const estimatedBytes = new Blob([JSON.stringify(cleanPayload)]).size;
+            if (estimatedBytes > 980000) {
+                const sizeErr = new Error(`Document payload too large (${estimatedBytes} bytes)`);
+                sizeErr.code = 'DOC_TOO_LARGE';
+                throw sizeErr;
+            }
+
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId);
+            await setDoc(docRef, cleanPayload, { merge: true });
         }
 
         // ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ====================
@@ -6545,9 +6645,12 @@
         window.renderAdminEditIdCardPreview = function() {
             if (!adminEditRawIdCardImg) return;
             const canvas = document.createElement('canvas');
-            const targetW = 900;
-            const ratio = adminEditRawIdCardImg.height / adminEditRawIdCardImg.width;
-            const targetH = Math.round(targetW * ratio);
+            const { width: targetW, height: targetH } = computeCertifiedCardDimensions(
+                adminEditRawIdCardImg.width,
+                adminEditRawIdCardImg.height,
+                800,
+                800
+            );
             canvas.width = targetW;
             canvas.height = targetH;
             const ctx = canvas.getContext('2d');
@@ -6572,7 +6675,7 @@
                 });
             }
 
-            adminEditCertifiedIdCardUrl = canvas.toDataURL('image/jpeg', 0.85);
+            adminEditCertifiedIdCardUrl = exportCompressedIdCardDataUrl(canvas, 220000);
             updateAdminEditIdCardUI(
                 adminEditCertifiedIdCardUrl,
                 autoStamp
@@ -10225,6 +10328,12 @@
             if (pasteBox && activeFirebaseConfig && !pasteBox.value.trim()) {
                 pasteBox.value = JSON.stringify(activeFirebaseConfig, null, 2);
             }
+
+            const offlineBanner = document.getElementById('cloud-offline-banner');
+            if (offlineBanner) {
+                const shouldShowOffline = hasAttemptedCloudInit && !isCloud && !isSimulationMode && !manualOfflineMode;
+                offlineBanner.classList.toggle('hidden', !shouldShowOffline);
+            }
         }
 
         function subscribeToFirestore() {
@@ -10291,6 +10400,28 @@
             firestoreUnsubs.push(unsubParticipants, unsubSettings, unsubLogs);
         }
 
+        function resolveConfiguredFirebaseConfig() {
+            if (typeof window.SATUN_FIREBASE_CONFIG !== 'undefined' && window.SATUN_FIREBASE_CONFIG && window.SATUN_FIREBASE_CONFIG.apiKey) {
+                return window.SATUN_FIREBASE_CONFIG;
+            }
+            if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
+                return MANUAL_FIREBASE_CONFIG;
+            }
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    return typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
+                } catch {}
+            }
+            try {
+                const savedCfg = localStorage.getItem(STORAGE_KEYS.FB_CONFIG);
+                if (savedCfg) {
+                    const parsed = JSON.parse(savedCfg);
+                    if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+                }
+            } catch {}
+            return null;
+        }
+
         async function connectToFirebase(firebaseConfig) {
             clearFirestoreListeners();
             for (const existingApp of getApps()) {
@@ -10302,22 +10433,56 @@
             db = getFirestore(app);
             activeFirebaseConfig = firebaseConfig;
 
+            let authCred = null;
             if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                await signInWithCustomToken(auth, __initial_auth_token);
+                authCred = await signInWithCustomToken(auth, __initial_auth_token);
             } else {
-                await signInAnonymously(auth);
+                authCred = await signInAnonymously(auth);
             }
 
+            // Set currentUser immediately to prevent race condition before onAuthStateChanged fires
+            currentUser = authCred?.user || auth.currentUser || null;
+            if (!currentUser) {
+                throw new Error("Firebase Anonymous Auth did not return a user session");
+            }
+
+            manualOfflineMode = false;
             isCloudMode = true;
+            hasAttemptedCloudInit = true;
             updateStorageBadge(`Firebase: ${firebaseConfig.projectId}`, true);
+            subscribeToFirestore();
 
             onAuthStateChanged(auth, (user) => {
+                const prevUid = currentUser?.uid || null;
                 currentUser = user;
-                if (user) {
+                if (user && (user.uid !== prevUid || firestoreUnsubs.length === 0)) {
                     subscribeToFirestore();
                 }
             });
         }
+
+        window.retryFirebaseConnection = async function(silent = false) {
+            if (isSimulationMode) return false;
+            const cfg = activeFirebaseConfig || resolveConfiguredFirebaseConfig();
+            if (!cfg) {
+                if (!silent) showToast("ไม่พบค่าการตั้งค่า Firebase Cloud", "error");
+                return false;
+            }
+            try {
+                await connectToFirebase(cfg);
+                if (!silent) showToast("เชื่อมต่อฐานข้อมูลกลาง (Firebase Cloud) สำเร็จแล้ว", "success");
+                return true;
+            } catch (err) {
+                console.error("Retry Firebase connection failed:", err);
+                isCloudMode = false;
+                hasAttemptedCloudInit = true;
+                updateStorageBadge("LocalStorage (ออฟไลน์)", false);
+                if (!silent) {
+                    showToast("ยังเชื่อมต่อฐานข้อมูลกลางไม่ได้ กรุณาเปิดผ่าน Chrome/Safari หรือตรวจอินเทอร์เน็ต", "error");
+                }
+                return false;
+            }
+        };
 
         window.connectFirebaseFromAdmin = async function() {
             if (!isAdminAuthenticated) return;
@@ -10402,6 +10567,7 @@
                     localStorage.removeItem(STORAGE_KEYS.FB_CONFIG);
                     activeFirebaseConfig = null;
                     isCloudMode = false;
+                    manualOfflineMode = true;
                     db = null;
                     auth = null;
                     currentUser = null;
@@ -10829,20 +10995,8 @@
             }, 30000);
 
             try {
-                let firebaseConfig = null;
-                if (typeof window.SATUN_FIREBASE_CONFIG !== 'undefined' && window.SATUN_FIREBASE_CONFIG && window.SATUN_FIREBASE_CONFIG.apiKey) {
-                    firebaseConfig = window.SATUN_FIREBASE_CONFIG;
-                } else if (MANUAL_FIREBASE_CONFIG && MANUAL_FIREBASE_CONFIG.apiKey) {
-                    firebaseConfig = MANUAL_FIREBASE_CONFIG;
-                } else if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    firebaseConfig = typeof __firebase_config === 'string' ? JSON.parse(__firebase_config) : __firebase_config;
-                } else {
-                    const savedCfg = localStorage.getItem(STORAGE_KEYS.FB_CONFIG);
-                    if (savedCfg) {
-                        const parsed = JSON.parse(savedCfg);
-                        if (parsed && parsed.apiKey && parsed.projectId) firebaseConfig = parsed;
-                    }
-                }
+                const firebaseConfig = resolveConfiguredFirebaseConfig();
+                hasAttemptedCloudInit = true;
 
                 if (firebaseConfig) {
                     await connectToFirebase(firebaseConfig);
@@ -10855,6 +11009,7 @@
             } catch (err) {
                 console.error("Firebase init fallback to LocalStorage:", err);
                 isCloudMode = false;
+                hasAttemptedCloudInit = true;
                 updateStorageBadge("LocalStorage (ออฟไลน์)", false);
                 loadFromLocalStorage();
                 refreshAllUI();
