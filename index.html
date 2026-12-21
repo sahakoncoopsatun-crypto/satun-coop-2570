@@ -120,7 +120,7 @@
                 break-inside: avoid;
             }
             .doc-idcard-print-img {
-                max-height: 118mm !important;
+                max-height: 104mm !important;
                 max-width: 100% !important;
                 width: auto !important;
                 height: auto !important;
@@ -2578,11 +2578,22 @@
                         <!-- Compact A4-Proportioned ID Card Display -->
                         <div class="flex flex-col items-center justify-center my-2.5">
                             <div id="doc-certified-idcard-wrapper" class="w-full max-w-[130mm] border border-slate-400 rounded-lg p-2 bg-white shadow-sm flex items-center justify-center">
-                                <img id="doc-certified-idcard-img" src="" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="doc-idcard-print-img max-h-[118mm] max-w-full w-auto h-auto mx-auto object-contain block rounded" style="filter: grayscale(100%) contrast(1.12) brightness(1.04);">
+                                <img id="doc-certified-idcard-img" src="" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="doc-idcard-print-img max-h-[104mm] max-w-full w-auto h-auto mx-auto object-contain block rounded" style="filter: grayscale(100%) contrast(1.12) brightness(1.04);">
                             </div>
                             <div id="doc-no-idcard-box" class="hidden w-full max-w-[130mm] h-48 border-2 border-dashed border-slate-400 rounded-xl flex flex-col items-center justify-center text-slate-500 text-sm">
                                 <i class="fa-solid fa-id-card text-3xl mb-2"></i>
                                 <div>ยังไม่ได้แนบไฟล์สำเนาบัตรประจำตัวประชาชน</div>
+                            </div>
+                            <div id="doc2-member-sig-block" class="hidden mt-2.5 flex flex-col items-center text-[13px] leading-snug">
+                                <div class="font-semibold text-slate-800">รับรองสำเนาถูกต้อง</div>
+                                <div class="flex items-end justify-center gap-1.5 mt-0.5">
+                                    <span>ลงชื่อ</span>
+                                    <span class="inline-flex items-end justify-center min-w-[140px] border-b border-dotted border-slate-700 pb-0.5">
+                                        <img id="doc2-member-sig-img" src="" alt="ลายมือชื่อสมาชิก" class="h-11 max-w-[140px] object-contain -mb-1">
+                                    </span>
+                                    <span>เจ้าของบัตร</span>
+                                </div>
+                                <div class="mt-0.5">( <span id="doc2-member-sig-name">-</span> )</div>
                             </div>
                         </div>
 
@@ -7433,6 +7444,21 @@
                 noIdBox.classList.remove('hidden');
             }
 
+            const doc2SigBlock = document.getElementById('doc2-member-sig-block');
+            const doc2SigImg = document.getElementById('doc2-member-sig-img');
+            const doc2SigName = document.getElementById('doc2-member-sig-name');
+            if (doc2SigBlock && doc2SigImg && doc2SigName) {
+                if (m.signatureDataUrl) {
+                    doc2SigImg.src = m.signatureDataUrl;
+                    doc2SigName.textContent = m.fullName || '-';
+                    doc2SigBlock.classList.remove('hidden');
+                } else {
+                    doc2SigImg.src = '';
+                    doc2SigName.textContent = '-';
+                    doc2SigBlock.classList.add('hidden');
+                }
+            }
+
             document.getElementById('doc2-fullName').textContent = m.fullName || '-';
             document.getElementById('doc2-memberId').textContent = m.memberId || '-';
             document.getElementById('doc2-nationalId').textContent = m.nationalId || '-';
@@ -7923,12 +7949,26 @@
 
                 const idCardHtml = m.certifiedIdCardDataUrl
                     ? `<div class="w-full max-w-[130mm] border border-slate-400 rounded-lg p-2 bg-white shadow-sm flex items-center justify-center">
-                            <img src="${m.certifiedIdCardDataUrl}" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="doc-idcard-print-img max-h-[118mm] max-w-full w-auto h-auto mx-auto object-contain block rounded" style="filter: grayscale(100%) contrast(1.12) brightness(1.04);">
+                            <img src="${m.certifiedIdCardDataUrl}" alt="สำเนาบัตรประชาชนรับรองสำเนาถูกต้อง" class="doc-idcard-print-img max-h-[104mm] max-w-full w-auto h-auto mx-auto object-contain block rounded" style="filter: grayscale(100%) contrast(1.12) brightness(1.04);">
                        </div>`
                     : `<div class="w-full max-w-[130mm] h-48 border-2 border-dashed border-slate-400 rounded-xl flex flex-col items-center justify-center text-slate-500 text-sm">
                             <i class="fa-solid fa-id-card text-3xl mb-2"></i>
                             <div>ยังไม่ได้แนบไฟล์สำเนาบัตรประจำตัวประชาชน</div>
                        </div>`;
+
+                const idCardSigHtml = m.signatureDataUrl
+                    ? `<div class="mt-2.5 flex flex-col items-center text-[13px] leading-snug">
+                            <div class="font-semibold text-slate-800">รับรองสำเนาถูกต้อง</div>
+                            <div class="flex items-end justify-center gap-1.5 mt-0.5">
+                                <span>ลงชื่อ</span>
+                                <span class="inline-flex items-end justify-center min-w-[140px] border-b border-dotted border-slate-700 pb-0.5">
+                                    <img src="${m.signatureDataUrl}" alt="ลายมือชื่อสมาชิก" class="h-11 max-w-[140px] object-contain -mb-1">
+                                </span>
+                                <span>เจ้าของบัตร</span>
+                            </div>
+                            <div class="mt-0.5">( ${escapeHtml(m.fullName || '-')} )</div>
+                       </div>`
+                    : '';
 
                 pages.push(`
                     <div class="a4-sheet ${breakClass} doc-paper w-full min-h-[296mm] rounded-xl shadow-2xl p-6 sm:p-[14mm_18mm] flex flex-col justify-between">
@@ -7940,6 +7980,7 @@
 
                             <div class="flex flex-col items-center justify-center my-2.5">
                                 ${idCardHtml}
+                                ${idCardSigHtml}
                             </div>
 
                             <div class="mt-3.5 border border-slate-400 rounded-lg p-3.5 text-[13px] leading-[1.55] space-y-1.5">
