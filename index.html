@@ -2706,6 +2706,10 @@
                         <input type="tel" id="edit-member-phone" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                     </div>
                     <div class="sm:col-span-2">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">ผู้ติดต่อกรณีฉุกเฉิน (ญาติ/ผู้รับผลประโยชน์ประกัน)</label>
+                        <input type="text" id="edit-member-emergencyContact" placeholder="เช่น นางสมหญิง ใจดี (ภรรยา) 089-999-8888" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+                    </div>
+                    <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">ที่อยู่ (บ้านเลขที่ / หมู่ / ถนน / ต. / อ. / จ.)</label>
                         <input type="text" id="edit-member-address" placeholder="เช่น xxx/x ม.x ถ.... ต.... อ.... จ.สตูล" class="w-full px-3 py-2 rounded-xl border border-slate-300">
                     </div>
@@ -2777,6 +2781,27 @@
                             <img id="edit-member-idcard-preview" src="" alt="ตัวอย่างสำเนาบัตรประชาชน" class="w-full max-h-44 object-contain rounded-xl border border-blue-200 bg-white p-1">
                             <div id="edit-member-idcard-status" class="text-[11px] text-emerald-700 font-prompt text-center"></div>
                         </div>
+                    </div>
+
+                    <!-- Admin Signature Pad on Behalf of Member -->
+                    <div class="sm:col-span-2 p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                                <i class="fa-solid fa-signature text-indigo-600"></i>
+                                ลายมือชื่อสมาชิก (สามารถเซ็นผ่านหน้าแก้ไขเจ้าหน้าที่ได้)
+                            </label>
+                            <button type="button" onclick="clearAdminEditSignaturePad()" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-prompt font-medium transition flex items-center gap-1">
+                                <i class="fa-solid fa-eraser"></i> ล้างลายเซ็น
+                            </button>
+                        </div>
+                        <div class="relative rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden">
+                            <canvas id="edit-member-signature-canvas" class="w-full h-36 block cursor-crosshair touch-none"></canvas>
+                            <div id="edit-member-signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs font-prompt gap-1">
+                                <i class="fa-solid fa-pen-nib text-base text-indigo-300"></i>
+                                <span>แตะหรือใช้เมาส์วาดลายมือชื่อที่นี่</span>
+                            </div>
+                        </div>
+                        <div id="edit-member-signature-status" class="text-[11px] text-slate-600 font-prompt"></div>
                     </div>
 
                     <div class="sm:col-span-2 space-y-2">
@@ -6683,7 +6708,7 @@
                     fullName,
                     dateLine,
                     ipText,
-                    signatureCanvas: null,
+                    signatureCanvas: adminEditHasSignature ? adminEditSigCanvas : null,
                     showSignaturePlaceholder: false
                 });
             }
@@ -6705,6 +6730,132 @@
             showToast("ลบรูปสำเนาบัตรออกแล้ว (กด 'บันทึกการแก้ไข' เพื่อยืนยัน)", "info");
         };
 
+        // ==================== ADMIN EDIT MEMBER SIGNATURE PAD ====================
+        let adminEditSigCanvas = null;
+        let adminEditSigCtx = null;
+        let adminEditIsDrawing = false;
+        let adminEditHasSignature = false;
+        let adminEditSigDataUrl = '';
+        let adminEditSigChanged = false;
+        let adminEditLastSigWidth = 0;
+
+        function setAdminEditSigStatus(text, tone = 'slate') {
+            const el = document.getElementById('edit-member-signature-status');
+            if (!el) return;
+            el.textContent = text || '';
+            el.className = `text-[11px] font-prompt ${tone === 'emerald' ? 'text-emerald-700' : (tone === 'rose' ? 'text-rose-600' : 'text-slate-600')}`;
+        }
+
+        function initAdminEditSignaturePad() {
+            adminEditSigCanvas = document.getElementById('edit-member-signature-canvas');
+            if (!adminEditSigCanvas) return;
+            adminEditSigCtx = adminEditSigCanvas.getContext('2d');
+
+            const getPos = (e) => {
+                const rect = adminEditSigCanvas.getBoundingClientRect();
+                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+                return { x: clientX - rect.left, y: clientY - rect.top };
+            };
+
+            const startDraw = (e) => {
+                if (!adminEditSigCtx) return;
+                adminEditIsDrawing = true;
+                adminEditHasSignature = true;
+                adminEditSigChanged = true;
+                const ph = document.getElementById('edit-member-signature-placeholder');
+                if (ph) ph.classList.add('hidden');
+                const pos = getPos(e);
+                adminEditSigCtx.beginPath();
+                adminEditSigCtx.moveTo(pos.x, pos.y);
+                if (e.cancelable) e.preventDefault();
+            };
+
+            const draw = (e) => {
+                if (!adminEditIsDrawing || !adminEditSigCtx) return;
+                const pos = getPos(e);
+                adminEditSigCtx.lineWidth = 2.2;
+                adminEditSigCtx.lineCap = 'round';
+                adminEditSigCtx.lineJoin = 'round';
+                adminEditSigCtx.strokeStyle = '#1e3a8a';
+                adminEditSigCtx.lineTo(pos.x, pos.y);
+                adminEditSigCtx.stroke();
+                if (e.cancelable) e.preventDefault();
+            };
+
+            const endDraw = () => {
+                if (adminEditIsDrawing) {
+                    adminEditIsDrawing = false;
+                    adminEditSigDataUrl = adminEditSigCanvas.toDataURL('image/png');
+                    setAdminEditSigStatus('ลงลายมือชื่อใหม่แล้ว (กด "บันทึกการแก้ไข" ด้านล่างเพื่อบันทึก)', 'emerald');
+                    if (adminEditRawIdCardImg) renderAdminEditIdCardPreview();
+                }
+            };
+
+            adminEditSigCanvas.addEventListener('mousedown', startDraw);
+            adminEditSigCanvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', endDraw);
+            adminEditSigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+            adminEditSigCanvas.addEventListener('touchmove', draw, { passive: false });
+            adminEditSigCanvas.addEventListener('touchend', endDraw);
+        }
+
+        function resizeAdminEditSignatureCanvas(force = false) {
+            if (!adminEditSigCanvas || !adminEditSigCtx) return;
+            const rect = adminEditSigCanvas.getBoundingClientRect();
+            if (rect.width === 0) return;
+            if (!force && Math.abs(rect.width - adminEditLastSigWidth) < 4) return;
+
+            const savedImg = adminEditHasSignature ? (adminEditSigDataUrl || adminEditSigCanvas.toDataURL('image/png')) : '';
+            adminEditLastSigWidth = rect.width;
+
+            const ratio = Math.max(window.devicePixelRatio || 1, 1);
+            adminEditSigCanvas.width = rect.width * ratio;
+            adminEditSigCanvas.height = rect.height * ratio;
+            adminEditSigCtx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+            if (savedImg) {
+                loadAdminEditSignatureToCanvas(savedImg, false);
+            }
+        }
+
+        function loadAdminEditSignatureToCanvas(dataUrl, updateStatus = true) {
+            if (!adminEditSigCanvas || !adminEditSigCtx) return;
+            const rect = adminEditSigCanvas.getBoundingClientRect();
+            const ph = document.getElementById('edit-member-signature-placeholder');
+            if (!dataUrl) {
+                adminEditSigCtx.clearRect(0, 0, adminEditSigCanvas.width, adminEditSigCanvas.height);
+                adminEditHasSignature = false;
+                adminEditSigDataUrl = '';
+                if (ph) ph.classList.remove('hidden');
+                if (updateStatus) setAdminEditSigStatus('ยังไม่มีลายมือชื่อในระบบ — สามารถเซ็นในกรอบด้านบนได้เลย', 'slate');
+                return;
+            }
+            const img = new Image();
+            img.onload = () => {
+                if (rect.width === 0) return;
+                adminEditSigCtx.clearRect(0, 0, rect.width, rect.height);
+                adminEditSigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+                adminEditHasSignature = true;
+                adminEditSigDataUrl = dataUrl;
+                if (ph) ph.classList.add('hidden');
+                if (updateStatus) setAdminEditSigStatus('แสดงลายมือชื่อที่บันทึกไว้ในระบบ (สามารถกด "ล้างลายเซ็น" เพื่อเซ็นใหม่ได้)', 'emerald');
+            };
+            img.src = dataUrl;
+        }
+
+        window.clearAdminEditSignaturePad = function() {
+            if (!adminEditSigCanvas || !adminEditSigCtx) return;
+            adminEditSigCtx.clearRect(0, 0, adminEditSigCanvas.width, adminEditSigCanvas.height);
+            adminEditHasSignature = false;
+            adminEditSigDataUrl = '';
+            adminEditSigChanged = true;
+            const ph = document.getElementById('edit-member-signature-placeholder');
+            if (ph) ph.classList.remove('hidden');
+            setAdminEditSigStatus('ล้างลายเซ็นออกแล้ว — วาดใหม่ได้เลย หรือกด "บันทึกการแก้ไข" เพื่อยืนยัน', 'rose');
+            if (adminEditRawIdCardImg) renderAdminEditIdCardPreview();
+        };
+
         window.openAdminEditModal = function(docId) {
             if (!isAdminAuthenticated) return;
             const m = membersData.find(x => x.id === docId);
@@ -6713,6 +6864,9 @@
             adminEditRawIdCardImg = null;
             adminEditCertifiedIdCardUrl = m.certifiedIdCardDataUrl || '';
             adminEditIdCardChanged = false;
+            adminEditSigChanged = false;
+            adminEditHasSignature = !!m.signatureDataUrl;
+            adminEditSigDataUrl = m.signatureDataUrl || '';
             const stampCb = document.getElementById('edit-member-auto-stamp');
             if (stampCb) stampCb.checked = true;
             updateAdminEditIdCardUI(adminEditCertifiedIdCardUrl, adminEditCertifiedIdCardUrl ? 'แสดงรูปสำเนาบัตรประชาชนที่บันทึกไว้ในระบบ' : '');
@@ -6726,6 +6880,8 @@
             setThaiBirthDatePickerValue('edit-member', m.birthDate || '');
             document.getElementById('edit-member-affiliation').value = m.affiliation || '';
             document.getElementById('edit-member-phone').value = m.phone || '';
+            const editEmergencyEl = document.getElementById('edit-member-emergencyContact');
+            if (editEmergencyEl) editEmergencyEl.value = m.emergencyContact || '';
             document.getElementById('edit-member-address').value = m.address || '';
             document.getElementById('edit-member-subdistrict').value = m.subdistrict || '';
             document.getElementById('edit-member-district').value = m.district || '';
@@ -6741,6 +6897,11 @@
             document.getElementById('admin-edit-modal').classList.remove('hidden');
             const bodyEl = document.getElementById('admin-edit-modal-body');
             if (bodyEl) bodyEl.scrollTop = 0;
+
+            requestAnimationFrame(() => {
+                resizeAdminEditSignatureCanvas(true);
+                loadAdminEditSignatureToCanvas(m.signatureDataUrl || '', true);
+            });
         };
 
         window.closeAdminEditModal = function() {
@@ -6782,8 +6943,24 @@
                 return;
             }
 
+            const finalSignatureDataUrl = adminEditSigChanged
+                ? adminEditSigDataUrl
+                : (existing.signatureDataUrl || '');
+
+            const signMetaPatch = {};
+            if (adminEditSigChanged && finalSignatureDataUrl) {
+                const now = new Date();
+                if (!existing.signDay) signMetaPatch.signDay = String(now.getDate());
+                if (!existing.signMonth) signMetaPatch.signMonth = THAI_MONTHS[now.getMonth()];
+                if (!existing.signYear) signMetaPatch.signYear = String(now.getFullYear() + 543);
+                if (!existing.signTime) signMetaPatch.signTime = formatThaiClockTime(now);
+                if (!existing.signedAtIso) signMetaPatch.signedAtIso = now.toISOString();
+                if (!existing.signIp) signMetaPatch.signIp = detectedClientIp ? `${detectedClientIp} (ผ่านหน้าเจ้าหน้าที่)` : 'ผ่านหน้าเจ้าหน้าที่';
+            }
+
             const updated = {
                 ...existing,
+                ...signMetaPatch,
                 tier: document.getElementById('edit-member-tier').value,
                 status: document.getElementById('edit-member-status').value,
                 memberId: newMemberId,
@@ -6793,6 +6970,7 @@
                 age: existing.age || calcAgeFromBirthDate(newBirthDate),
                 affiliation: document.getElementById('edit-member-affiliation').value.trim(),
                 phone: document.getElementById('edit-member-phone').value.trim(),
+                emergencyContact: (document.getElementById('edit-member-emergencyContact')?.value || '').trim(),
                 address: (document.getElementById('edit-member-address')?.value || '').trim(),
                 subdistrict: (document.getElementById('edit-member-subdistrict')?.value || '').trim(),
                 district: (document.getElementById('edit-member-district')?.value || '').trim(),
@@ -6803,6 +6981,7 @@
                 roomPartnerMemberId: editRoomObj ? editRoomObj.memberId : '',
                 roomPartnerName: editRoomObj ? editRoomObj.fullName : '',
                 pairingNote: document.getElementById('edit-member-pairingNote').value.trim(),
+                signatureDataUrl: finalSignatureDataUrl,
                 certifiedIdCardDataUrl: adminEditIdCardChanged ? adminEditCertifiedIdCardUrl : (existing.certifiedIdCardDataUrl || ''),
                 submittedLocked: document.getElementById('edit-member-locked').checked,
                 hiddenFromPublicRoster: !!document.getElementById('edit-member-hiddenPublic')?.checked,
@@ -6813,7 +6992,10 @@
             const idCardAuditNote = adminEditIdCardChanged
                 ? (adminEditCertifiedIdCardUrl ? ', อัปโหลดรูปบัตร ปชช. แทนสมาชิก' : ', ลบรูปบัตร ปชช.')
                 : '';
-            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${updated.status}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}${idCardAuditNote}`);
+            const sigAuditNote = adminEditSigChanged
+                ? (finalSignatureDataUrl ? ', บันทึกลายมือชื่อผ่านหน้าเจ้าหน้าที่' : ', ล้างลายมือชื่อ')
+                : '';
+            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${updated.status}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}${idCardAuditNote}${sigAuditNote}`);
             closeAdminEditModal();
             showToast("บันทึกการแก้ไขข้อมูลสมาชิกเรียบร้อยแล้ว", "success");
         };
@@ -10989,6 +11171,7 @@
             populateEventDateTimeDropdowns('edit-member-deadline');
             initSignaturePad();
             initOfficerSignaturePad();
+            initAdminEditSignaturePad();
             setDefaultSignDate();
             fetchClientPublicIp();
             checkVerifyLockout();
@@ -11044,6 +11227,7 @@
         window.addEventListener('resize', () => {
             resizeSignatureCanvas(false);
             resizeOfficerSignatureCanvas(false);
+            resizeAdminEditSignatureCanvas(false);
         });
     </script>
 </body>
