@@ -10983,19 +10983,15 @@
             const participantsRef = collection(db, 'artifacts', appId, 'public', 'data', 'satun_participants');
             const unsubParticipants = onSnapshot(participantsRef, async (snapshot) => {
                 if (snapshot.empty) {
-                    try {
-                        const batch = writeBatch(db);
-                        for (const seed of DEFAULT_SEED_MEMBERS) {
-                            const { id, ...payload } = seed;
-                            batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id), payload);
-                        }
-                        batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'), projectSettings, { merge: true });
-                        await batch.commit();
-                        showToast(`นำเข้ารายชื่อเริ่มต้น ${DEFAULT_SEED_MEMBERS.length} รายขึ้น Firebase Firestore เรียบร้อยแล้ว`, "success");
-                    } catch (seedErr) {
-                        console.error("Firestore seed error:", seedErr);
-                        showToast("ไม่สามารถเขียนรายชื่อเริ่มต้นลง Firestore ได้ กรุณาตรวจสอบกฎใน firestore.rules", "error");
+                    // IMPORTANT: Never auto-seed or overwrite Firestore on snapshot.empty!
+                    // Cached/transient empty snapshots can occur on slow networks or during auth reconnect,
+                    // which previously overwrote confirmed member records and settings with defaults.
+                    if (snapshot.metadata && snapshot.metadata.fromCache) {
+                        console.warn("Ignoring empty cached Firestore snapshot while waiting for server sync.");
+                        return;
                     }
+                    membersData = [];
+                    refreshAllUI();
                     return;
                 }
                 membersData = snapshot.docs.map(d => ({
