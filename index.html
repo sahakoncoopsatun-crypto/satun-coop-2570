@@ -8567,7 +8567,8 @@
                 updateSettingsUI();
                 evaluateRegistrationWindow();
                 renderReplacementQueuePanel();
-                renderPublicList();
+                if (typeof window.renderMemberTable === 'function') window.renderMemberTable();
+                if (typeof window.renderAdminRosterTable === 'function') window.renderAdminRosterTable();
                 if (verifiedMemberSessionId) {
                     const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
                     if (activeM) renderVerifiedMemberView(activeM);
