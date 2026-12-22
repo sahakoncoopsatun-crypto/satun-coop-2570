@@ -1939,10 +1939,23 @@
                                 <i class="fa-solid fa-file-pdf"></i>
                                 <span>พิมพ์บันทึกข้อตกลง (PDF)</span>
                             </button>
-                            <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-medium text-xs shadow-sm transition flex items-center gap-1.5">
-                                <i class="fa-solid fa-file-excel"></i>
-                                <span>ส่งออก CSV</span>
-                            </button>
+                            <div class="inline-flex items-stretch rounded-xl overflow-hidden border border-emerald-700 shadow-sm bg-white">
+                                <select id="csv-export-filter" class="px-2.5 py-2 text-xs font-prompt text-emerald-900 bg-emerald-50/70 focus:bg-white outline-none border-r border-emerald-200 cursor-pointer" title="เลือกกลุ่มรายชื่อที่ต้องการส่งออกเป็นไฟล์ CSV">
+                                    <option value="confirmed" selected>ยืนยันสิทธิแล้ว</option>
+                                    <option value="declined">สละสิทธิ</option>
+                                    <option value="pending">รอดำเนินการ</option>
+                                    <option value="expired">พ้นกำหนดเวลา</option>
+                                    <option value="active">ทั้งหมด (ไม่รวมสละสิทธิ)</option>
+                                    <option value="all">ทั้งหมดทุกรายการ</option>
+                                    <option value="primary">เฉพาะตัวจริง</option>
+                                    <option value="waitlist">เฉพาะสำรอง</option>
+                                    <option value="current_table">ตามตัวกรองตารางด้านล่าง</option>
+                                </select>
+                                <button type="button" onclick="exportToCSV()" class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-medium text-xs transition flex items-center gap-1.5 whitespace-nowrap">
+                                    <i class="fa-solid fa-file-excel"></i>
+                                    <span>ส่งออก CSV</span>
+                                </button>
+                            </div>
                             <button type="button" onclick="exportBackupJSON()" class="px-3 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-prompt font-medium text-xs transition flex items-center gap-1.5" title="สำรองข้อมูลทั้งหมดเป็น JSON">
                                 <i class="fa-solid fa-download"></i> JSON
                             </button>
@@ -7483,7 +7496,58 @@
 
             const matchLabel = (st) => st === 'mutual' ? 'ตรงกัน 2 ฝ่าย' : (st === 'one_way' ? 'รออีกฝ่าย' : (st === 'invalid' ? 'คู่สละสิทธิ/ไม่พร้อม' : '-'));
 
-            const exportList = membersData.filter(m => m.status === 'confirmed');
+            const exportScope = document.getElementById('csv-export-filter')?.value || 'confirmed';
+            const scopeLabels = {
+                confirmed: { label: 'ยืนยันสิทธิแล้ว', fileTag: 'ยืนยันสิทธิแล้ว' },
+                declined: { label: 'สละสิทธิ', fileTag: 'สละสิทธิ' },
+                pending: { label: 'รอดำเนินการ', fileTag: 'รอดำเนินการ' },
+                expired: { label: 'พ้นกำหนดเวลา', fileTag: 'พ้นกำหนดเวลา' },
+                active: { label: 'ทั้งหมด (ไม่รวมสละสิทธิ)', fileTag: 'ไม่รวมสละสิทธิ' },
+                all: { label: 'ทั้งหมดทุกรายการ', fileTag: 'ทั้งหมด' },
+                primary: { label: 'เฉพาะตัวจริง', fileTag: 'เฉพาะตัวจริง' },
+                waitlist: { label: 'เฉพาะสำรอง', fileTag: 'เฉพาะสำรอง' },
+                current_table: { label: 'ตามตัวกรองตารางด้านล่าง', fileTag: 'ตามตัวกรองตาราง' }
+            };
+            const scopeInfo = scopeLabels[exportScope] || scopeLabels.confirmed;
+
+            const sortedAll = [
+                ...membersData.filter(m => m.tier !== 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999)),
+                ...membersData.filter(m => m.tier === 'waitlist').sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999))
+            ];
+
+            let exportList = [];
+            if (exportScope === 'current_table') {
+                const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+                const tableFilter = document.getElementById('admin-tier-filter')?.value || 'confirmed';
+                exportList = sortedAll.filter(m => {
+                    const matchText = !q ||
+                        (m.fullName && m.fullName.toLowerCase().includes(q)) ||
+                        (m.memberId && m.memberId.toLowerCase().includes(q)) ||
+                        (m.affiliation && m.affiliation.toLowerCase().includes(q));
+                    if (!matchText) return false;
+                    if (tableFilter === 'all') return true;
+                    if (tableFilter === 'primary') return m.tier !== 'waitlist';
+                    if (tableFilter === 'waitlist') return m.tier === 'waitlist';
+                    if (tableFilter === 'hidden_public') return !!m.hiddenFromPublicRoster;
+                    return m.status === tableFilter;
+                });
+            } else if (exportScope === 'all') {
+                exportList = sortedAll;
+            } else if (exportScope === 'active') {
+                exportList = sortedAll.filter(m => m.status !== 'declined');
+            } else if (exportScope === 'primary') {
+                exportList = sortedAll.filter(m => m.tier !== 'waitlist');
+            } else if (exportScope === 'waitlist') {
+                exportList = sortedAll.filter(m => m.tier === 'waitlist');
+            } else {
+                exportList = sortedAll.filter(m => m.status === exportScope);
+            }
+
+            if (exportList.length === 0) {
+                showToast(`ไม่พบรายชื่อในกลุ่ม "${scopeInfo.label}" สำหรับส่งออก CSV`, "warning");
+                return;
+            }
+
             const preserveZeroCols = new Set([2, 7, 13, 16, 17, 20]);
 
             const formatEmergencyForReport = (raw) => {
@@ -7535,8 +7599,8 @@
                 ...rows.map(row => row.map((cell, colIdx) => preserveZeroCols.has(colIdx) ? formatCsvPreserveLeadingZeroCell(cell) : sanitizeCsvCell(cell)).join(","))
             ].join("\n");
 
-            triggerFileDownload(csvContent, `รายชื่อยืนยันสิทธิดูงานสหกรณ์_2570_${getTodayBEFilenameStamp()}.csv`, "text/csv;charset=utf-8;");
-            showToast(`ส่งออกไฟล์ CSV เรียบร้อยแล้ว (${exportList.length} ราย — เฉพาะผู้ยืนยันสิทธิเข้าร่วมโครงการ)`, "success");
+            triggerFileDownload(csvContent, `รายชื่อดูงานสหกรณ์_2570_${scopeInfo.fileTag}_${getTodayBEFilenameStamp()}.csv`, "text/csv;charset=utf-8;");
+            showToast(`ส่งออกไฟล์ CSV เรียบร้อยแล้ว (${exportList.length} ราย — ${scopeInfo.label})`, "success");
         };
 
         window.exportBackupJSON = function() {
