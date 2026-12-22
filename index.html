@@ -1162,8 +1162,8 @@
                             class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
                         <select id="list-status-filter" onchange="renderMemberTable()"
                             class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#1e3a8a] outline-none">
+                            <option value="confirmed" selected>ยืนยันสิทธิแล้ว</option>
                             <option value="all">แสดงทั้งหมด</option>
-                            <option value="confirmed">ยืนยันสิทธิแล้ว</option>
                             <option value="pending">รอดำเนินการ (ตัวจริง)</option>
                             <option value="waitlist">รายชื่อสำรอง</option>
                             <option value="declined">สละสิทธิ</option>
@@ -2011,10 +2011,10 @@
                             <input type="text" id="admin-search-input" oninput="renderAdminRosterTable()" placeholder="ค้นหาชื่อ, เลขสมาชิก, สังกัด..."
                                 class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#1e3a8a] outline-none">
                             <select id="admin-tier-filter" onchange="renderAdminRosterTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none">
+                                <option value="confirmed" selected>ยืนยันสิทธิแล้ว</option>
                                 <option value="all">ทุกกลุ่มและสถานะ</option>
                                 <option value="primary">เฉพาะตัวจริง</option>
                                 <option value="waitlist">เฉพาะสำรอง</option>
-                                <option value="confirmed">ยืนยันสิทธิแล้ว</option>
                                 <option value="pending">รอดำเนินการ</option>
                                 <option value="declined">สละสิทธิ</option>
                                 <option value="expired">พ้นกำหนดเวลา</option>
@@ -6120,7 +6120,13 @@
             if (printBtn) printBtn.classList.toggle('hidden', !canPrint);
 
             const queryStr = (document.getElementById('list-search-input')?.value || '').toLowerCase().trim();
-            const statusFilter = document.getElementById('list-status-filter')?.value || 'all';
+            const statusFilterEl = document.getElementById('list-status-filter');
+            if (statusFilterEl) {
+                statusFilterEl.classList.toggle('hidden', !useAdminFullView);
+            }
+            const statusFilter = useAdminFullView
+                ? (statusFilterEl?.value || 'confirmed')
+                : 'confirmed';
 
             const primaryList = membersData.filter(m => m.tier !== 'waitlist' && !m.hiddenFromPublicRoster).sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
             const waitlistList = membersData.filter(m => m.tier === 'waitlist' && !m.hiddenFromPublicRoster).sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
@@ -6650,7 +6656,7 @@
             }
 
             const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
-            const filter = document.getElementById('admin-tier-filter')?.value || 'all';
+            const filter = document.getElementById('admin-tier-filter')?.value || 'confirmed';
 
             const combined = [...primaryList, ...waitlistList].filter(m => {
                 const matchText = !q ||
@@ -7477,8 +7483,18 @@
 
             const matchLabel = (st) => st === 'mutual' ? 'ตรงกัน 2 ฝ่าย' : (st === 'one_way' ? 'รออีกฝ่าย' : (st === 'invalid' ? 'คู่สละสิทธิ/ไม่พร้อม' : '-'));
 
-            const exportList = membersData.filter(m => m.status !== 'declined');
-            const preserveZeroCols = new Set([2, 7, 13, 17, 20]);
+            const exportList = membersData.filter(m => m.status === 'confirmed');
+            const preserveZeroCols = new Set([2, 7, 13, 16, 17, 20]);
+
+            const formatEmergencyForReport = (raw) => {
+                const text = String(raw ?? '').trim();
+                if (!text) return '';
+                // Only normalize as phone if the cell is strictly digits/spaces/dashes (no Thai/English name text)
+                if (/^[\d\s\-()+]+$/.test(text)) {
+                    return normalizeThaiPhoneForReport(text);
+                }
+                return text;
+            };
 
             const rows = exportList.map(m => [
                 m.tier === 'waitlist' ? 'รายชื่อสำรอง' : 'ผู้มีสิทธิตัวจริง',
@@ -7497,7 +7513,7 @@
                 m.nationalId || '',
                 m.boardingPoint || '',
                 m.medicalInfo || '',
-                m.emergencyContact || '',
+                formatEmergencyForReport(m.emergencyContact),
                 m.seatPartnerMemberId || '',
                 m.seatPartnerName || '',
                 matchLabel(getPairingMatchStatus(m, 'seat')),
@@ -7520,7 +7536,7 @@
             ].join("\n");
 
             triggerFileDownload(csvContent, `รายชื่อยืนยันสิทธิดูงานสหกรณ์_2570_${getTodayBEFilenameStamp()}.csv`, "text/csv;charset=utf-8;");
-            showToast(`ส่งออกไฟล์ CSV เรียบร้อยแล้ว (${exportList.length} ราย — ไม่รวมผู้สละสิทธิ)`, "success");
+            showToast(`ส่งออกไฟล์ CSV เรียบร้อยแล้ว (${exportList.length} ราย — เฉพาะผู้ยืนยันสิทธิเข้าร่วมโครงการ)`, "success");
         };
 
         window.exportBackupJSON = function() {
