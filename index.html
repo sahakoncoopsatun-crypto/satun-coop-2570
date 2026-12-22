@@ -1681,44 +1681,37 @@
                     </div>
                 </div>
 
-                <!-- 1. Registration Period, Quota & Grace Period Control -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
+                <!-- 1. Registration Period (Per-Round), Quota & Grace Period Control -->
+                <div id="admin-round-schedule-section" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
                             <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
                                 <i class="fa-solid fa-clock text-emerald-600"></i>
-                                กำหนดระยะเวลาเปิด-ปิดการยืนยันสิทธิ โควตา และเวลาสำหรับสำรองที่ถูกเรียก
+                                กำหนดระยะเวลาเปิด-ปิดการยืนยันสิทธิ (แยกตามรอบรายชื่อ) โควตา และเวลาสำหรับสำรอง
                             </h3>
-                            <p class="text-xs text-slate-500">กำหนดรอบหลัก และระยะเวลารายบุคคล (ชั่วโมง) ที่อนุญาตให้ลำดับสำรองยืนยันสิทธิหลังจากได้รับอนุมัติเรียกสิทธิ</p>
+                            <p class="text-xs text-slate-500">กำหนดวัน-เวลาเปิดรับ, ข้อ ๓ กำหนดยืนยันสิทธิ และข้อ ๓ แจ้งยกเลิก แยกอิสระในแต่ละรอบรายชื่อได้ไม่เหมือนกัน</p>
                         </div>
-                        <span id="admin-window-badge" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800">
-                            สถานะ: เปิดรับยืนยันสิทธิ
-                        </span>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span id="admin-window-badge" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800">
+                                สถานะ: เปิดรับยืนยันสิทธิ
+                            </span>
+                            <button type="button" onclick="addNewRoundSchedule()" class="px-3 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-prompt font-semibold transition inline-flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> เพิ่มรอบรายชื่อ
+                            </button>
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-6 gap-4">
-                        <div class="lg:col-span-3">
-                            <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">วัน-เวลา เปิดรอบหลัก (พ.ศ.) :</label>
-                            <div class="grid grid-cols-12 gap-1.5">
-                                <select id="setting-reg-open-day" class="col-span-2 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-reg-open-month" class="col-span-4 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-reg-open-year" class="col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <input type="time" id="setting-reg-open-time" value="08:30" class="col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
-                            </div>
-                        </div>
-                        <div class="lg:col-span-3">
-                            <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">วัน-เวลา ปิดรอบหลัก (พ.ศ.) :</label>
-                            <div class="grid grid-cols-12 gap-1.5">
-                                <select id="setting-reg-close-day" class="col-span-2 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-reg-close-month" class="col-span-4 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-reg-close-year" class="col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <input type="time" id="setting-reg-close-time" value="16:30" class="col-span-3 px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
-                            </div>
-                        </div>
+                    <!-- Dynamic Per-Round Schedule Cards -->
+                    <div id="round-schedules-container" class="space-y-3">
+                        <!-- Populated dynamically by renderAdminRoundSchedulesEditor() -->
+                    </div>
+
+                    <!-- Global Mode, Quota & Save -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 pt-3 border-t border-slate-100">
                         <div class="lg:col-span-2">
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">โหมดการเปิด-ปิดระบบ :</label>
                             <select id="setting-reg-mode" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:border-emerald-600 outline-none">
-                                <option value="auto">อัตโนมัติตามวัน-เวลาที่กำหนด</option>
+                                <option value="auto">อัตโนมัติตามวัน-เวลาของแต่ละรอบ</option>
                                 <option value="force_open">เปิดรับยืนยันสิทธิทันที (Force Open)</option>
                                 <option value="force_closed">ปิดรับยืนยันสิทธิชั่วคราว (Force Close)</option>
                             </select>
@@ -1731,10 +1724,10 @@
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">เวลาสำรอง (ชม.) :</label>
                             <input type="number" id="setting-replacement-hours" min="1" max="720" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-emerald-600 outline-none">
                         </div>
-                        <div class="lg:col-span-2 flex items-end">
+                        <div class="sm:col-span-2 lg:col-span-2 flex items-end">
                             <button type="button" onclick="saveRegistrationWindow()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-2 shadow-sm">
                                 <i class="fa-solid fa-calendar-check"></i>
-                                <span>บันทึกเวลาและโควตา</span>
+                                <span>บันทึกเวลาทุกรอบและโควตา</span>
                             </button>
                         </div>
                     </div>
@@ -1986,9 +1979,13 @@
                                 <option value="primary">ผู้มีสิทธิตัวจริง</option>
                                 <option value="waitlist">รายชื่อสำรอง</option>
                             </select>
+                            <select id="admin-add-round" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:border-[#1e3a8a] outline-none font-prompt">
+                                <option value="1">รอบที่ 1</option>
+                                <option value="2">รอบที่ 2</option>
+                            </select>
                             <input type="text" id="admin-add-memberId" required placeholder="เลขสมาชิก (เช่น xxx)" class="lg:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#1e3a8a] outline-none">
-                            <input type="text" id="admin-add-fullName" required placeholder="คำนำหน้า ชื่อ - นามสกุล" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
-                            <input type="text" id="admin-add-nationalId" required maxlength="17" placeholder="เลข ปชช. 13 หลัก" class="lg:col-span-4 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-fullName" required placeholder="คำนำหน้า ชื่อ - นามสกุล" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm focus:border-[#1e3a8a] outline-none">
+                            <input type="text" id="admin-add-nationalId" required maxlength="17" placeholder="เลข ปชช. 13 หลัก" class="lg:col-span-3 px-3 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:border-[#1e3a8a] outline-none">
                             <div class="lg:col-span-4 grid grid-cols-3 gap-1.5">
                                 <select id="admin-add-birthDay" title="วันเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#1e3a8a]"></select>
                                 <select id="admin-add-birthMonth" title="เดือนเกิด (ไม่บังคับ)" class="px-2 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-[#1e3a8a]"></select>
@@ -2093,35 +2090,21 @@
                         <i class="fa-solid fa-sliders text-emerald-600"></i>
                         ตั้งค่าข้อความในบันทึกข้อตกลง ลายเซ็นเจ้าหน้าที่ และรหัสผ่านผู้ดูแลระบบ
                     </h3>
+                    <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200 space-y-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-xs font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-sky-600"></i>
+                                สรุปวัน-เวลา ข้อ ๓ ในบันทึกข้อตกลง (แยกตามรอบรายชื่ออัตโนมัติ)
+                            </span>
+                            <button type="button" onclick="document.getElementById('admin-round-schedule-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="px-2.5 py-1 rounded-lg bg-white hover:bg-sky-100 text-sky-800 border border-sky-300 text-[11px] font-prompt font-semibold transition">
+                                <i class="fa-solid fa-pen-to-square mr-1"></i>แก้ไขเวลาแต่ละรอบ
+                            </button>
+                        </div>
+                        <div id="doc-round-schedules-summary" class="space-y-1 text-xs text-slate-700">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                        <div>
-                            <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
-                                ข้อ ๓ กำหนดยืนยันสิทธิภายในวันที่และเวลา (พ.ศ.) :
-                            </label>
-                            <div class="grid grid-cols-12 gap-1.5">
-                                <select id="setting-confirm-deadline-day" class="col-span-2 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-confirm-deadline-month" class="col-span-4 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-confirm-deadline-year" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <input type="time" id="setting-confirm-deadline-time" value="16:30" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-1">
-                                <i class="fa-solid fa-clock text-emerald-600 mr-1"></i>เมื่อครบวัน-เวลานี้ ระบบจะปิดรับการยืนยันสิทธิรอบหลักอัตโนมัติ (ซิงค์กับเวลาปิดรอบหลัก)
-                            </p>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
-                                ข้อ ๓ แจ้งยกเลิกภายในวันที่และเวลา (พ.ศ.) :
-                            </label>
-                            <div class="grid grid-cols-12 gap-1.5">
-                                <select id="setting-cancel-deadline-day" class="col-span-2 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-cancel-deadline-month" class="col-span-4 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <select id="setting-cancel-deadline-year" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600"></select>
-                                <input type="time" id="setting-cancel-deadline-time" value="16:30" class="col-span-3 px-2 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-emerald-600">
-                            </div>
-                            <p class="text-[11px] text-slate-500 mt-1">
-                                <i class="fa-solid fa-lock text-rose-500 mr-1"></i>เมื่อครบวัน-เวลานี้ ระบบจะปิดรับการแจ้งยกเลิก/สละสิทธิและการดำเนินการทั้งหมดอัตโนมัติ
-                            </p>
-                        </div>
                         <div>
                             <label class="block text-xs font-prompt font-semibold text-slate-700 mb-1">
                                 ชื่อเจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด (ผู้ลงนามรับรอง) :
@@ -2131,7 +2114,7 @@
                         <div class="flex items-end">
                             <button type="button" onclick="saveProjectSettings()" class="w-full py-2.5 px-4 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-medium text-sm transition flex items-center justify-center gap-2">
                                 <i class="fa-solid fa-floppy-disk"></i>
-                                <span>บันทึกการตั้งค่าเอกสารและลายเซ็น</span>
+                                <span>บันทึกชื่อผู้ลงนามและลายเซ็นเจ้าหน้าที่</span>
                             </button>
                         </div>
 
@@ -2680,6 +2663,13 @@
                         </select>
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">รอบรายชื่อ (กำหนดระยะเวลาตามรอบ)</label>
+                        <select id="edit-member-round" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
+                            <option value="1">รอบที่ 1</option>
+                            <option value="2">รอบที่ 2</option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">สถานะการยืนยัน</label>
                         <select id="edit-member-status" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white">
                             <option value="pending">รอดำเนินการ</option>
@@ -2740,7 +2730,7 @@
                     </div>
                     <div class="sm:col-span-2">
                         <div class="flex items-center justify-between mb-1">
-                            <label class="block text-xs font-semibold text-slate-700">กำหนดเวลายืนยันสิทธิรายบุคคล (พ.ศ.) — เว้นว่างเพื่อใช้เวลารอบหลัก</label>
+                            <label class="block text-xs font-semibold text-slate-700">กำหนดเวลายืนยันสิทธิรายบุคคล (พ.ศ.) — เว้นว่างเพื่อใช้เวลาตามรอบรายชื่อของสมาชิก</label>
                             <button type="button" onclick="clearThaiDateTimePicker('edit-member-deadline')" class="text-[11px] text-rose-600 hover:underline font-prompt">ล้างเวลา</button>
                         </div>
                         <div class="grid grid-cols-12 gap-1.5">
@@ -3214,6 +3204,25 @@
 
         let membersData = [];
         let auditLogs = [];
+        const DEFAULT_ROUND_SCHEDULES = {
+            "1": {
+                label: "รอบที่ 1",
+                regOpenAt: "2026-12-10T08:30",
+                confirmDeadlineAt: "2026-12-20T16:30",
+                confirmDeadline: "20 ธันวาคม 2569 เวลา 16:30 น.",
+                cancelDeadlineAt: "2026-12-25T16:30",
+                cancelDeadline: "25 ธันวาคม 2569 เวลา 16:30 น."
+            },
+            "2": {
+                label: "รอบที่ 2",
+                regOpenAt: "2026-12-21T08:30",
+                confirmDeadlineAt: "2026-12-27T16:30",
+                confirmDeadline: "27 ธันวาคม 2569 เวลา 16:30 น.",
+                cancelDeadlineAt: "2026-12-30T16:30",
+                cancelDeadline: "30 ธันวาคม 2569 เวลา 16:30 น."
+            }
+        };
+
         let projectSettings = {
             confirmDeadline: "20 ธันวาคม 2569 เวลา 16:30 น.",
             confirmDeadlineAt: "2026-12-20T16:30",
@@ -3224,6 +3233,7 @@
             regOpenAt: "2026-12-10T08:30",
             regCloseAt: "2026-12-20T16:30",
             regMode: "auto", // 'auto' | 'force_open' | 'force_closed'
+            roundSchedules: JSON.parse(JSON.stringify(DEFAULT_ROUND_SCHEDULES)),
             primaryQuota: 68,
             replacementWindowHours: 48,
             adminMemberId: "03373",
@@ -3642,27 +3652,186 @@
             return `${yyyy}-${mm}-${dd}T${hhmm}`;
         }
 
-        function getEffectiveConfirmDeadlineAt() {
-            return projectSettings.confirmDeadlineAt
+        function getNormalizedRoundKey(memberOrRound) {
+            if (memberOrRound && typeof memberOrRound === 'object') {
+                const r = memberOrRound.round;
+                if (r !== undefined && r !== null && String(r).trim() !== '') {
+                    return String(r).trim();
+                }
+                return '1';
+            }
+            if (memberOrRound !== undefined && memberOrRound !== null && String(memberOrRound).trim() !== '') {
+                return String(memberOrRound).trim();
+            }
+            return '1';
+        }
+
+        function ensureRoundSchedules() {
+            const legacyOpen = projectSettings.regOpenAt || DEFAULT_ROUND_SCHEDULES["1"].regOpenAt;
+            const legacyConfirm = projectSettings.confirmDeadlineAt
+                || projectSettings.regCloseAt
+                || parseThaiTextDateTimeToIso(projectSettings.confirmDeadline, '16:30')
+                || DEFAULT_ROUND_SCHEDULES["1"].confirmDeadlineAt;
+            const legacyCancel = projectSettings.cancelDeadlineAt
+                || parseThaiTextDateTimeToIso(projectSettings.cancelDeadline, '16:30')
+                || DEFAULT_ROUND_SCHEDULES["1"].cancelDeadlineAt;
+
+            if (!projectSettings.roundSchedules || typeof projectSettings.roundSchedules !== 'object' || Object.keys(projectSettings.roundSchedules).length === 0) {
+                projectSettings.roundSchedules = {
+                    "1": {
+                        label: "รอบที่ 1",
+                        regOpenAt: legacyOpen,
+                        confirmDeadlineAt: legacyConfirm,
+                        confirmDeadline: formatThaiDateTime(legacyConfirm),
+                        cancelDeadlineAt: legacyCancel,
+                        cancelDeadline: formatThaiDateTime(legacyCancel)
+                    },
+                    "2": {
+                        ...DEFAULT_ROUND_SCHEDULES["2"]
+                    }
+                };
+            }
+
+            const schedules = projectSettings.roundSchedules;
+            if (!schedules["1"]) {
+                schedules["1"] = {
+                    label: "รอบที่ 1",
+                    regOpenAt: legacyOpen,
+                    confirmDeadlineAt: legacyConfirm,
+                    confirmDeadline: formatThaiDateTime(legacyConfirm),
+                    cancelDeadlineAt: legacyCancel,
+                    cancelDeadline: formatThaiDateTime(legacyCancel)
+                };
+            }
+            if (!schedules["2"]) {
+                schedules["2"] = { ...DEFAULT_ROUND_SCHEDULES["2"] };
+            }
+
+            // Ensure any round referenced by existing members has a schedule entry
+            if (Array.isArray(membersData)) {
+                membersData.forEach(m => {
+                    const rk = getNormalizedRoundKey(m);
+                    if (!schedules[rk]) {
+                        const fallback = schedules["1"];
+                        schedules[rk] = {
+                            label: `รอบที่ ${rk}`,
+                            regOpenAt: fallback.regOpenAt,
+                            confirmDeadlineAt: fallback.confirmDeadlineAt,
+                            confirmDeadline: fallback.confirmDeadline,
+                            cancelDeadlineAt: fallback.cancelDeadlineAt,
+                            cancelDeadline: fallback.cancelDeadline
+                        };
+                    }
+                });
+            }
+
+            // Normalize every entry's text fields
+            Object.keys(schedules).forEach(rk => {
+                const s = schedules[rk] || {};
+                const openIso = s.regOpenAt || legacyOpen;
+                const confirmIso = s.confirmDeadlineAt || s.regCloseAt || parseThaiTextDateTimeToIso(s.confirmDeadline, '16:30') || legacyConfirm;
+                const cancelIso = s.cancelDeadlineAt || parseThaiTextDateTimeToIso(s.cancelDeadline, '16:30') || legacyCancel;
+                schedules[rk] = {
+                    label: s.label || `รอบที่ ${rk}`,
+                    regOpenAt: openIso,
+                    confirmDeadlineAt: confirmIso,
+                    confirmDeadline: confirmIso ? formatThaiDateTime(confirmIso) : (s.confirmDeadline || ''),
+                    cancelDeadlineAt: cancelIso,
+                    cancelDeadline: cancelIso ? formatThaiDateTime(cancelIso) : (s.cancelDeadline || '')
+                };
+            });
+
+            return schedules;
+        }
+
+        function getAllRoundKeys() {
+            const schedules = ensureRoundSchedules();
+            const keys = new Set(Object.keys(schedules));
+            keys.add('1');
+            keys.add('2');
+            if (Array.isArray(membersData)) {
+                membersData.forEach(m => {
+                    if (m && m.round !== undefined && m.round !== null && String(m.round).trim() !== '') {
+                        keys.add(String(m.round).trim());
+                    }
+                });
+            }
+            return Array.from(keys).sort((a, b) => {
+                const na = Number(a);
+                const nb = Number(b);
+                if (!isNaN(na) && !isNaN(nb)) return na - nb;
+                return a.localeCompare(b);
+            });
+        }
+
+        function getRoundSchedule(memberOrRound) {
+            const schedules = ensureRoundSchedules();
+            const rk = getNormalizedRoundKey(memberOrRound);
+            const sched = schedules[rk] || schedules["1"];
+            return { roundKey: rk, ...sched };
+        }
+
+        function getEffectiveOpenAt(memberOrRound) {
+            const sched = getRoundSchedule(memberOrRound);
+            return sched.regOpenAt || projectSettings.regOpenAt || '';
+        }
+
+        function getEffectiveConfirmDeadlineAt(memberOrRound) {
+            const sched = getRoundSchedule(memberOrRound);
+            return sched.confirmDeadlineAt
+                || projectSettings.confirmDeadlineAt
                 || projectSettings.regCloseAt
                 || parseThaiTextDateTimeToIso(projectSettings.confirmDeadline, '16:30')
                 || '';
         }
 
-        function getEffectiveCancelDeadlineAt() {
-            return projectSettings.cancelDeadlineAt
+        function getEffectiveCancelDeadlineAt(memberOrRound) {
+            const sched = getRoundSchedule(memberOrRound);
+            return sched.cancelDeadlineAt
+                || projectSettings.cancelDeadlineAt
                 || parseThaiTextDateTimeToIso(projectSettings.cancelDeadline, '16:30')
                 || '';
         }
 
-        function isCancelDeadlinePassed() {
+        function getMemberClause3Deadlines(member) {
+            const sched = getRoundSchedule(member);
+            const confirmIso = (member && member.individualDeadlineAt)
+                ? member.individualDeadlineAt
+                : getEffectiveConfirmDeadlineAt(member);
+            const cancelIso = getEffectiveCancelDeadlineAt(member);
+            const confirmText = confirmIso ? formatThaiDateTime(confirmIso) : (sched.confirmDeadline || projectSettings.confirmDeadline || '-');
+            const cancelText = cancelIso ? formatThaiDateTime(cancelIso) : (sched.cancelDeadline || projectSettings.cancelDeadline || '-');
+            return {
+                roundKey: sched.roundKey,
+                confirmIso,
+                cancelIso,
+                confirmText,
+                cancelText
+            };
+        }
+
+        function isCancelDeadlinePassed(member = null) {
             if (projectSettings.regMode === 'force_closed') return true;
             if (projectSettings.regMode === 'force_open') return false;
-            const cancelIso = getEffectiveCancelDeadlineAt();
-            if (!cancelIso) return false;
-            const cancelDate = new Date(cancelIso);
-            if (isNaN(cancelDate)) return false;
-            return new Date() > cancelDate;
+            const now = new Date();
+            if (member) {
+                const cancelIso = getEffectiveCancelDeadlineAt(member);
+                if (!cancelIso) return false;
+                const cancelDate = new Date(cancelIso);
+                if (isNaN(cancelDate)) return false;
+                return now > cancelDate;
+            }
+            const roundKeys = getAllRoundKeys();
+            let hasValid = false;
+            for (const rk of roundKeys) {
+                const cancelIso = getEffectiveCancelDeadlineAt(rk);
+                if (!cancelIso) continue;
+                const cancelDate = new Date(cancelIso);
+                if (isNaN(cancelDate)) continue;
+                hasValid = true;
+                if (now <= cancelDate) return false;
+            }
+            return hasValid;
         }
 
         function setThaiBirthDatePickerValue(prefix, isoDate) {
@@ -3805,6 +3974,7 @@
                 }
                 if (rawSettings) {
                     projectSettings = { ...projectSettings, ...JSON.parse(rawSettings) };
+                    ensureRoundSchedules();
                 }
                 if (rawLogs) {
                     auditLogs = JSON.parse(rawLogs);
@@ -4414,7 +4584,7 @@
                 const d = new Date(member.individualDeadlineAt);
                 if (!isNaN(d)) return d;
             }
-            const confirmIso = getEffectiveConfirmDeadlineAt();
+            const confirmIso = getEffectiveConfirmDeadlineAt(member);
             if (confirmIso) {
                 const d = new Date(confirmIso);
                 if (!isNaN(d)) return d;
@@ -4450,10 +4620,11 @@
             }
 
             const now = new Date();
-            const cancelIso = getEffectiveCancelDeadlineAt();
+            const roundKey = getNormalizedRoundKey(member);
+            const cancelIso = getEffectiveCancelDeadlineAt(member);
             const cancelDate = cancelIso ? new Date(cancelIso) : null;
             if (cancelDate && !isNaN(cancelDate) && now > cancelDate) {
-                return { allowed: false, reason: `ครบกำหนดแจ้งยกเลิกเมื่อวันที่ ${formatThaiDateTime(cancelDate)} ระบบปิดรับการดำเนินการทั้งหมดโดยอัตโนมัติแล้ว` };
+                return { allowed: false, reason: `ครบกำหนดแจ้งยกเลิกรอบที่ ${roundKey} เมื่อวันที่ ${formatThaiDateTime(cancelDate)} ระบบปิดรับการดำเนินการทั้งหมดโดยอัตโนมัติแล้ว` };
             }
 
             // If member has an individual replacement deadline, check against it
@@ -4467,26 +4638,49 @@
                 }
             }
 
-            // Otherwise check global window (synced with ข้อ ๓ กำหนดยืนยันสิทธิ)
-            const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
-            const closeIso = getEffectiveConfirmDeadlineAt();
+            // Otherwise check member's round window (synced with ข้อ ๓ กำหนดยืนยันสิทธิของรอบนั้น)
+            const openIso = getEffectiveOpenAt(member);
+            const openDate = openIso ? new Date(openIso) : null;
+            const closeIso = getEffectiveConfirmDeadlineAt(member);
             const closeDate = closeIso ? new Date(closeIso) : null;
             if (openDate && !isNaN(openDate) && now < openDate) {
-                return { allowed: false, reason: `ยังไม่ถึงกำหนดเปิดระบบ (${formatThaiDateTime(openDate)})` };
+                return { allowed: false, reason: `ยังไม่ถึงกำหนดเปิดระบบรอบที่ ${roundKey} (${formatThaiDateTime(openDate)})` };
             }
             if (closeDate && !isNaN(closeDate) && now > closeDate) {
-                return { allowed: false, reason: `ครบกำหนดยืนยันสิทธิรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)} ระบบปิดรับอัตโนมัติแล้ว` };
+                return { allowed: false, reason: `ครบกำหนดยืนยันสิทธิรอบที่ ${roundKey} เมื่อวันที่ ${formatThaiDateTime(closeDate)} ระบบปิดรับอัตโนมัติแล้ว` };
             }
             return { allowed: true, reason: '' };
         }
 
+        function evaluateRoundWindowState(roundKey, now = new Date()) {
+            const sched = getRoundSchedule(roundKey);
+            const openDate = sched.regOpenAt ? new Date(sched.regOpenAt) : null;
+            const closeDate = sched.confirmDeadlineAt ? new Date(sched.confirmDeadlineAt) : null;
+            const cancelDate = sched.cancelDeadlineAt ? new Date(sched.cancelDeadlineAt) : null;
+
+            if (projectSettings.regMode === 'force_closed') {
+                return { roundKey, sched, openDate, closeDate, cancelDate, state: 'force_closed', isOpen: false };
+            }
+            if (projectSettings.regMode === 'force_open') {
+                return { roundKey, sched, openDate, closeDate, cancelDate, state: 'force_open', isOpen: true };
+            }
+            if (openDate && !isNaN(openDate) && now < openDate) {
+                return { roundKey, sched, openDate, closeDate, cancelDate, state: 'not_open_yet', isOpen: false };
+            }
+            if (cancelDate && !isNaN(cancelDate) && now > cancelDate) {
+                return { roundKey, sched, openDate, closeDate, cancelDate, state: 'cancel_closed', isOpen: false };
+            }
+            if (closeDate && !isNaN(closeDate) && now > closeDate) {
+                return { roundKey, sched, openDate, closeDate, cancelDate, state: 'confirm_closed', isOpen: false };
+            }
+            return { roundKey, sched, openDate, closeDate, cancelDate, state: 'open', isOpen: true };
+        }
+
         function evaluateRegistrationWindow() {
             const now = new Date();
-            const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
-            const closeIso = getEffectiveConfirmDeadlineAt();
-            const closeDate = closeIso ? new Date(closeIso) : null;
-            const cancelIso = getEffectiveCancelDeadlineAt();
-            const cancelDate = cancelIso ? new Date(cancelIso) : null;
+            const roundKeys = getAllRoundKeys();
+            const roundStates = roundKeys.map(rk => evaluateRoundWindowState(rk, now));
+            const openRounds = roundStates.filter(r => r.isOpen);
 
             let isOpen = true;
             let statusLabel = "ระบบเปิดให้ยืนยันสิทธิเข้าร่วมโครงการ";
@@ -4499,20 +4693,27 @@
             } else if (projectSettings.regMode === 'force_open') {
                 isOpen = true;
                 statusLabel = "เปิดรับการยืนยันสิทธิ (เปิดระบบโดยเจ้าหน้าที่)";
+            } else if (openRounds.length > 0) {
+                isOpen = true;
+                const openLabels = openRounds.map(r => `รอบที่ ${r.roundKey}`).join(', ');
+                statusLabel = roundKeys.length > 1
+                    ? `ระบบเปิดให้ยืนยันสิทธิ (${openLabels})`
+                    : "ระบบเปิดให้ยืนยันสิทธิเข้าร่วมโครงการ";
             } else {
-                if (openDate && !isNaN(openDate) && now < openDate) {
-                    isOpen = false;
-                    statusLabel = "ยังไม่ถึงกำหนดเปิดให้ยืนยันสิทธิ";
-                    closedReason = `ระบบจะเปิดให้ยืนยันสิทธิในวันที่ ${formatThaiDateTime(openDate)}`;
-                } else if (cancelDate && !isNaN(cancelDate) && now > cancelDate) {
-                    isOpen = false;
-                    statusLabel = "ปิดระบบอัตโนมัติแล้ว (ครบกำหนดแจ้งยกเลิก)";
-                    closedReason = `ครบกำหนดแจ้งยกเลิกเมื่อวันที่ ${formatThaiDateTime(cancelDate)} ระบบปิดรับการยืนยันสิทธิและแจ้งยกเลิกทั้งหมดโดยอัตโนมัติ`;
-                } else if (closeDate && !isNaN(closeDate) && now > closeDate) {
-                    isOpen = false;
+                isOpen = false;
+                const upcoming = roundStates
+                    .filter(r => r.state === 'not_open_yet' && r.openDate && !isNaN(r.openDate))
+                    .sort((a, b) => a.openDate - b.openDate);
+                if (upcoming.length > 0) {
+                    const nextR = upcoming[0];
+                    statusLabel = `ยังไม่ถึงกำหนดเปิดให้ยืนยันสิทธิ (รอบที่ ${nextR.roundKey})`;
+                    closedReason = `รอบที่ ${nextR.roundKey} จะเปิดให้ยืนยันสิทธิในวันที่ ${formatThaiDateTime(nextR.openDate)}`;
+                } else if (roundStates.every(r => r.state === 'cancel_closed')) {
+                    statusLabel = "ปิดระบบอัตโนมัติแล้ว (ครบกำหนดแจ้งยกเลิกทุกรอบ)";
+                    closedReason = "ครบกำหนดแจ้งยกเลิกทุกรอบรายชื่อแล้ว ระบบปิดรับการยืนยันสิทธิและแจ้งยกเลิกทั้งหมดโดยอัตโนมัติ";
+                } else {
                     statusLabel = "ปิดรับการยืนยันสิทธิรอบหลักอัตโนมัติแล้ว";
-                    const cancelHint = (cancelDate && !isNaN(cancelDate)) ? ` • กำหนดแจ้งยกเลิกภายใน ${formatThaiDateTime(cancelDate)}` : '';
-                    closedReason = `ครบกำหนดยืนยันสิทธิรอบหลักเมื่อวันที่ ${formatThaiDateTime(closeDate)} (สำรองที่ได้รับแจ้งเรียกสิทธิและยังมีเวลารายบุคคลเหลืออยู่ยังสามารถยืนยันตัวตนด้านล่างได้${cancelHint})`;
+                    closedReason = "ครบกำหนดยืนยันสิทธิของรอบรายชื่อแล้ว (สำรองที่ได้รับแจ้งเรียกสิทธิและยังมีเวลารายบุคคลเหลืออยู่ยังสามารถยืนยันตัวตนด้านล่างได้)";
                 }
             }
 
@@ -4523,9 +4724,13 @@
             const closedAlert = document.getElementById('reg-closed-alert');
             const adminBadge = document.getElementById('admin-window-badge');
 
-            if (openDate && closeDate && !isNaN(openDate) && !isNaN(closeDate)) {
-                const cancelPart = (cancelDate && !isNaN(cancelDate)) ? ` • แจ้งยกเลิกภายใน ${formatThaiDateTime(cancelDate)}` : '';
-                periodText.textContent = `ยืนยันสิทธิ: ${formatThaiDateTime(openDate)} ถึง ${formatThaiDateTime(closeDate)}${cancelPart}`;
+            if (periodText) {
+                const summaryParts = roundStates.map(r => {
+                    const openStr = (r.openDate && !isNaN(r.openDate)) ? formatThaiDateTime(r.openDate) : '-';
+                    const closeStr = (r.closeDate && !isNaN(r.closeDate)) ? formatThaiDateTime(r.closeDate) : '-';
+                    return `รอบที่ ${r.roundKey}: ${openStr} – ${closeStr}`;
+                });
+                periodText.textContent = summaryParts.join('  |  ');
             }
 
             if (isOpen) {
@@ -4535,7 +4740,9 @@
                 closedAlert.classList.add('hidden');
                 if (adminBadge) {
                     adminBadge.className = "px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800";
-                    adminBadge.textContent = "สถานะรอบหลัก: เปิดรับยืนยันสิทธิ";
+                    adminBadge.textContent = projectSettings.regMode === 'force_open'
+                        ? "สถานะ: เปิดรับยืนยันสิทธิ (Force Open)"
+                        : `สถานะ: เปิดรับยืนยันสิทธิ (${openRounds.map(r => 'รอบ ' + r.roundKey).join(', ')})`;
                 }
             } else {
                 banner.className = "bg-rose-50 border-b border-rose-200 text-rose-900 no-print";
@@ -4545,7 +4752,7 @@
                 document.getElementById('reg-closed-reason').textContent = closedReason;
                 if (adminBadge) {
                     adminBadge.className = "px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-rose-100 text-rose-800";
-                    adminBadge.textContent = "สถานะรอบหลัก: ปิดรับยืนยันสิทธิ";
+                    adminBadge.textContent = "สถานะ: ปิดรับยืนยันสิทธิ";
                 }
             }
 
@@ -4921,8 +5128,8 @@
                 showActionResultPopup({ type: 'error', title: 'ไม่สามารถบันทึกข้อมูลได้', message: msg });
                 return;
             }
-            if (isCancelDeadlinePassed()) {
-                const msg = "พ้นกำหนดวัน-เวลาปิดระบบแล้ว ไม่สามารถแก้ไขข้อมูลได้";
+            if (isCancelDeadlinePassed(member)) {
+                const msg = "พ้นกำหนดวัน-เวลาปิดระบบของรอบรายชื่อท่านแล้ว ไม่สามารถแก้ไขข้อมูลได้";
                 showToast(msg, "error");
                 showActionResultPopup({ type: 'error', title: 'ไม่สามารถบันทึกข้อมูลได้', message: msg });
                 return;
@@ -5134,7 +5341,7 @@
             } else {
                 formWrapper.classList.add('hidden');
                 if (managePairingCard) {
-                    if (member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed()) {
+                    if (member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed(member)) {
                         managePairingCard.classList.remove('hidden');
                         populateManagePairingCard(member);
                     } else {
@@ -5181,6 +5388,13 @@
             document.getElementById('field-pairingNote').value = m.pairingNote || '';
             lookupPartnerInForm('seat');
             lookupPartnerInForm('room');
+
+            // Sync Clause 3 terms in the form to this member's round schedule
+            const clause3 = getMemberClause3Deadlines(m);
+            const formConfirmDateEl = document.getElementById('form-rule-confirm-date');
+            const formCancelDateEl = document.getElementById('form-rule-cancel-date');
+            if (formConfirmDateEl) formConfirmDateEl.textContent = clause3.confirmText;
+            if (formCancelDateEl) formCancelDateEl.textContent = clause3.cancelText;
 
             // Always require explicit fresh consent checkbox tick
             document.getElementById('field-agreeTerms').checked = false;
@@ -5929,11 +6143,14 @@
                 }
 
                 const deadline = getMemberEffectiveDeadline(m);
+                const roundKey = getNormalizedRoundKey(m);
                 const deadlineText = m.tier === 'waitlist'
                     ? '<span class="text-xs text-slate-400">รอเรียกคิว</span>'
                     : (m.individualDeadlineAt
                         ? `<span class="text-xs ${isMemberOverdue(m) ? 'text-rose-600 font-semibold' : 'text-sky-700 font-medium'}">${escapeHtml(formatThaiDateTime(deadline))}</span>`
-                        : `<span class="text-xs text-slate-500">ตามรอบหลัก</span>`);
+                        : (deadline
+                            ? `<span class="text-xs ${isMemberOverdue(m) ? 'text-rose-600 font-semibold' : 'text-slate-600'}">รอบ ${escapeHtml(roundKey)}: ${escapeHtml(formatThaiDateTime(deadline))}</span>`
+                            : `<span class="text-xs text-slate-500">ตามรอบที่ ${escapeHtml(roundKey)}</span>`));
 
                 const displayMemberId = (useAdminFullView || verifiedMemberSessionId === m.id)
                     ? escapeHtml(m.memberId)
@@ -6440,9 +6657,10 @@
 
             tbody.innerHTML = combined.map((m) => {
                 const isWaitlist = m.tier === 'waitlist';
+                const roundBadge = `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200">รอบ ${escapeHtml(getNormalizedRoundKey(m))}</span>`;
                 const groupBadge = isWaitlist
-                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-semibold bg-amber-100 text-amber-800">สำรอง #${escapeHtml(m.queueOrder)}</span>`
-                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-semibold bg-sky-100 text-sky-800">ตัวจริง #${escapeHtml(m.queueOrder)}</span>`;
+                    ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-semibold bg-amber-100 text-amber-800">สำรอง #${escapeHtml(m.queueOrder)}</span>${roundBadge}`
+                    : `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-semibold bg-sky-100 text-sky-800">ตัวจริง #${escapeHtml(m.queueOrder)}</span>${roundBadge}`;
 
                 let statusHtml = `<span class="text-amber-600 text-xs font-semibold">รอดำเนินการ</span>`;
                 if (m.status === 'confirmed') statusHtml = `<span class="text-emerald-600 text-xs font-bold">ยืนยันสิทธิแล้ว</span>`;
@@ -6569,6 +6787,7 @@
             if (!isAdminAuthenticated) return;
 
             const tier = document.getElementById('admin-add-tier').value;
+            const roundVal = parseInt(document.getElementById('admin-add-round')?.value || '1', 10) || 1;
             const memberId = document.getElementById('admin-add-memberId').value.trim();
             const fullName = document.getElementById('admin-add-fullName').value.trim();
             const nationalIdRaw = document.getElementById('admin-add-nationalId').value.trim();
@@ -6595,6 +6814,7 @@
 
             const payload = {
                 id: newId,
+                round: roundVal,
                 tier,
                 queueOrder: maxOrder + 1,
                 memberId,
@@ -6884,6 +7104,7 @@
 
             document.getElementById('edit-member-docId').value = m.id;
             document.getElementById('edit-member-tier').value = m.tier || 'primary';
+            syncRoundSelectOptions('edit-member-round', getNormalizedRoundKey(m));
             document.getElementById('edit-member-status').value = m.status || 'pending';
             document.getElementById('edit-member-memberId').value = m.memberId || '';
             document.getElementById('edit-member-fullName').value = m.fullName || '';
@@ -6972,6 +7193,7 @@
             const updated = {
                 ...existing,
                 ...signMetaPatch,
+                round: parseInt(document.getElementById('edit-member-round')?.value || existing.round || '1', 10) || 1,
                 tier: document.getElementById('edit-member-tier').value,
                 status: document.getElementById('edit-member-status').value,
                 memberId: newMemberId,
@@ -7298,7 +7520,10 @@
                     "ยืนยันการกู้คืนข้อมูลจากไฟล์ JSON",
                     `ต้องการนำเข้าข้อมูลสมาชิก ${parsed.members.length} รายจากไฟล์สำรองใช่หรือไม่? (จะทับข้อมูลเดิมในโหมดออฟไลน์ หรืออัปเดตขึ้น Cloud)`,
                     async () => {
-                        if (parsed.settings) projectSettings = { ...projectSettings, ...parsed.settings };
+                        if (parsed.settings) {
+                            projectSettings = { ...projectSettings, ...parsed.settings };
+                            ensureRoundSchedules();
+                        }
                         if (Array.isArray(parsed.auditLogs)) auditLogs = parsed.auditLogs;
 
                         if (isCloudMode && db && currentUser) {
@@ -7347,10 +7572,9 @@
             document.body.classList.remove('print-mode-roster', 'print-mode-batch-agreement');
             activeModalMember = m;
 
-            const confirmIso = getEffectiveConfirmDeadlineAt();
-            const cancelIso = getEffectiveCancelDeadlineAt();
-            document.getElementById('doc-rule-confirm').textContent = confirmIso ? formatThaiDateTime(confirmIso) : (projectSettings.confirmDeadline || '-');
-            document.getElementById('doc-rule-cancel').textContent = cancelIso ? formatThaiDateTime(cancelIso) : (projectSettings.cancelDeadline || '-');
+            const clause3 = getMemberClause3Deadlines(m);
+            document.getElementById('doc-rule-confirm').textContent = clause3.confirmText;
+            document.getElementById('doc-rule-cancel').textContent = clause3.cancelText;
 
             document.getElementById('doc-fullName').textContent = m.fullName || '';
             document.getElementById('doc-age').textContent = m.age || '';
@@ -8045,22 +8269,21 @@
                 return;
             }
 
-            const confirmIso = getEffectiveConfirmDeadlineAt();
-            const cancelIso = getEffectiveCancelDeadlineAt();
-            const confirmDeadlineText = confirmIso ? formatThaiDateTime(confirmIso) : (projectSettings.confirmDeadline || '-');
-            const cancelDeadlineText = cancelIso ? formatThaiDateTime(cancelIso) : (projectSettings.cancelDeadline || '-');
             const logoSrc = (typeof COOP_LOGO_DATA_URL !== 'undefined' && COOP_LOGO_DATA_URL && COOP_LOGO_DATA_URL.startsWith('data:image/'))
                 ? COOP_LOGO_DATA_URL
                 : './logo-coop.png';
 
-            area.innerHTML = targets.map((m, idx) => buildAgreementPagesHtml(m, {
-                includePage1,
-                includePage2,
-                isLastMember: idx === targets.length - 1,
-                confirmDeadlineText,
-                cancelDeadlineText,
-                logoSrc
-            })).join('');
+            area.innerHTML = targets.map((m, idx) => {
+                const clause3 = getMemberClause3Deadlines(m);
+                return buildAgreementPagesHtml(m, {
+                    includePage1,
+                    includePage2,
+                    isLastMember: idx === targets.length - 1,
+                    confirmDeadlineText: clause3.confirmText,
+                    cancelDeadlineText: clause3.cancelText,
+                    logoSrc
+                });
+            }).join('');
         };
 
         window.printBatchAgreements = function() {
@@ -8126,29 +8349,214 @@
             }
         }
 
+        function syncRoundSelectOptions(selectId, selectedValue = null) {
+            const el = document.getElementById(selectId);
+            if (!el) return;
+            const prev = selectedValue !== null ? String(selectedValue) : (el.value || '1');
+            const roundKeys = getAllRoundKeys();
+            el.innerHTML = roundKeys.map(rk => `<option value="${escapeHtml(rk)}">รอบที่ ${escapeHtml(rk)}</option>`).join('');
+            el.value = roundKeys.includes(prev) ? prev : (roundKeys[0] || '1');
+        }
+
+        function renderAdminRoundSchedulesEditor() {
+            const container = document.getElementById('round-schedules-container');
+            const summaryEl = document.getElementById('doc-round-schedules-summary');
+            const schedules = ensureRoundSchedules();
+            const roundKeys = getAllRoundKeys();
+            const now = new Date();
+
+            if (container) {
+                container.innerHTML = roundKeys.map(rk => {
+                    const st = evaluateRoundWindowState(rk, now);
+                    const memberCount = membersData.filter(m => getNormalizedRoundKey(m) === rk).length;
+                    let pillCls = 'bg-emerald-100 text-emerald-800';
+                    let pillText = 'เปิดรับอยู่';
+                    if (st.state === 'force_closed') { pillCls = 'bg-rose-100 text-rose-800'; pillText = 'ปิดชั่วคราว'; }
+                    else if (st.state === 'force_open') { pillCls = 'bg-emerald-100 text-emerald-800'; pillText = 'เปิด (Force Open)'; }
+                    else if (st.state === 'not_open_yet') { pillCls = 'bg-amber-100 text-amber-800'; pillText = 'ยังไม่ถึงเวลาเปิด'; }
+                    else if (st.state === 'cancel_closed') { pillCls = 'bg-slate-200 text-slate-700'; pillText = 'ปิดรับทั้งหมดแล้ว'; }
+                    else if (st.state === 'confirm_closed') { pillCls = 'bg-rose-100 text-rose-800'; pillText = 'ปิดรับยืนยันแล้ว'; }
+
+                    const canDelete = Number(rk) > 2;
+                    return `
+                        <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200 space-y-3" data-round-card="${escapeHtml(rk)}">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2.5 py-1 rounded-lg bg-[#1e3a8a] text-white font-prompt font-bold text-xs">รอบที่ ${escapeHtml(rk)}</span>
+                                    <span class="text-xs font-prompt text-slate-600">สมาชิกในรอบนี้: <strong>${memberCount}</strong> ราย</span>
+                                    <span class="px-2 py-0.5 rounded-full text-[11px] font-prompt font-semibold ${pillCls}">${pillText}</span>
+                                </div>
+                                ${canDelete ? `
+                                    <button type="button" onclick="removeRoundSchedule('${escapeHtml(rk)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-prompt transition">
+                                        <i class="fa-solid fa-trash-can mr-1"></i>ลบรอบนี้
+                                    </button>
+                                ` : ''}
+                            </div>
+                            <div class="grid grid-cols-1 xl:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-prompt font-semibold text-slate-700 mb-1">
+                                        <i class="fa-regular fa-calendar-check text-emerald-600 mr-1"></i>วัน-เวลา เปิดรับยืนยันสิทธิ (พ.ศ.) :
+                                    </label>
+                                    <div class="grid grid-cols-12 gap-1">
+                                        <select id="setting-round-${escapeHtml(rk)}-open-day" class="col-span-2 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-open-month" class="col-span-4 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-open-year" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <input type="time" id="setting-round-${escapeHtml(rk)}-open-time" value="08:30" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-prompt font-semibold text-slate-700 mb-1">
+                                        <i class="fa-solid fa-clock text-sky-600 mr-1"></i>ข้อ ๓ กำหนดยืนยันสิทธิภายในวันที่ (ปิดรอบ) :
+                                    </label>
+                                    <div class="grid grid-cols-12 gap-1">
+                                        <select id="setting-round-${escapeHtml(rk)}-confirm-day" class="col-span-2 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-confirm-month" class="col-span-4 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-confirm-year" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <input type="time" id="setting-round-${escapeHtml(rk)}-confirm-time" value="16:30" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-prompt font-semibold text-slate-700 mb-1">
+                                        <i class="fa-solid fa-lock text-rose-500 mr-1"></i>ข้อ ๓ แจ้งยกเลิกภายในวันที่และเวลา (พ.ศ.) :
+                                    </label>
+                                    <div class="grid grid-cols-12 gap-1">
+                                        <select id="setting-round-${escapeHtml(rk)}-cancel-day" class="col-span-2 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-cancel-month" class="col-span-4 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <select id="setting-round-${escapeHtml(rk)}-cancel-year" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600"></select>
+                                        <input type="time" id="setting-round-${escapeHtml(rk)}-cancel-time" value="16:30" class="col-span-3 px-1.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-emerald-600">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                roundKeys.forEach(rk => {
+                    const s = schedules[rk];
+                    populateEventDateTimeDropdowns(`setting-round-${rk}-open`);
+                    populateEventDateTimeDropdowns(`setting-round-${rk}-confirm`);
+                    populateEventDateTimeDropdowns(`setting-round-${rk}-cancel`);
+                    setThaiDateTimePickerValue(`setting-round-${rk}-open`, s.regOpenAt || '');
+                    setThaiDateTimePickerValue(`setting-round-${rk}-confirm`, s.confirmDeadlineAt || '');
+                    setThaiDateTimePickerValue(`setting-round-${rk}-cancel`, s.cancelDeadlineAt || '');
+                });
+            }
+
+            if (summaryEl) {
+                summaryEl.innerHTML = roundKeys.map(rk => {
+                    const s = schedules[rk];
+                    const confirmText = s.confirmDeadlineAt ? formatThaiDateTime(s.confirmDeadlineAt) : (s.confirmDeadline || '-');
+                    const cancelText = s.cancelDeadlineAt ? formatThaiDateTime(s.cancelDeadlineAt) : (s.cancelDeadline || '-');
+                    return `
+                        <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 py-1 border-b border-sky-100 last:border-b-0">
+                            <span class="px-2 py-0.5 rounded bg-[#1e3a8a] text-white font-prompt font-semibold text-[11px]">รอบที่ ${escapeHtml(rk)}</span>
+                            <span>ยืนยันสิทธิภายใน: <strong class="text-[#1e3a8a]">${escapeHtml(confirmText)}</strong></span>
+                            <span class="text-slate-400">•</span>
+                            <span>แจ้งยกเลิกภายใน: <strong class="text-rose-700">${escapeHtml(cancelText)}</strong></span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            syncRoundSelectOptions('admin-add-round');
+            syncRoundSelectOptions('edit-member-round');
+        }
+
+        window.addNewRoundSchedule = function() {
+            if (!isAdminAuthenticated) return;
+            const schedules = ensureRoundSchedules();
+            const keys = getAllRoundKeys();
+            const maxNum = keys.reduce((mx, k) => Math.max(mx, parseInt(k, 10) || 0), 2);
+            const nextKey = String(maxNum + 1);
+            const prevSched = schedules[String(maxNum)] || schedules["1"];
+
+            const addDaysIso = (iso, days) => {
+                const d = iso ? new Date(iso) : new Date();
+                if (isNaN(d)) return iso || '';
+                d.setDate(d.getDate() + days);
+                return toLocalDatetimeInputValue(d);
+            };
+            const openAt = addDaysIso(prevSched.confirmDeadlineAt || prevSched.regOpenAt, 1);
+            const confirmAt = addDaysIso(openAt, 5);
+            const cancelAt = addDaysIso(confirmAt, 3);
+
+            schedules[nextKey] = {
+                label: `รอบที่ ${nextKey}`,
+                regOpenAt: openAt,
+                confirmDeadlineAt: confirmAt,
+                confirmDeadline: formatThaiDateTime(confirmAt),
+                cancelDeadlineAt: cancelAt,
+                cancelDeadline: formatThaiDateTime(cancelAt)
+            };
+            renderAdminRoundSchedulesEditor();
+            showToast(`เพิ่มช่องกำหนดระยะเวลา "รอบที่ ${nextKey}" แล้ว กรุณาตั้งวัน-เวลาแล้วกดบันทึก`, "info");
+        };
+
+        window.removeRoundSchedule = function(roundKey) {
+            if (!isAdminAuthenticated) return;
+            const rk = String(roundKey);
+            if (Number(rk) <= 2) {
+                showToast("ไม่สามารถลบรอบที่ 1 และรอบที่ 2 ได้", "warning");
+                return;
+            }
+            const usedCount = membersData.filter(m => getNormalizedRoundKey(m) === rk).length;
+            if (usedCount > 0) {
+                showToast(`ยังมีสมาชิกอยู่ในรอบที่ ${rk} จำนวน ${usedCount} ราย กรุณาย้ายรอบสมาชิกก่อนลบ`, "warning");
+                return;
+            }
+            if (projectSettings.roundSchedules && projectSettings.roundSchedules[rk]) {
+                delete projectSettings.roundSchedules[rk];
+            }
+            renderAdminRoundSchedulesEditor();
+            showToast(`ลบรอบที่ ${rk} แล้ว กรุณากด "บันทึกเวลาทุกรอบและโควตา" เพื่อยืนยัน`, "info");
+        };
+
         window.saveRegistrationWindow = async function() {
             if (!isAdminAuthenticated) return;
-            const regOpenAt = getThaiDateTimePickerValue('setting-reg-open');
-            const regCloseAt = getThaiDateTimePickerValue('setting-reg-close');
             const regMode = document.getElementById('setting-reg-mode').value;
-            const primaryQuota = Math.max(1, parseInt(document.getElementById('setting-primary-quota').value || '3', 10));
+            const primaryQuota = Math.max(1, parseInt(document.getElementById('setting-primary-quota').value || '68', 10));
             const replacementWindowHours = Math.max(1, parseInt(document.getElementById('setting-replacement-hours').value || '48', 10));
 
-            if (!regOpenAt || !regCloseAt) {
-                showToast("กรุณาเลือกวัน-เวลาเปิดและปิดรอบหลัก (พ.ศ.) ให้ครบถ้วน", "warning");
-                return;
-            }
-            if (new Date(regOpenAt) >= new Date(regCloseAt)) {
-                showToast("วัน-เวลาปิดรอบหลักต้องมากกว่าวัน-เวลาเปิดรอบหลัก", "warning");
-                return;
+            const roundKeys = getAllRoundKeys();
+            const nextSchedules = {};
+            for (const rk of roundKeys) {
+                const openAt = getThaiDateTimePickerValue(`setting-round-${rk}-open`);
+                const confirmAt = getThaiDateTimePickerValue(`setting-round-${rk}-confirm`);
+                const cancelAt = getThaiDateTimePickerValue(`setting-round-${rk}-cancel`);
+
+                if (!openAt || !confirmAt || !cancelAt) {
+                    showToast(`กรุณาเลือกวัน-เวลาของ "รอบที่ ${rk}" ให้ครบทั้งเปิดรับ ยืนยันสิทธิ และแจ้งยกเลิก`, "warning");
+                    return;
+                }
+                if (new Date(openAt) >= new Date(confirmAt)) {
+                    showToast(`รอบที่ ${rk}: วัน-เวลากำหนดยืนยันสิทธิ (ปิดรอบ) ต้องมากกว่าวัน-เวลาเปิดรับ`, "warning");
+                    return;
+                }
+                if (new Date(cancelAt) < new Date(confirmAt)) {
+                    showToast(`รอบที่ ${rk}: วัน-เวลาแจ้งยกเลิกต้องไม่น้อยกว่าวัน-เวลากำหนดยืนยันสิทธิ`, "warning");
+                    return;
+                }
+
+                nextSchedules[rk] = {
+                    label: `รอบที่ ${rk}`,
+                    regOpenAt: openAt,
+                    confirmDeadlineAt: confirmAt,
+                    confirmDeadline: formatThaiDateTime(confirmAt),
+                    cancelDeadlineAt: cancelAt,
+                    cancelDeadline: formatThaiDateTime(cancelAt)
+                };
             }
 
+            const r1 = nextSchedules["1"] || Object.values(nextSchedules)[0];
             projectSettings = {
                 ...projectSettings,
-                regOpenAt,
-                regCloseAt,
-                confirmDeadlineAt: regCloseAt,
-                confirmDeadline: formatThaiDateTime(regCloseAt),
+                roundSchedules: nextSchedules,
+                regOpenAt: r1.regOpenAt,
+                regCloseAt: r1.confirmDeadlineAt,
+                confirmDeadlineAt: r1.confirmDeadlineAt,
+                confirmDeadline: r1.confirmDeadline,
+                cancelDeadlineAt: r1.cancelDeadlineAt,
+                cancelDeadline: r1.cancelDeadline,
                 regMode,
                 primaryQuota,
                 replacementWindowHours
@@ -8158,8 +8566,15 @@
                 await persistSettings();
                 updateSettingsUI();
                 evaluateRegistrationWindow();
-                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเวลาและโควตา', `โหมด: ${regMode}, ปิดรับยืนยันสิทธิ: ${formatThaiDateTime(regCloseAt)}, โควตา: ${primaryQuota} คน, เวลาสำรอง: ${replacementWindowHours} ชม.`);
-                showToast("บันทึกการตั้งค่าช่วงเวลา โควตา และซิงค์กำหนดข้อ ๓ เรียบร้อยแล้ว", "success");
+                renderReplacementQueuePanel();
+                renderPublicList();
+                if (verifiedMemberSessionId) {
+                    const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
+                    if (activeM) renderVerifiedMemberView(activeM);
+                }
+                const logDetail = roundKeys.map(rk => `รอบ ${rk}: ยืนยันภายใน ${nextSchedules[rk].confirmDeadline} / ยกเลิกภายใน ${nextSchedules[rk].cancelDeadline}`).join(' | ');
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเวลาแต่ละรอบและโควตา', `โหมด: ${regMode} | ${logDetail} | โควตา: ${primaryQuota} คน, เวลาสำรอง: ${replacementWindowHours} ชม.`);
+                showToast("บันทึกกำหนดระยะเวลาแยกตามรอบรายชื่อ โควตา และซิงค์ข้อ ๓ เรียบร้อยแล้ว", "success");
             } catch (err) {
                 console.error("Window save error:", err);
                 showToast("เกิดข้อผิดพลาดในการบันทึกช่วงเวลา", "error");
@@ -8168,36 +8583,13 @@
 
         window.saveProjectSettings = async function() {
             if (!isAdminAuthenticated) return;
-            const confirmDeadlineAt = getThaiDateTimePickerValue('setting-confirm-deadline');
-            const cancelDeadlineAt = getThaiDateTimePickerValue('setting-cancel-deadline');
             const officerName = document.getElementById('setting-officer-name').value.trim();
             const officerSignatureDataUrl = (hasOfficerSignatureDrawn && officerSigCanvas)
                 ? officerSigCanvas.toDataURL('image/png')
                 : (projectSettings.officerSignatureDataUrl || '');
 
-            if (!confirmDeadlineAt || !cancelDeadlineAt) {
-                showToast("กรุณาเลือกวันและเวลา (พ.ศ.) ให้ครบทั้งกำหนดยืนยันสิทธิและกำหนดแจ้งยกเลิก", "warning");
-                return;
-            }
-            if (new Date(cancelDeadlineAt) < new Date(confirmDeadlineAt)) {
-                showToast("วัน-เวลาแจ้งยกเลิกต้องไม่น้อยกว่าวัน-เวลากำหนดยืนยันสิทธิ", "warning");
-                return;
-            }
-            if (projectSettings.regOpenAt && new Date(confirmDeadlineAt) <= new Date(projectSettings.regOpenAt)) {
-                showToast("วัน-เวลากำหนดยืนยันสิทธิต้องมากกว่าวัน-เวลาเปิดรอบหลัก", "warning");
-                return;
-            }
-
-            const confirmDeadline = formatThaiDateTime(confirmDeadlineAt);
-            const cancelDeadline = formatThaiDateTime(cancelDeadlineAt);
-
             projectSettings = {
                 ...projectSettings,
-                confirmDeadline,
-                confirmDeadlineAt,
-                cancelDeadline,
-                cancelDeadlineAt,
-                regCloseAt: confirmDeadlineAt,
                 officerName,
                 officerSignatureDataUrl
             };
@@ -8205,10 +8597,8 @@
             try {
                 await persistSettings();
                 updateSettingsUI();
-                evaluateRegistrationWindow();
-                renderReplacementQueuePanel();
-                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าเอกสารและลายเซ็น', `ยืนยันสิทธิภายใน: ${confirmDeadline} | แจ้งยกเลิกภายใน: ${cancelDeadline} | ผู้ลงนาม: ${officerName}`);
-                showToast("บันทึกวัน-เวลาข้อ ๓ และซิงค์เวลาปิดระบบอัตโนมัติเรียบร้อยแล้ว", "success");
+                await addAuditLog('เจ้าหน้าที่', 'ตั้งค่าผู้ลงนามและลายเซ็นเจ้าหน้าที่', `ผู้ลงนาม: ${officerName}`);
+                showToast("บันทึกชื่อผู้ลงนามและลายเซ็นเจ้าหน้าที่เรียบร้อยแล้ว", "success");
             } catch (err) {
                 console.error("Settings save error:", err);
                 showToast("เกิดข้อผิดพลาดในการบันทึกการตั้งค่า", "error");
@@ -8317,8 +8707,16 @@
             let msg = '';
             if (kind === 'confirm') {
                 const url = document.getElementById('gen-link-confirm')?.value || '';
-                const deadline = projectSettings.confirmDeadline || 'ตามประกาศสหกรณ์ฯ';
-                msg = `📌 แจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงานสหกรณ์ ประจำปี 2570\nกรุณากดลิงก์ด้านล่างเพื่อยืนยันสิทธิและบันทึกข้อตกลงออนไลน์ (ภายในวันที่ ${deadline}):\n👉 ${url}\n\n(เตรียมเลขทะเบียนสมาชิก เลขบัตรประชาชน 13 หลัก และรูปถ่ายบัตรประชาชน)`;
+                const roundKeys = getAllRoundKeys();
+                const roundLines = roundKeys.map(rk => {
+                    const s = getRoundSchedule(rk);
+                    const dt = s.confirmDeadlineAt ? formatThaiDateTime(s.confirmDeadlineAt) : (s.confirmDeadline || 'ตามประกาศสหกรณ์ฯ');
+                    return `• รอบที่ ${rk}: ภายในวันที่ ${dt}`;
+                });
+                const deadlineBlock = roundLines.length > 1
+                    ? `\nกำหนดยืนยันสิทธิแยกตามรอบรายชื่อ:\n${roundLines.join('\n')}`
+                    : ` (ภายในวันที่ ${projectSettings.confirmDeadline || 'ตามประกาศสหกรณ์ฯ'})`;
+                msg = `📌 แจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงานสหกรณ์ ประจำปี 2570\nกรุณากดลิงก์ด้านล่างเพื่อยืนยันสิทธิและบันทึกข้อตกลงออนไลน์${deadlineBlock}\n👉 ${url}\n\n(เตรียมเลขทะเบียนสมาชิก เลขบัตรประชาชน 13 หลัก และรูปถ่ายบัตรประชาชน)`;
             } else if (kind === 'status') {
                 const url = document.getElementById('gen-link-status')?.value || '';
                 msg = `🔍 ระบบตรวจสอบสถานะการยืนยันสิทธิ โครงการศึกษาดูงาน 2570\nสมาชิกสามารถตรวจสอบลำดับคิว สถานะการยืนยัน และพิมพ์เอกสาร A4 ได้ที่:\n👉 ${url}`;
@@ -8578,21 +8976,22 @@
         }
 
         function updateSettingsUI() {
-            const confirmIso = getEffectiveConfirmDeadlineAt();
-            const cancelIso = getEffectiveCancelDeadlineAt();
-            const confirmText = confirmIso ? formatThaiDateTime(confirmIso) : (projectSettings.confirmDeadline || '-');
-            const cancelText = cancelIso ? formatThaiDateTime(cancelIso) : (projectSettings.cancelDeadline || '-');
+            ensureRoundSchedules();
+            const activeM = verifiedMemberSessionId
+                ? membersData.find(m => m.id === verifiedMemberSessionId)
+                : null;
+            const clause3 = getMemberClause3Deadlines(activeM);
 
-            document.getElementById('form-rule-confirm-date').textContent = confirmText;
-            document.getElementById('form-rule-cancel-date').textContent = cancelText;
-            setThaiDateTimePickerValue('setting-confirm-deadline', confirmIso);
-            setThaiDateTimePickerValue('setting-cancel-deadline', cancelIso);
+            const formConfirmEl = document.getElementById('form-rule-confirm-date');
+            const formCancelEl = document.getElementById('form-rule-cancel-date');
+            if (formConfirmEl) formConfirmEl.textContent = clause3.confirmText;
+            if (formCancelEl) formCancelEl.textContent = clause3.cancelText;
+
+            renderAdminRoundSchedulesEditor();
             document.getElementById('setting-officer-name').value = projectSettings.officerName;
             if (projectSettings.officerSignatureDataUrl) {
                 loadOfficerSignatureToCanvas(projectSettings.officerSignatureDataUrl);
             }
-            setThaiDateTimePickerValue('setting-reg-open', projectSettings.regOpenAt || '');
-            setThaiDateTimePickerValue('setting-reg-close', confirmIso || projectSettings.regCloseAt || '');
             document.getElementById('setting-reg-mode').value = projectSettings.regMode || 'auto';
             document.getElementById('setting-primary-quota').value = projectSettings.primaryQuota || 68;
             document.getElementById('setting-replacement-hours').value = projectSettings.replacementWindowHours || 48;
@@ -8675,12 +9074,17 @@
             }
 
             const now = new Date();
-            const openDate = projectSettings.regOpenAt ? new Date(projectSettings.regOpenAt) : null;
-            const closeDate = projectSettings.regCloseAt ? new Date(projectSettings.regCloseAt) : null;
+            const roundKeys = getAllRoundKeys();
+            const roundStates = roundKeys.map(rk => evaluateRoundWindowState(rk, now));
+            const openRounds = roundStates.filter(r => r.isOpen);
+
             if (schedText) {
-                schedText.textContent = (openDate && closeDate && !isNaN(openDate) && !isNaN(closeDate))
-                    ? `${formatThaiDateTime(openDate)} ถึง ${formatThaiDateTime(closeDate)}`
-                    : `กำหนดยืนยันสิทธิภายในวันที่ ${projectSettings.confirmDeadline || 'ตามประกาศสหกรณ์ฯ'}`;
+                const lines = roundStates.map(r => {
+                    const openStr = (r.openDate && !isNaN(r.openDate)) ? formatThaiDateTime(r.openDate) : '-';
+                    const closeStr = (r.closeDate && !isNaN(r.closeDate)) ? formatThaiDateTime(r.closeDate) : '-';
+                    return `รอบที่ ${r.roundKey}: ${openStr} ถึง ${closeStr}`;
+                });
+                schedText.textContent = lines.join(' | ');
             }
             if (badgeEl) {
                 if (projectSettings.regMode === 'force_closed') {
@@ -8689,15 +9093,15 @@
                 } else if (projectSettings.regMode === 'force_open') {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800';
                     badgeEl.textContent = 'กำลังเปิดรับยืนยันสิทธิ';
-                } else if (openDate && !isNaN(openDate) && now < openDate) {
+                } else if (openRounds.length > 0) {
+                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800';
+                    badgeEl.textContent = `เปิดรับ (${openRounds.map(r => 'รอบ ' + r.roundKey).join(', ')})`;
+                } else if (roundStates.some(r => r.state === 'not_open_yet')) {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-amber-100 text-amber-800';
                     badgeEl.textContent = 'ยังไม่ถึงเวลาเปิดรับ';
-                } else if (closeDate && !isNaN(closeDate) && now > closeDate) {
+                } else {
                     badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-rose-100 text-rose-800';
                     badgeEl.textContent = 'ปิดรอบหลักแล้ว';
-                } else {
-                    badgeEl.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-emerald-100 text-emerald-800';
-                    badgeEl.textContent = 'กำลังเปิดรับยืนยันสิทธิ';
                 }
             }
         }
@@ -10618,6 +11022,7 @@
             const unsubSettings = onSnapshot(settingsRef, (docSnap) => {
                 if (docSnap.exists()) {
                     projectSettings = { ...projectSettings, ...docSnap.data() };
+                    ensureRoundSchedules();
                     updateSettingsUI();
                     updateStatsAndHeader();
                     renderMemberTable();
@@ -11152,6 +11557,13 @@
             const closedTime = toLocalDatetimeInputValue(new Date(Date.now() - 2 * 3600 * 1000));
             projectSettings.regMode = 'auto';
             projectSettings.regCloseAt = closedTime;
+            projectSettings.confirmDeadlineAt = closedTime;
+            projectSettings.confirmDeadline = formatThaiDateTime(closedTime);
+            const schedules = ensureRoundSchedules();
+            Object.keys(schedules).forEach(rk => {
+                schedules[rk].confirmDeadlineAt = closedTime;
+                schedules[rk].confirmDeadline = formatThaiDateTime(closedTime);
+            });
             membersData.forEach(m => {
                 if (m.tier !== 'waitlist' && m.status === 'pending') {
                     m.individualDeadlineAt = '';
@@ -11205,11 +11617,9 @@
 
             populateBirthDateDropdowns('admin-add-birthDay', 'admin-add-birthMonth', 'admin-add-birthYear');
             populateBirthDateDropdowns('edit-member-birthDay', 'edit-member-birthMonth', 'edit-member-birthYear');
-            populateEventDateTimeDropdowns('setting-reg-open');
-            populateEventDateTimeDropdowns('setting-reg-close');
-            populateEventDateTimeDropdowns('setting-confirm-deadline');
-            populateEventDateTimeDropdowns('setting-cancel-deadline');
             populateEventDateTimeDropdowns('edit-member-deadline');
+            ensureRoundSchedules();
+            renderAdminRoundSchedulesEditor();
             initSignaturePad();
             initOfficerSignaturePad();
             initAdminEditSignaturePad();
@@ -11225,7 +11635,7 @@
                 checkVerifyLockout();
                 if (verifiedMemberSessionId) {
                     const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
-                    if (activeM && (!canMemberSubmitNow(activeM).allowed || isCancelDeadlinePassed())) {
+                    if (activeM && (!canMemberSubmitNow(activeM).allowed || isCancelDeadlinePassed(activeM))) {
                         renderVerifiedMemberView(activeM);
                     }
                 }
