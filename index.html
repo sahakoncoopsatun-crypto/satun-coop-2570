@@ -3435,6 +3435,28 @@
             return `${d[0]}-${d.slice(1, 5)}-${d.slice(5, 10)}-${d.slice(10, 12)}-${d[12]}`;
         }
 
+        function normalizeThaiPhoneForReport(raw) {
+            const text = String(raw ?? '').trim();
+            if (!text) return '';
+            const digits = normalizeDigits(text);
+            if (digits.length === 9 && /^[689]/.test(digits)) {
+                return '0' + digits;
+            }
+            if (digits.length === 10 && digits.startsWith('0')) {
+                return digits;
+            }
+            return text;
+        }
+
+        function formatCsvPreserveLeadingZeroCell(val) {
+            const s = String(val ?? '').trim();
+            if (!s) return '""';
+            if (/^0\d+$/.test(s)) {
+                return `"=""${s}"""`;
+            }
+            return sanitizeCsvCell(s);
+        }
+
         function isValidThaiNationalId(raw) {
             const d = normalizeDigits(raw);
             if (d.length !== 13) return false;
@@ -7455,7 +7477,10 @@
 
             const matchLabel = (st) => st === 'mutual' ? 'ตรงกัน 2 ฝ่าย' : (st === 'one_way' ? 'รออีกฝ่าย' : (st === 'invalid' ? 'คู่สละสิทธิ/ไม่พร้อม' : '-'));
 
-            const rows = membersData.map(m => [
+            const exportList = membersData.filter(m => m.status !== 'declined');
+            const preserveZeroCols = new Set([2, 7, 13, 17, 20]);
+
+            const rows = exportList.map(m => [
                 m.tier === 'waitlist' ? 'รายชื่อสำรอง' : 'ผู้มีสิทธิตัวจริง',
                 m.queueOrder || '',
                 m.memberId || '',
@@ -7463,7 +7488,7 @@
                 formatBirthDateBESlash(m.birthDate) || '',
                 m.age || '',
                 m.affiliation || '',
-                m.phone || '',
+                normalizeThaiPhoneForReport(m.phone),
                 m.religion || '',
                 m.address || '',
                 m.subdistrict || '',
@@ -7489,12 +7514,13 @@
                 m.officerVerified ? 'ลงนามรับรองแล้ว' : 'ยังไม่รับรอง'
             ]);
 
-            const csvContent = "\uFEFF" + [headers, ...rows]
-                .map(row => row.map(sanitizeCsvCell).join(","))
-                .join("\n");
+            const csvContent = "\uFEFF" + [
+                headers.map(sanitizeCsvCell).join(","),
+                ...rows.map(row => row.map((cell, colIdx) => preserveZeroCols.has(colIdx) ? formatCsvPreserveLeadingZeroCell(cell) : sanitizeCsvCell(cell)).join(","))
+            ].join("\n");
 
             triggerFileDownload(csvContent, `รายชื่อยืนยันสิทธิดูงานสหกรณ์_2570_${getTodayBEFilenameStamp()}.csv`, "text/csv;charset=utf-8;");
-            showToast("ส่งออกไฟล์ CSV เรียบร้อยแล้ว", "success");
+            showToast(`ส่งออกไฟล์ CSV เรียบร้อยแล้ว (${exportList.length} ราย — ไม่รวมผู้สละสิทธิ)`, "success");
         };
 
         window.exportBackupJSON = function() {
@@ -10048,7 +10074,7 @@
                                 <td>${escapeHtml(m.fullName || '-')}</td>
                                 <td style="text-align:center;">${escapeHtml(getMemberGender(m))}</td>
                                 <td>${escapeHtml(m.affiliation || '-')}</td>
-                                <td style="mso-number-format:'\\@';">${escapeHtml(m.phone || '-')}</td>
+                                <td style="mso-number-format:'\\@';">${escapeHtml(normalizeThaiPhoneForReport(m.phone) || '-')}</td>
                                 <td>${escapeHtml(partnerTxt)}</td>
                             </tr>
                         `;
