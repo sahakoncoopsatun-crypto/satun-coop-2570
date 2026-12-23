@@ -1247,7 +1247,7 @@
             </div>
         </section>
 
-        <!-- ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 45 SEATS) ==================== -->
+        <!-- ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 42 SEATS) ==================== -->
         <section id="tab-bus" class="tab-content hidden space-y-6">
             <!-- Header Card -->
             <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
@@ -1256,10 +1256,10 @@
                         <div>
                             <h2 class="text-lg sm:text-xl font-bold font-prompt flex items-center gap-2">
                                 <i class="fa-solid fa-bus text-amber-300"></i>
-                                ระบบจองที่นั่งรถบัส 2 ชั้น (จำนวน 2 คัน • รวม 90 ที่นั่ง)
+                                ระบบจองที่นั่งรถบัส 2 ชั้น (จำนวน 2 คัน • รวม 84 ที่นั่ง)
                             </h2>
                             <p class="text-xs sm:text-sm text-sky-100 mt-1">
-                                ผังรถบัส 2 ชั้น คันละ 45 ที่นั่ง (ชั้นบน 39 ที่นั่ง • ชั้นล่าง 6 ที่นั่ง) • เลขที่สมาชิกที่จับคู่ที่นั่งไว้แล้วจะได้นั่งคู่กันโดยอัตโนมัติ
+                                ผังรถบัส 2 ชั้น คันละ 42 ที่นั่ง (ชั้นบน 36 ที่นั่ง • ชั้นล่าง 6 ที่นั่ง) • เลขที่สมาชิกที่จับคู่ที่นั่งไว้แล้วจะได้นั่งคู่กันโดยอัตโนมัติ
                             </p>
                         </div>
                         <div class="flex flex-wrap gap-2 items-center">
@@ -1267,7 +1267,7 @@
                                 <i class="fa-solid fa-lock mr-1"></i> ยังไม่เปิดให้เลือกที่นั่ง
                             </span>
                             <span class="px-3 py-1.5 rounded-full bg-white/15 border border-white/25 text-xs font-prompt">
-                                จองแล้วรวม: <strong id="bus-total-booked-all">0</strong> / 90 ที่นั่ง
+                                จองแล้วรวม: <strong id="bus-total-booked-all">0</strong> / 84 ที่นั่ง
                             </span>
                         </div>
                     </div>
@@ -1301,12 +1301,12 @@
                                 </span>
                                 <div>
                                     <div class="font-prompt font-bold text-sm sm:text-base text-[#1e3a8a]">รถบัสคันที่ 1</div>
-                                    <div class="text-xs text-slate-600">รถบัส 2 ชั้น • 45 ที่นั่ง (บน 39 / ล่าง 6)</div>
+                                    <div class="text-xs text-slate-600">รถบัส 2 ชั้น • 42 ที่นั่ง (บน 36 / ล่าง 6)</div>
                                 </div>
                             </div>
                             <div class="text-right font-prompt">
                                 <div class="text-xs text-slate-500">จองแล้ว / ว่าง</div>
-                                <div class="text-sm font-bold"><span id="bus-1-booked-count" class="text-rose-600">0</span> / <span id="bus-1-free-count" class="text-emerald-600">45</span></div>
+                                <div class="text-sm font-bold"><span id="bus-1-booked-count" class="text-rose-600">0</span> / <span id="bus-1-free-count" class="text-emerald-600">42</span></div>
                             </div>
                         </button>
                         <button type="button" id="btn-select-bus-2" onclick="selectActiveBus(2)" class="p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 text-left transition flex items-center justify-between gap-3">
@@ -1316,12 +1316,12 @@
                                 </span>
                                 <div>
                                     <div class="font-prompt font-bold text-sm sm:text-base text-slate-800">รถบัสคันที่ 2</div>
-                                    <div class="text-xs text-slate-500">รถบัส 2 ชั้น • 45 ที่นั่ง (บน 39 / ล่าง 6)</div>
+                                    <div class="text-xs text-slate-500">รถบัส 2 ชั้น • 42 ที่นั่ง (บน 36 / ล่าง 6)</div>
                                 </div>
                             </div>
                             <div class="text-right font-prompt">
                                 <div class="text-xs text-slate-500">จองแล้ว / ว่าง</div>
-                                <div class="text-sm font-bold"><span id="bus-2-booked-count" class="text-rose-600">0</span> / <span id="bus-2-free-count" class="text-emerald-600">45</span></div>
+                                <div class="text-sm font-bold"><span id="bus-2-booked-count" class="text-rose-600">0</span> / <span id="bus-2-free-count" class="text-emerald-600">42</span></div>
                             </div>
                         </button>
                     </div>
@@ -1466,11 +1466,11 @@
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                         <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-center">
                             <div class="text-[11px] font-prompt text-slate-500">ที่นั่งทั้งหมด (คันที่ <span class="bus-active-num-label">1</span>)</div>
-                            <div class="text-xl font-bold font-prompt text-slate-800">45</div>
+                            <div class="text-xl font-bold font-prompt text-slate-800">42</div>
                         </div>
                         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-center">
                             <div class="text-[11px] font-prompt text-emerald-700">ว่าง</div>
-                            <div id="bus-stat-free" class="text-xl font-bold font-prompt text-emerald-700">45</div>
+                            <div id="bus-stat-free" class="text-xl font-bold font-prompt text-emerald-700">42</div>
                         </div>
                         <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-center">
                             <div class="text-[11px] font-prompt text-blue-700">กำลังเลือก</div>
@@ -1486,7 +1486,7 @@
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pt-1">
                         <div class="flex flex-wrap gap-2" id="bus-floor-tabs">
                             <button type="button" data-bus-floor="all" onclick="setBusFloorFilter('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-[#1e3a8a] text-white transition">ทั้งหมด (บน + ล่าง)</button>
-                            <button type="button" data-bus-floor="upper" onclick="setBusFloorFilter('upper')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ชั้นบน (39 ที่นั่ง)</button>
+                            <button type="button" data-bus-floor="upper" onclick="setBusFloorFilter('upper')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ชั้นบน (36 ที่นั่ง)</button>
                             <button type="button" data-bus-floor="lower" onclick="setBusFloorFilter('lower')" class="px-3.5 py-1.5 rounded-xl text-xs font-prompt font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">ชั้นล่าง (6 ที่นั่ง)</button>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 text-[11px] font-prompt">
@@ -3731,17 +3731,18 @@
         }
 
         function getNormalizedRoundKey(memberOrRound) {
+            let raw = '1';
             if (memberOrRound && typeof memberOrRound === 'object') {
                 const r = memberOrRound.round;
                 if (r !== undefined && r !== null && String(r).trim() !== '') {
-                    return String(r).trim();
+                    raw = String(r).trim();
                 }
-                return '1';
+            } else if (memberOrRound !== undefined && memberOrRound !== null && String(memberOrRound).trim() !== '') {
+                raw = String(memberOrRound).trim();
             }
-            if (memberOrRound !== undefined && memberOrRound !== null && String(memberOrRound).trim() !== '') {
-                return String(memberOrRound).trim();
-            }
-            return '1';
+            // รวมรอบที่ 2, 3 และ 4 เข้าด้วยกันเป็นรอบที่ 2
+            if (raw === '2' || raw === '3' || raw === '4') return '2';
+            return raw;
         }
 
         function ensureRoundSchedules() {
@@ -3784,6 +3785,9 @@
             if (!schedules["2"]) {
                 schedules["2"] = { ...DEFAULT_ROUND_SCHEDULES["2"] };
             }
+            // รวมรอบที่ 3 และ 4 เข้ากับรอบที่ 2
+            delete schedules["3"];
+            delete schedules["4"];
 
             // Ensure any round referenced by existing members has a schedule entry
             if (Array.isArray(membersData)) {
@@ -3824,13 +3828,13 @@
 
         function getAllRoundKeys() {
             const schedules = ensureRoundSchedules();
-            const keys = new Set(Object.keys(schedules));
+            const keys = new Set(Object.keys(schedules).map(k => getNormalizedRoundKey(k)));
             keys.add('1');
             keys.add('2');
             if (Array.isArray(membersData)) {
                 membersData.forEach(m => {
                     if (m && m.round !== undefined && m.round !== null && String(m.round).trim() !== '') {
-                        keys.add(String(m.round).trim());
+                        keys.add(getNormalizedRoundKey(m));
                     }
                 });
             }
@@ -5951,7 +5955,7 @@
             }
 
             const isWaitlist = m.tier === 'waitlist';
-            const roundBadge = m.round ? `<span class="px-2 py-0.5 rounded-md text-xs font-prompt bg-white/80 text-slate-700 border border-slate-200">รอบที่ ${escapeHtml(m.round)}</span>` : '';
+            const roundBadge = m.round ? `<span class="px-2 py-0.5 rounded-md text-xs font-prompt bg-white/80 text-slate-700 border border-slate-200">รอบที่ ${escapeHtml(getNormalizedRoundKey(m))}</span>` : '';
             const groupBadge = isWaitlist
                 ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-bold bg-amber-100 text-amber-800 border border-amber-200">รายชื่อสำรอง ลำดับที่ #${escapeHtml(m.queueOrder)}</span>`
                 : `<span class="px-2.5 py-0.5 rounded-full text-xs font-prompt font-bold bg-sky-100 text-sky-900 border border-sky-200">ผู้มีสิทธิตัวจริง ลำดับที่ #${escapeHtml(m.queueOrder)}</span>`;
@@ -6212,7 +6216,7 @@
             const shouldMaskName = !useAdminFullView && accessMode === 'masked';
 
             tbody.innerHTML = filtered.map((m) => {
-                const roundTag = (isAdminAuthenticated && m.round) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(m.round)}</span>` : '';
+                const roundTag = (isAdminAuthenticated && m.round) ? `<span class="ml-1 px-1.5 py-0.5 rounded text-[10px] font-prompt bg-slate-100 text-slate-600 border border-slate-200">รอบ ${escapeHtml(getNormalizedRoundKey(m))}</span>` : '';
                 const tierBadge = m.tier === 'waitlist'
                     ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-prompt font-semibold bg-sky-100 text-sky-800">สำรอง #${escapeHtml(m.queueOrder)}</span>${roundTag}`
                     : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-prompt font-semibold bg-slate-100 text-slate-700">ตัวจริง #${escapeHtml(m.queueOrder)}</span>${roundTag}`;
@@ -6871,7 +6875,7 @@
             if (!isAdminAuthenticated) return;
 
             const tier = document.getElementById('admin-add-tier').value;
-            const roundVal = parseInt(document.getElementById('admin-add-round')?.value || '1', 10) || 1;
+            const roundVal = parseInt(getNormalizedRoundKey(document.getElementById('admin-add-round')?.value || '1'), 10) || 1;
             const memberId = document.getElementById('admin-add-memberId').value.trim();
             const fullName = document.getElementById('admin-add-fullName').value.trim();
             const nationalIdRaw = document.getElementById('admin-add-nationalId').value.trim();
@@ -7362,7 +7366,7 @@
             const updated = {
                 ...existing,
                 ...signMetaPatch,
-                round: parseInt(document.getElementById('edit-member-round')?.value || existing.round || '1', 10) || 1,
+                round: parseInt(getNormalizedRoundKey(document.getElementById('edit-member-round')?.value || existing.round || '1'), 10) || 1,
                 tier: document.getElementById('edit-member-tier').value,
                 status: document.getElementById('edit-member-status').value,
                 memberId: newMemberId,
@@ -8051,7 +8055,7 @@
                     expired: 'พ้นกำหนดเวลา'
                 };
                 tbody.innerHTML = list.map((m, i) => {
-                    const roundSuffix = (isAdminAuthenticated && m.round) ? ` (รอบ ${m.round})` : '';
+                    const roundSuffix = (isAdminAuthenticated && m.round) ? ` (รอบ ${getNormalizedRoundKey(m)})` : '';
                     const tierLabel = m.tier === 'waitlist'
                         ? `สำรอง #${m.queueOrder}${roundSuffix}`
                         : `ตัวจริง #${m.queueOrder}${roundSuffix}`;
@@ -9524,7 +9528,11 @@
             document.getElementById('stat-expired').textContent = expired;
         }
 
-        // ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 45 SEATS) ====================
+        // ==================== TAB 4: BUS SEAT RESERVATION SYSTEM (2 BUSES x 42 SEATS) ====================
+        const BUS_UPPER_SEAT_COUNT = 36;
+        const BUS_LOWER_SEAT_COUNT = 6;
+        const BUS_SEATS_PER_BUS = 42;
+        const BUS_TOTAL_SEATS_ALL = 84;
         const BUS_UPPER_ROWS = [
             [4, 3, 0, 2, 1],
             [8, 7, 0, 6, 5],
@@ -9533,16 +9541,16 @@
             [20, 19, 0, 18, 17],
             ['TV', null, 0, 22, 21],
             ['บันไดขึ้น–ลง', null, 0, 24, 23],
-            [26, 25, 0, 28, 27],
-            [30, 29, 0, 32, 31],
+            [28, 27, 0, 26, 25],
+            [32, 31, 0, 30, 29],
             [34, 33, 0, 0, 'ทางออกฉุกเฉิน'],
-            [39, 38, 37, 36, 35]
+            [{ seat: 36, span: 2 }, null, 0, { seat: 35, span: 2 }, null]
         ];
         const BUS_LOWER_ROWS = [
-            [42, 43, 0, 40, 41],
-            [44, 45, 0, 0, 0]
+            [40, 39, 0, 38, 37],
+            [42, 41, 0, 0, 0]
         ];
-        const BUS_WINDOW_SEATS = new Set([1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 23, 26, 27, 30, 31, 34, 35, 39, 41, 42, 44]);
+        const BUS_WINDOW_SEATS = new Set([1, 4, 5, 8, 9, 12, 13, 16, 17, 20, 21, 23, 25, 28, 29, 32, 34, 35, 36, 37, 40, 42]);
         const BUS_ADJACENT_PAIRS = [
             [4, 3], [2, 1],
             [8, 7], [6, 5],
@@ -9550,11 +9558,10 @@
             [16, 15], [14, 13],
             [20, 19], [18, 17],
             [22, 21], [24, 23],
-            [26, 25], [28, 27],
-            [30, 29], [32, 31],
+            [28, 27], [26, 25],
+            [32, 31], [30, 29],
             [34, 33],
-            [39, 38], [36, 35],
-            [42, 43], [40, 41], [44, 45]
+            [40, 39], [38, 37], [42, 41]
         ];
         const BUS_SEAT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="2" width="14" height="13" rx="4"/><path d="M5 10H3v9h18v-9h-2M3 22v-3m18 3v-3M5 15h14"/></svg>';
 
@@ -9609,7 +9616,7 @@
         function getBusSeatBookingsMap(busNum) {
             const map = new Map();
             for (const m of membersData) {
-                if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= 45) {
+                if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS) {
                     if (m.status !== 'declined' && m.status !== 'expired') {
                         map.set(Number(m.busSeat), m);
                     }
@@ -9623,22 +9630,12 @@
                 if (a === seatNum) return b;
                 if (b === seatNum) return a;
             }
-            // Middle rear seat 37: try 38 then 36
-            if (seatNum === 37) {
-                if (!seatMap) return 38;
-                const occ38 = seatMap.get(38);
-                if (!occ38 || allowedIds.has(occ38.id)) return 38;
-                const occ36 = seatMap.get(36);
-                if (!occ36 || allowedIds.has(occ36.id)) return 36;
-                return 38;
-            }
             return null;
         }
 
         function getSeatPositionLabel(seatNum) {
             const n = Number(seatNum);
             if (BUS_WINDOW_SEATS.has(n)) return 'ริมหน้าต่าง';
-            if (n === 37) return 'ตรงกลางท้ายรถ';
             return 'ริมทางเดิน';
         }
 
@@ -9809,7 +9806,7 @@
                 const textEl = document.getElementById('bus-seat-inspect-text');
                 if (banner && textEl) {
                     const rolePrefix = !isAdminAuthenticated ? (isOwn ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-prompt font-semibold mr-1">ที่นั่งของท่าน</span>' : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-prompt font-semibold mr-1">คู่นั่งของท่าน</span>') : '';
-                    textEl.innerHTML = `${rolePrefix}<strong>รถบัสคันที่ ${activeBusNumber} • ที่นั่ง ${String(n).padStart(2, '0')}</strong> (${n <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(n)}) — เลขสมาชิก <span class="font-mono font-bold">${escapeHtml(occupant.memberId)}</span> • <strong>${escapeHtml(occupant.fullName)}</strong> ${getGenderBadgeHtml(g)}${pairStr}`;
+                    textEl.innerHTML = `${rolePrefix}<strong>รถบัสคันที่ ${activeBusNumber} • ที่นั่ง ${String(n).padStart(2, '0')}</strong> (${n <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(n)}) — เลขสมาชิก <span class="font-mono font-bold">${escapeHtml(occupant.memberId)}</span> • <strong>${escapeHtml(occupant.fullName)}</strong> ${getGenderBadgeHtml(g)}${pairStr}`;
                     banner.classList.remove('hidden');
                 }
                 return;
@@ -9901,11 +9898,6 @@
                     if (!seatMap.has(a) && !seatMap.has(b)) pairPool.push([a, b]);
                 }
                 if (pairPool.length === 0) {
-                    // Rear 5-seat bench fallback (38-37 or 37-36)
-                    if (!seatMap.has(38) && !seatMap.has(37)) pairPool.push([38, 37]);
-                    if (!seatMap.has(37) && !seatMap.has(36)) pairPool.push([37, 36]);
-                }
-                if (pairPool.length === 0) {
                     const otherBus = targetBus === 1 ? 2 : 1;
                     showToast(`รถบัสคันที่ ${targetBus} ไม่มีที่นั่งคู่ว่างแล้ว กรุณาสลับไปรถบัสคันที่ ${otherBus} เพื่อกดสุ่ม`, 'warning');
                     return;
@@ -9915,7 +9907,7 @@
             } else {
                 // Solo member: pick any free seat on activeBusNumber
                 const seatMap = getBusSeatBookingsMap(targetBus);
-                for (let s = 1; s <= 45; s++) {
+                for (let s = 1; s <= BUS_SEATS_PER_BUS; s++) {
                     if (!seatMap.has(s)) candidates.push([s, null]);
                 }
                 if (candidates.length === 0) {
@@ -10212,7 +10204,7 @@
                 rows.push([
                     `คันที่ ${m.busNumber}`,
                     String(m.busSeat).padStart(2, '0'),
-                    Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง',
+                    Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง',
                     getSeatPositionLabel(m.busSeat),
                     m.memberId || '-',
                     m.fullName || '-',
@@ -10232,19 +10224,137 @@
         };
 
         function getBusReportBusesAndData() {
-            const filterVal = document.getElementById('bus-roster-filter')?.value || 'all';
-            let targetBuses = [1, 2];
-            if (filterVal === '1') targetBuses = [1];
-            else if (filterVal === '2') targetBuses = [2];
-            else if (filterVal === 'active') targetBuses = [activeBusNumber];
-
+            const targetBuses = [1, 2];
             const byBus = {};
             for (const b of targetBuses) {
                 byBus[b] = membersData
-                    .filter(m => Number(m.busNumber) === b && Number(m.busSeat) >= 1 && Number(m.busSeat) <= 45 && m.status !== 'declined' && m.status !== 'expired')
+                    .filter(m => Number(m.busNumber) === b && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS && m.status !== 'declined' && m.status !== 'expired')
                     .sort((a, bItem) => Number(a.busSeat) - Number(bItem.busSeat));
             }
             return { targetBuses, byBus };
+        }
+
+        function escapeExcelXml(val) {
+            return String(val ?? '')
+                .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&apos;')
+                .replace(/\r?\n/g, '&#10;');
+        }
+
+        function excelXmlCell(text, styleId = 'Default', mergeAcross = 0, type = 'String') {
+            const mergeAttr = mergeAcross > 0 ? ` ss:MergeAcross="${mergeAcross}"` : '';
+            const styleAttr = styleId ? ` ss:StyleID="${styleId}"` : '';
+            if (text === '' || text === null || text === undefined) {
+                return `<Cell${styleAttr}${mergeAttr}/>`;
+            }
+            return `<Cell${styleAttr}${mergeAttr}><Data ss:Type="${type}">${escapeExcelXml(text)}</Data></Cell>`;
+        }
+
+        function buildExcelBusSeatCell(n, seatMap, isAisleLabel = false) {
+            if (n === null) return '';
+            if (typeof n === 'string') {
+                const isExit = n.includes('ฉุกเฉิน');
+                const span = n === 'ทางออกฉุกเฉิน' ? 1 : 2;
+                return excelXmlCell(n, isExit ? 'facExit' : 'fac', span - 1);
+            }
+            const isSeatObj = typeof n === 'object' && n !== null && n.seat;
+            const seatNum = isSeatObj ? Number(n.seat) : Number(n);
+            const mergeAcross = isSeatObj ? Math.max(0, (n.span || 1) - 1) : 0;
+            if (!seatNum) {
+                return excelXmlCell(isAisleLabel ? 'ทางเดิน' : '', 'aisle');
+            }
+            const occ = seatMap.get(seatNum);
+            const numStr = String(seatNum).padStart(2, '0');
+            if (occ) {
+                const g = getMemberGender(occ);
+                const gSymbol = g === 'ชาย' ? ' (♂)' : (g === 'หญิง' ? ' (♀)' : '');
+                const label = `ที่นั่ง ${numStr}${gSymbol}\n${occ.memberId || '-'}\n${occ.fullName || '-'}`;
+                return excelXmlCell(label, 'seatBooked', mergeAcross);
+            }
+            const isWin = BUS_WINDOW_SEATS.has(seatNum);
+            const posLabel = isWin ? 'ว่าง (ริมหน้าต่าง)' : 'ว่าง (ริมทางเดิน)';
+            return excelXmlCell(`ที่นั่ง ${numStr}\n${posLabel}`, isWin ? 'seatWin' : 'seatFree', mergeAcross);
+        }
+
+        function buildExcelBusLayoutWorksheet(busNum, list, thaiDate) {
+            const seatMap = new Map(list.map(m => [Number(m.busSeat), m]));
+            const maleCount = list.filter(m => getMemberGender(m) === 'ชาย').length;
+            const femaleCount = list.filter(m => getMemberGender(m) === 'หญิง').length;
+            const upperCount = list.filter(m => Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT).length;
+            const lowerCount = list.filter(m => Number(m.busSeat) > BUS_UPPER_SEAT_COUNT).length;
+
+            // Upper deck: 16 rows (each 5 columns)
+            const upperRowsXml = [
+                { h: 24, xml: excelXmlCell(`รถบัสคันที่ ${busNum} • ชั้นบน (${BUS_UPPER_SEAT_COUNT} ที่นั่ง)`, 'deckTitle', 4) },
+                { h: 22, xml: excelXmlCell('↑ ด้านหน้ารถ (TV)', 'busFront', 4) },
+                { h: 18, xml: excelXmlCell('◀ หน้าต่างซ้าย', 'winBarL', 1) + excelXmlCell('', 'aisle') + excelXmlCell('หน้าต่างขวา ▶', 'winBarR', 1) },
+                { h: 24, xml: excelXmlCell('ประตูหน้า / บันได', 'fac', 1) + excelXmlCell('', 'spacer', 2) },
+                ...BUS_UPPER_ROWS.map((row, rIdx) => ({
+                    h: 48,
+                    xml: row.map((n, cIdx) => buildExcelBusSeatCell(n, seatMap, n === 0 && cIdx === 2 && rIdx === 2)).join('')
+                })),
+                { h: 22, xml: excelXmlCell('ด้านท้ายรถ', 'busRear', 4) }
+            ];
+
+            // Lower deck + Legend: 16 rows (each 5 columns) aligned beside upper deck
+            const lowerRowsXml = [
+                excelXmlCell(`รถบัสคันที่ ${busNum} • ชั้นล่าง (${BUS_LOWER_SEAT_COUNT} ที่นั่ง)`, 'deckTitle', 4),
+                excelXmlCell('↑ ด้านหน้ารถ (TV)', 'busFront', 4),
+                excelXmlCell('◀ หน้าต่างซ้าย', 'winBarL', 1) + excelXmlCell('', 'aisle') + excelXmlCell('หน้าต่างขวา ▶', 'winBarR', 1),
+                excelXmlCell('โซฟาด้านหน้า', 'fac', 4),
+                excelXmlCell('โต๊ะ', 'fac', 1) + excelXmlCell('', 'aisle') + excelXmlCell('โต๊ะ', 'fac', 1),
+                ...BUS_LOWER_ROWS.map(row => row.map(n => buildExcelBusSeatCell(n, seatMap, false)).join('')),
+                excelXmlCell('ประตูกลาง / บันได', 'fac', 1) + excelXmlCell('', 'aisle') + excelXmlCell('ห้องน้ำ', 'fac', 1),
+                excelXmlCell('ทางออกฉุกเฉิน', 'facExit', 4),
+                excelXmlCell('จุดบริการเครื่องดื่ม', 'fac', 4),
+                excelXmlCell('โซฟา AIRBUS · STAFF ONLY', 'fac', 4),
+                excelXmlCell('ด้านท้ายรถ', 'busRear', 4),
+                excelXmlCell('', 'spacer', 4),
+                excelXmlCell('คำอธิบายสัญลักษณ์สี', 'legendHeader', 4),
+                excelXmlCell('ว่าง (ริมหน้าต่าง)', 'seatWin', 1) + excelXmlCell('', 'spacer') + excelXmlCell('ว่าง (ริมทางเดิน)', 'seatFree', 1),
+                excelXmlCell('จองแล้ว (♂ ชาย / ♀ หญิง)', 'seatBooked', 1) + excelXmlCell('', 'spacer') + excelXmlCell('ทางออกฉุกเฉิน', 'facExit', 1)
+            ];
+
+            const combinedRowsXml = upperRowsXml.map((uRow, idx) =>
+                `<Row ss:Height="${uRow.h}">${uRow.xml}${excelXmlCell('', 'spacer')}${lowerRowsXml[idx] || excelXmlCell('', 'spacer', 4)}</Row>`
+            ).join('');
+
+            return `
+            <Worksheet ss:Name="ผังรถบัส คันที่ ${busNum}">
+                <Table>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="52"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="24"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="52"/>
+                    <Column ss:Width="118"/>
+                    <Column ss:Width="118"/>
+                    <Row ss:Height="26">${excelXmlCell('สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด', 'titleOrg', 10)}</Row>
+                    <Row ss:Height="22">${excelXmlCell(`ผังที่นั่งรถบัสคันที่ ${busNum} (รถบัส 2 ชั้น ${BUS_SEATS_PER_BUS} ที่นั่ง) • โครงการศึกษาดูงาน ประจำปี 2570`, 'titleSub', 10)}</Row>
+                    <Row ss:Height="20">${excelXmlCell(`พิมพ์ข้อมูลเมื่อวันที่ ${thaiDate} • จองแล้ว ${list.length} / ${BUS_SEATS_PER_BUS} ที่นั่ง (ชั้นบน ${upperCount} / ชั้นล่าง ${lowerCount} • ชาย ${maleCount} คน / หญิง ${femaleCount} คน • ว่าง ${BUS_SEATS_PER_BUS - list.length} ที่นั่ง)`, 'titleMeta', 10)}</Row>
+                    <Row ss:Height="10">${excelXmlCell('', 'spacer', 10)}</Row>
+                    ${combinedRowsXml}
+                </Table>
+                <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+                    <PageSetup>
+                        <Layout x:Orientation="Landscape"/>
+                        <PageMargins x:Bottom="0.35" x:Left="0.35" x:Right="0.35" x:Top="0.35"/>
+                    </PageSetup>
+                    <FitToPage/>
+                    <Print>
+                        <FitWidth>1</FitWidth>
+                        <FitHeight>1</FitHeight>
+                    </Print>
+                </WorksheetOptions>
+            </Worksheet>`;
         }
 
         window.exportBusSeatsExcel = function() {
@@ -10259,7 +10369,8 @@
             let grandTotal = 0;
             let grandMale = 0;
             let grandFemale = 0;
-            let sectionsHtml = '';
+            let layoutSheetsXml = '';
+            let rosterRowsXml = '';
 
             for (const busNum of targetBuses) {
                 const list = byBus[busNum] || [];
@@ -10269,84 +10380,311 @@
                 grandMale += maleCount;
                 grandFemale += femaleCount;
 
-                const rowsHtml = list.length > 0
-                    ? list.map((m, idx) => {
+                layoutSheetsXml += buildExcelBusLayoutWorksheet(busNum, list, thaiDate);
+
+                rosterRowsXml += `
+                    <Row ss:Height="24">${excelXmlCell(`รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / ${BUS_SEATS_PER_BUS} ที่นั่ง • ชาย ${maleCount} คน • หญิง ${femaleCount} คน • ว่าง ${BUS_SEATS_PER_BUS - list.length} ที่นั่ง)`, 'secBanner', 10)}</Row>
+                    <Row ss:Height="24">
+                        ${excelXmlCell('ลำดับ', 'th')}
+                        ${excelXmlCell('รถบัส', 'th')}
+                        ${excelXmlCell('ที่นั่ง', 'th')}
+                        ${excelXmlCell('ชั้น', 'th')}
+                        ${excelXmlCell('ตำแหน่ง', 'th')}
+                        ${excelXmlCell('เลขที่สมาชิก', 'th')}
+                        ${excelXmlCell('ชื่อ - นามสกุล', 'th')}
+                        ${excelXmlCell('เพศ', 'th')}
+                        ${excelXmlCell('สังกัด', 'th')}
+                        ${excelXmlCell('เบอร์โทรศัพท์', 'th')}
+                        ${excelXmlCell('คู่ที่นั่ง', 'th')}
+                    </Row>`;
+
+                if (list.length > 0) {
+                    rosterRowsXml += list.map((m, idx) => {
                         const pairInfo = getPairedSeatPartnerForBooking(m);
                         const partnerTxt = pairInfo
                             ? `${pairInfo.partner.memberId} ${pairInfo.partner.fullName}${pairInfo.partner.busSeat ? ` (คัน ${pairInfo.partner.busNumber} #${String(pairInfo.partner.busSeat).padStart(2, '0')})` : ''}`
                             : '-';
                         return `
-                            <tr>
-                                <td style="text-align:center;">${idx + 1}</td>
-                                <td style="text-align:center;">คันที่ ${busNum}</td>
-                                <td style="text-align:center;font-weight:bold;mso-number-format:'\\@';">${String(m.busSeat).padStart(2, '0')}</td>
-                                <td style="text-align:center;">${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'}</td>
-                                <td>${escapeHtml(getSeatPositionLabel(m.busSeat))}</td>
-                                <td style="text-align:center;mso-number-format:'\\@';">${escapeHtml(m.memberId || '-')}</td>
-                                <td>${escapeHtml(m.fullName || '-')}</td>
-                                <td style="text-align:center;">${escapeHtml(getMemberGender(m))}</td>
-                                <td>${escapeHtml(m.affiliation || '-')}</td>
-                                <td style="mso-number-format:'\\@';">${escapeHtml(normalizeThaiPhoneForReport(m.phone) || '-')}</td>
-                                <td>${escapeHtml(partnerTxt)}</td>
-                            </tr>
-                        `;
-                    }).join('')
-                    : `<tr><td colspan="11" style="text-align:center;color:#64748b;padding:12px;">ยังไม่มีผู้โดยสารที่จองที่นั่งบนรถบัสคันที่ ${busNum}</td></tr>`;
+                        <Row ss:Height="22">
+                            ${excelXmlCell(String(idx + 1), 'tdC', 0, 'Number')}
+                            ${excelXmlCell(`คันที่ ${busNum}`, 'tdC')}
+                            ${excelXmlCell(String(m.busSeat).padStart(2, '0'), 'tdCB')}
+                            ${excelXmlCell(Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง', 'tdC')}
+                            ${excelXmlCell(getSeatPositionLabel(m.busSeat), 'td')}
+                            ${excelXmlCell(m.memberId || '-', 'tdC')}
+                            ${excelXmlCell(m.fullName || '-', 'td')}
+                            ${excelXmlCell(getMemberGender(m), 'tdC')}
+                            ${excelXmlCell(m.affiliation || '-', 'td')}
+                            ${excelXmlCell(normalizeThaiPhoneForReport(m.phone) || '-', 'tdC')}
+                            ${excelXmlCell(partnerTxt, 'td')}
+                        </Row>`;
+                    }).join('');
+                } else {
+                    rosterRowsXml += `<Row ss:Height="24">${excelXmlCell(`ยังไม่มีผู้โดยสารที่จองที่นั่งบนรถบัสคันที่ ${busNum}`, 'tdMuted', 10)}</Row>`;
+                }
 
-                sectionsHtml += `
-                    <tr><td colspan="11" style="background:#dbeafe;color:#1e3a8a;font-weight:bold;font-size:13pt;padding:8px;">รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / 45 ที่นั่ง • ชาย ${maleCount} คน • หญิง ${femaleCount} คน • ว่าง ${45 - list.length} ที่นั่ง)</td></tr>
-                    <tr style="background:#1e3a8a;color:#ffffff;font-weight:bold;text-align:center;">
-                        <th>ลำดับ</th>
-                        <th>รถบัส</th>
-                        <th>ที่นั่ง</th>
-                        <th>ชั้น</th>
-                        <th>ตำแหน่ง</th>
-                        <th>เลขที่สมาชิก</th>
-                        <th>ชื่อ - นามสกุล</th>
-                        <th>เพศ</th>
-                        <th>สังกัด</th>
-                        <th>เบอร์โทรศัพท์</th>
-                        <th>คู่ที่นั่ง</th>
-                    </tr>
-                    ${rowsHtml}
-                    <tr style="background:#f1f5f9;font-weight:bold;">
-                        <td colspan="11" style="padding:6px;">สรุปรถบัสคันที่ ${busNum}: ผู้โดยสาร ${list.length} คน (ชาย ${maleCount} คน / หญิง ${femaleCount} คน) • ที่นั่งว่าง ${45 - list.length} ที่นั่ง</td>
-                    </tr>
-                    <tr><td colspan="11" style="border:none;height:12px;"></td></tr>
-                `;
+                rosterRowsXml += `
+                    <Row ss:Height="22">${excelXmlCell(`สรุปรถบัสคันที่ ${busNum}: ผู้โดยสาร ${list.length} คน (ชาย ${maleCount} คน / หญิง ${femaleCount} คน) • ที่นั่งว่าง ${BUS_SEATS_PER_BUS - list.length} ที่นั่ง`, 'summary', 10)}</Row>
+                    <Row ss:Height="12">${excelXmlCell('', 'spacer', 10)}</Row>`;
             }
 
-            const excelHtml = `
-                <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">
-                <head>
-                    <meta charset="UTF-8">
-                    <style>
-                        body { font-family: 'Sarabun', 'TH SarabunPSK', Tahoma, sans-serif; font-size: 11pt; }
-                        table { border-collapse: collapse; width: 100%; }
-                        th, td { border: 1px solid #cbd5e1; padding: 5px 8px; vertical-align: middle; }
-                    </style>
-                </head>
-                <body>
-                    <table>
-                        <tr><td colspan="11" style="border:none;font-size:15pt;font-weight:bold;color:#1e3a8a;text-align:center;">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</td></tr>
-                        <tr><td colspan="11" style="border:none;font-size:13pt;font-weight:bold;text-align:center;">รายงานรายชื่อผู้โดยสารและที่นั่งรถบัส 2 ชั้น • โครงการศึกษาดูงาน ประจำปี 2570</td></tr>
-                        <tr><td colspan="11" style="border:none;font-size:10pt;color:#475569;text-align:center;">พิมพ์ข้อมูลเมื่อวันที่ ${escapeHtml(thaiDate)} • รวมผู้โดยสารทั้งหมด ${grandTotal} คน (ชาย ${grandMale} คน / หญิง ${grandFemale} คน)</td></tr>
-                        <tr><td colspan="11" style="border:none;height:10px;"></td></tr>
-                        ${sectionsHtml}
-                    </table>
-                </body>
-                </html>
-            `;
+            const workbookXml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:html="http://www.w3.org/TR/REC-html40">
+    <Styles>
+        <Style ss:ID="Default" ss:Name="Normal">
+            <Alignment ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Color="#0f172a"/>
+        </Style>
+        <Style ss:ID="spacer">
+            <Alignment ss:Vertical="Center"/>
+        </Style>
+        <Style ss:ID="titleOrg">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="15" ss:Bold="1" ss:Color="#1e3a8a"/>
+        </Style>
+        <Style ss:ID="titleSub">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="13" ss:Bold="1" ss:Color="#0f172a"/>
+        </Style>
+        <Style ss:ID="titleMeta">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Color="#475569"/>
+        </Style>
+        <Style ss:ID="deckTitle">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="12" ss:Bold="1" ss:Color="#1e3a8a"/>
+            <Interior ss:Color="#dbeafe" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="busFront">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Bold="1" ss:Color="#ffffff"/>
+            <Interior ss:Color="#1e3a8a" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="winBarL">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="9" ss:Bold="1" ss:Color="#1d4ed8"/>
+            <Interior ss:Color="#eff6ff" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="winBarR">
+            <Alignment ss:Horizontal="Right" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="9" ss:Bold="1" ss:Color="#1d4ed8"/>
+            <Interior ss:Color="#eff6ff" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="busRear">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Bold="1" ss:Color="#475569"/>
+            <Interior ss:Color="#f1f5f9" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="aisle">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Font ss:FontName="Sarabun" ss:Size="9" ss:Color="#64748b"/>
+            <Interior ss:Color="#f8fafc" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="fac">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Bold="1" ss:Color="#334155"/>
+            <Interior ss:Color="#e2e8f0" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="facExit">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f59e0b"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f59e0b"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f59e0b"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f59e0b"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Bold="1" ss:Color="#92400e"/>
+            <Interior ss:Color="#fef3c7" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="seatWin">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#60a5fa"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#60a5fa"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#60a5fa"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#60a5fa"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Color="#1e3a8a"/>
+            <Interior ss:Color="#dbeafe" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="seatFree">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#86efac"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#86efac"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#86efac"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#86efac"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Color="#14532d"/>
+            <Interior ss:Color="#dcfce7" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="seatBooked">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f87171"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f87171"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f87171"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#f87171"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Bold="1" ss:Color="#7f1d1d"/>
+            <Interior ss:Color="#fee2e2" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="legendHeader">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="10" ss:Bold="1" ss:Color="#1e3a8a"/>
+            <Interior ss:Color="#f1f5f9" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="secBanner">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#94a3b8"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="12" ss:Bold="1" ss:Color="#1e3a8a"/>
+            <Interior ss:Color="#dbeafe" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="th">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#1e3a8a"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Bold="1" ss:Color="#ffffff"/>
+            <Interior ss:Color="#1e3a8a" ss:Pattern="Solid"/>
+        </Style>
+        <Style ss:ID="td">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Color="#0f172a"/>
+        </Style>
+        <Style ss:ID="tdC">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Color="#0f172a"/>
+        </Style>
+        <Style ss:ID="tdCB">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Bold="1" ss:Color="#0f172a"/>
+        </Style>
+        <Style ss:ID="tdMuted">
+            <Alignment ss:Horizontal="Center" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Color="#64748b"/>
+        </Style>
+        <Style ss:ID="summary">
+            <Alignment ss:Horizontal="Left" ss:Vertical="Center"/>
+            <Borders>
+                <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+                <Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1" ss:Color="#cbd5e1"/>
+            </Borders>
+            <Font ss:FontName="Sarabun" ss:Size="11" ss:Bold="1" ss:Color="#0f172a"/>
+            <Interior ss:Color="#f1f5f9" ss:Pattern="Solid"/>
+        </Style>
+    </Styles>
+    ${layoutSheetsXml}
+    <Worksheet ss:Name="รายชื่อผู้โดยสาร 2 คัน">
+        <Table>
+            <Column ss:Width="46"/>
+            <Column ss:Width="65"/>
+            <Column ss:Width="52"/>
+            <Column ss:Width="62"/>
+            <Column ss:Width="92"/>
+            <Column ss:Width="84"/>
+            <Column ss:Width="175"/>
+            <Column ss:Width="54"/>
+            <Column ss:Width="165"/>
+            <Column ss:Width="96"/>
+            <Column ss:Width="195"/>
+            <Row ss:Height="26">${excelXmlCell('สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด', 'titleOrg', 10)}</Row>
+            <Row ss:Height="22">${excelXmlCell('รายงานรายชื่อผู้โดยสารและที่นั่งรถบัส 2 ชั้น (ทั้ง 2 คัน) • โครงการศึกษาดูงาน ประจำปี 2570', 'titleSub', 10)}</Row>
+            <Row ss:Height="20">${excelXmlCell(`พิมพ์ข้อมูลเมื่อวันที่ ${thaiDate} • รวมผู้โดยสารทั้งหมด ${grandTotal} / ${BUS_TOTAL_SEATS_ALL} คน (ชาย ${grandMale} คน / หญิง ${grandFemale} คน)`, 'titleMeta', 10)}</Row>
+            <Row ss:Height="10">${excelXmlCell('', 'spacer', 10)}</Row>
+            ${rosterRowsXml}
+        </Table>
+        <WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel">
+            <PageSetup>
+                <Layout x:Orientation="Landscape"/>
+                <PageMargins x:Bottom="0.4" x:Left="0.35" x:Right="0.35" x:Top="0.4"/>
+            </PageSetup>
+            <FitToPage/>
+            <Print>
+                <FitWidth>1</FitWidth>
+                <FitHeight>0</FitHeight>
+            </Print>
+        </WorksheetOptions>
+    </Worksheet>
+</Workbook>`;
 
-            const blob = new Blob(['\ufeff' + excelHtml], { type: 'application/vnd.ms-excel;charset=utf-8' });
+            const blob = new Blob(['\ufeff' + workbookXml], { type: 'application/vnd.ms-excel;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            const scopeTag = targetBuses.length === 2 ? '2คัน' : `คันที่${targetBuses[0]}`;
             a.href = url;
-            a.download = `รายงานที่นั่งรถบัส_${scopeTag}_${getTodayLocalDateKey()}.xls`;
+            a.download = `ผังและรายชื่อที่นั่งรถบัส_2คัน_${getTodayLocalDateKey()}.xls`;
             a.click();
             setTimeout(() => URL.revokeObjectURL(url), 1000);
-            showToast(`ส่งออกไฟล์ Excel รายงานที่นั่งรถบัส (${scopeTag}) เรียบร้อยแล้ว`, 'success');
+            showToast('ส่งออกไฟล์ Excel ผังที่นั่งและรายชื่อรถบัสทั้ง 2 คันเรียบร้อยแล้ว', 'success');
         };
 
         function buildPrintBusDeckHtml(busNum, which, seatMap) {
@@ -10359,9 +10697,12 @@
                 if (n === null) return '';
                 if (typeof n === 'string') return fac(n, n === 'ทางออกฉุกเฉิน' ? 1 : 2, n.includes('ฉุกเฉิน') ? 'exit' : '');
                 if (!n) return '<div class="p-aisle"></div>';
-                const occ = seatMap.get(n);
-                const isWin = BUS_WINDOW_SEATS.has(n);
-                const numStr = String(n).padStart(2, '0');
+                const seatNum = (typeof n === 'object') ? Number(n.seat) : Number(n);
+                const span = (typeof n === 'object' && n.span) ? Number(n.span) : 1;
+                const spanAttr = span > 1 ? ` style="grid-column:span ${span}"` : '';
+                const occ = seatMap.get(seatNum);
+                const isWin = BUS_WINDOW_SEATS.has(seatNum);
+                const numStr = String(seatNum).padStart(2, '0');
                 if (occ) {
                     const g = getMemberGender(occ);
                     const gBadge = g === 'ชาย'
@@ -10369,7 +10710,7 @@
                         : (g === 'หญิง' ? '<span class="p-g p-gf">♀</span>' : '');
                     const shortName = getShortDisplayName(occ.fullName);
                     return `
-                        <div class="p-seat booked">
+                        <div class="p-seat booked"${spanAttr}>
                             <div class="p-seat-top"><span class="p-num">${numStr}</span>${gBadge}</div>
                             <div class="p-mid">${escapeHtml(occ.memberId || '')}</div>
                             <div class="p-name">${escapeHtml(shortName)}</div>
@@ -10377,7 +10718,7 @@
                     `;
                 }
                 return `
-                    <div class="p-seat ${isWin ? 'win' : 'free'}">
+                    <div class="p-seat ${isWin ? 'win' : 'free'}"${spanAttr}>
                         <div class="p-num">${numStr}</div>
                         <div class="p-free-lbl">${isWin ? 'ริมกระจก' : 'ว่าง'}</div>
                     </div>
@@ -10399,7 +10740,7 @@
 
             return `
                 <div class="p-deck">
-                    <div class="p-deck-title">รถบัสคันที่ ${busNum} • ${isUpper ? 'ชั้นบน (39 ที่นั่ง)' : 'ชั้นล่าง (6 ที่นั่ง)'}</div>
+                    <div class="p-deck-title">รถบัสคันที่ ${busNum} • ${isUpper ? `ชั้นบน (${BUS_UPPER_SEAT_COUNT} ที่นั่ง)` : `ชั้นล่าง (${BUS_LOWER_SEAT_COUNT} ที่นั่ง)`}</div>
                     <div class="p-front">↑ ด้านหน้ารถ (TV)</div>
                     <div class="p-win-bar"><span>◀ หน้าต่างซ้าย</span><span>หน้าต่างขวา ▶</span></div>
                     <div class="p-grid">${topHtml}${rowsHtml}${bottomHtml}</div>
@@ -10414,6 +10755,7 @@
                 return;
             }
             const { targetBuses, byBus } = getBusReportBusesAndData();
+            const grandTotal = targetBuses.reduce((sum, b) => sum + ((byBus[b] || []).length), 0);
             const now = new Date();
             const thaiDate = `${now.getDate()} ${THAI_MONTHS[now.getMonth()]} ${now.getFullYear() + 543} เวลา ${formatThaiClockTime(now)}`;
             const officerName = projectSettings.officerName || 'เจ้าหน้าที่สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด';
@@ -10423,8 +10765,8 @@
                 const seatMap = new Map(list.map(m => [Number(m.busSeat), m]));
                 const maleCount = list.filter(m => getMemberGender(m) === 'ชาย').length;
                 const femaleCount = list.filter(m => getMemberGender(m) === 'หญิง').length;
-                const upperCount = list.filter(m => Number(m.busSeat) <= 39).length;
-                const lowerCount = list.filter(m => Number(m.busSeat) > 39).length;
+                const upperCount = list.filter(m => Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT).length;
+                const lowerCount = list.filter(m => Number(m.busSeat) > BUS_UPPER_SEAT_COUNT).length;
 
                 const tbodyHtml = list.length > 0
                     ? list.map((m, i) => {
@@ -10436,12 +10778,12 @@
                             <tr>
                                 <td class="c">${i + 1}</td>
                                 <td class="c b">${String(m.busSeat).padStart(2, '0')}</td>
-                                <td class="c">${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} (${escapeHtml(getSeatPositionLabel(m.busSeat))})</td>
+                                <td class="c">${Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} (${escapeHtml(getSeatPositionLabel(m.busSeat))})</td>
                                 <td class="c mono">${escapeHtml(m.memberId || '-')}</td>
                                 <td class="b">${escapeHtml(m.fullName || '-')}</td>
                                 <td class="c">${escapeHtml(getMemberGender(m))}</td>
                                 <td>${escapeHtml(m.affiliation || '-')}</td>
-                                <td class="c">${escapeHtml(m.phone || '-')}</td>
+                                <td class="c">${escapeHtml(normalizeThaiPhoneForReport(m.phone) || '-')}</td>
                                 <td>${escapeHtml(partnerTxt)}</td>
                             </tr>
                         `;
@@ -10467,12 +10809,12 @@
                     <div class="report-section ${idx > 0 ? 'page-break' : ''}">
                         <div class="doc-header">
                             <div class="org">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
-                            <div class="title">ผังที่นั่งรถบัสคันที่ ${busNum} (รถบัส 2 ชั้น 45 ที่นั่ง)</div>
+                            <div class="title">ผังที่นั่งรถบัสคันที่ ${busNum} (รถบัส 2 ชั้น ${BUS_SEATS_PER_BUS} ที่นั่ง)</div>
                             <div class="sub">โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 • พิมพ์เมื่อวันที่ ${escapeHtml(thaiDate)}</div>
                         </div>
                         <div class="kpi-row">
-                            <div class="kpi"><span>จองแล้ว</span><strong>${list.length} / 45</strong></div>
-                            <div class="kpi"><span>ที่นั่งว่าง</span><strong>${45 - list.length}</strong></div>
+                            <div class="kpi"><span>จองแล้ว</span><strong>${list.length} / ${BUS_SEATS_PER_BUS}</strong></div>
+                            <div class="kpi"><span>ที่นั่งว่าง</span><strong>${BUS_SEATS_PER_BUS - list.length}</strong></div>
                             <div class="kpi"><span>ชั้นบน / ชั้นล่าง</span><strong>${upperCount} / ${lowerCount}</strong></div>
                             <div class="kpi"><span>ชาย / หญิง</span><strong>${maleCount} / ${femaleCount}</strong></div>
                         </div>
@@ -10483,7 +10825,7 @@
                     <div class="report-section page-break">
                         <div class="doc-header">
                             <div class="org">สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด</div>
-                            <div class="title">รายชื่อผู้โดยสารและตำแหน่งที่นั่ง — รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / 45 ที่นั่ง)</div>
+                            <div class="title">รายชื่อผู้โดยสารและตำแหน่งที่นั่ง — รถบัสคันที่ ${busNum} (จองแล้ว ${list.length} / ${BUS_SEATS_PER_BUS} ที่นั่ง)</div>
                             <div class="sub">โครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี 2570 • พิมพ์เมื่อวันที่ ${escapeHtml(thaiDate)}</div>
                         </div>
                         <table>
@@ -10529,7 +10871,9 @@
     @page { size: A4 portrait; margin: 10mm; }
     * { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
     body { font-family: 'Sarabun', 'TH SarabunPSK', sans-serif; color: #0f172a; margin: 0; padding: 14px; background: #f8fafc; font-size: 12.5px; }
-    .toolbar { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 12px; }
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .toolbar-info { font-size: 13px; font-weight: 700; color: #1e3a8a; background: #dbeafe; border: 1px solid #93c5fd; padding: 6px 12px; border-radius: 8px; }
+    .toolbar-actions { display: flex; gap: 8px; }
     .toolbar button { padding: 8px 16px; border-radius: 8px; border: none; font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
     .btn-print { background: #1e3a8a; color: #fff; }
     .btn-close { background: #e2e8f0; color: #334155; }
@@ -10595,8 +10939,11 @@
 </head>
 <body>
     <div class="toolbar">
-        <button class="btn-print" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button>
-        <button class="btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        <div class="toolbar-info">รายงานครบทั้ง 2 คัน (รถบัสคันที่ 1 และ คันที่ 2 • จองแล้วรวม ${grandTotal} / ${BUS_TOTAL_SEATS_ALL} ที่นั่ง)</div>
+        <div class="toolbar-actions">
+            <button class="btn-print" onclick="window.print()">พิมพ์ / บันทึกเป็น PDF (ทั้ง 2 คัน)</button>
+            <button class="btn-close" onclick="window.close()">ปิดหน้าต่าง</button>
+        </div>
     </div>
     ${busPagesHtml}
     <script>
@@ -10620,10 +10967,19 @@
             }
             if (!n) return '<div class="bus-aisle"></div>';
 
-            const occupant = seatMap.get(n);
-            const isWin = BUS_WINDOW_SEATS.has(n);
-            const isSelected = selectedBusSeatNum === n;
-            const isPartnerSelected = selectedBusPartnerSeatNum === n;
+            const seatNum = (typeof n === 'object') ? Number(n.seat) : Number(n);
+            const span = (typeof n === 'object' && n.span) ? Number(n.span) : 1;
+            const makeStyleAttr = (extra = '') => {
+                const parts = [];
+                if (span > 1) parts.push(`grid-column:span ${span}`);
+                if (extra) parts.push(extra);
+                return parts.length ? ` style="${parts.join(';')}"` : '';
+            };
+
+            const occupant = seatMap.get(seatNum);
+            const isWin = BUS_WINDOW_SEATS.has(seatNum);
+            const isSelected = selectedBusSeatNum === seatNum;
+            const isPartnerSelected = selectedBusPartnerSeatNum === seatNum;
             const activePartnerId = (activeBooker && getPairedSeatPartnerForBooking(activeBooker)?.partner?.id) || null;
             const isOwn = Boolean(occupant && activeBooker && occupant.id === activeBooker.id);
             const isOwnPartner = Boolean(occupant && activePartnerId && occupant.id === activePartnerId);
@@ -10636,14 +10992,14 @@
             if (isSelected) cls += ' selected';
             if (isPartnerSelected) cls += ' partner-selected';
 
-            const seatNumStr = String(n).padStart(2, '0');
+            const seatNumStr = String(seatNum).padStart(2, '0');
             if (occupant) {
                 if (canSeeDetails) {
                     const gender = getMemberGender(occupant);
                     const shortName = getShortDisplayName(occupant.fullName);
                     const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | ${occupant.memberId} | ${occupant.fullName} (${gender})`;
                     return `
-                        <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="${escapeHtml(tip)}">
+                        <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="${escapeHtml(tip)}"${makeStyleAttr()}>
                             <div class="flex items-center gap-1">
                                 <span class="bus-seat-num">${seatNumStr}</span>
                                 ${getGenderBadgeHtml(gender, true)}
@@ -10655,7 +11011,7 @@
                 }
                 // Member view of another person's booked seat: privacy-protected ("ไม่ว่าง" only)
                 return `
-                    <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} - ไม่ว่าง" style="cursor:default">
+                    <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} - ไม่ว่าง"${makeStyleAttr('cursor:default')}>
                         <span class="bus-seat-num">${seatNumStr}</span>
                         <i class="fa-solid fa-lock text-[11px] opacity-75 my-0.5"></i>
                         <span class="bus-seat-meta font-semibold">ไม่ว่าง</span>
@@ -10665,13 +11021,13 @@
 
             const statusSub = isSelected
                 ? (isBusRandomizing ? 'กำลังสุ่ม...' : 'กำลังเลือก')
-                : (isPartnerSelected ? (isBusRandomizing ? 'กำลังสุ่ม...' : 'ที่นั่งคู่') : (isWin ? 'ว่าง·ริมกระจก' : (n === 37 ? 'ว่าง·กลาง' : 'ว่าง')));
-            const cursorStyle = !isAdminAuthenticated ? ' style="cursor:default"' : '';
+                : (isPartnerSelected ? (isBusRandomizing ? 'กำลังสุ่ม...' : 'ที่นั่งคู่') : (isWin ? 'ว่าง·ริมกระจก' : 'ว่าง'));
+            const freeStyleAttr = makeStyleAttr(!isAdminAuthenticated ? 'cursor:default' : '');
             const freeTip = isAdminAuthenticated
-                ? `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(n)}) - ว่าง (คลิกเพื่อจัดที่นั่ง)`
-                : `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(n)}) - ว่าง`;
+                ? `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(seatNum)}) - ว่าง (คลิกเพื่อจัดที่นั่ง)`
+                : `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} (${getSeatPositionLabel(seatNum)}) - ว่าง`;
             return `
-                <button type="button" class="${cls}" onclick="handleBusSeatClick(${n})" title="${escapeHtml(freeTip)}"${cursorStyle}>
+                <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="${escapeHtml(freeTip)}"${freeStyleAttr}>
                     ${BUS_SEAT_SVG}
                     <span class="bus-seat-num">${seatNumStr}</span>
                     <span class="bus-seat-meta">${statusSub}</span>
@@ -10698,7 +11054,7 @@
             return `
                 <div class="bus-deck">
                     <div class="font-prompt font-bold text-sm sm:text-base text-[#1e3a8a] mb-2">
-                        รถบัสคันที่ ${activeBusNumber} • ${isUpper ? 'ชั้นบน · 39 ที่นั่ง' : 'ชั้นล่าง · 6 ที่นั่ง'}
+                        รถบัสคันที่ ${activeBusNumber} • ${isUpper ? `ชั้นบน · ${BUS_UPPER_SEAT_COUNT} ที่นั่ง` : `ชั้นล่าง · ${BUS_LOWER_SEAT_COUNT} ที่นั่ง`}
                     </div>
                     <div class="bus-front">↑ ด้านหน้ารถ<br><span class="text-[11px] text-sky-200 font-normal">TV</span></div>
                     <div class="bus-window-label"><span>◀ หน้าต่างซ้าย</span><span>หน้าต่างขวา ▶</span></div>
@@ -10772,7 +11128,7 @@
                             คันที่ ${escapeHtml(m.busNumber)} • ที่นั่ง ${String(m.busSeat).padStart(2, '0')}
                         </td>
                         <td class="py-2.5 px-3 whitespace-nowrap text-xs text-slate-600">
-                            ${Number(m.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(m.busSeat)}
+                            ${Number(m.busSeat) <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(m.busSeat)}
                         </td>
                         <td class="py-2.5 px-3 font-mono font-semibold text-slate-700">${escapeHtml(m.memberId)}</td>
                         <td class="py-2.5 px-3 font-semibold text-slate-900">${escapeHtml(m.fullName)}</td>
@@ -10847,9 +11203,9 @@
             const elTotalAll = document.getElementById('bus-total-booked-all');
             if (elTotalAll) elTotalAll.textContent = totalBookedAll;
             if (document.getElementById('bus-1-booked-count')) document.getElementById('bus-1-booked-count').textContent = b1Booked;
-            if (document.getElementById('bus-1-free-count')) document.getElementById('bus-1-free-count').textContent = 45 - b1Booked;
+            if (document.getElementById('bus-1-free-count')) document.getElementById('bus-1-free-count').textContent = Math.max(0, BUS_SEATS_PER_BUS - b1Booked);
             if (document.getElementById('bus-2-booked-count')) document.getElementById('bus-2-booked-count').textContent = b2Booked;
-            if (document.getElementById('bus-2-free-count')) document.getElementById('bus-2-free-count').textContent = 45 - b2Booked;
+            if (document.getElementById('bus-2-free-count')) document.getElementById('bus-2-free-count').textContent = Math.max(0, BUS_SEATS_PER_BUS - b2Booked);
 
             const btn1 = document.getElementById('btn-select-bus-1');
             const btn2 = document.getElementById('btn-select-bus-2');
@@ -10867,7 +11223,7 @@
             const chosenCount = (selectedBusSeatNum ? 1 : 0) + (selectedBusPartnerSeatNum ? 1 : 0);
             if (document.getElementById('bus-stat-booked')) document.getElementById('bus-stat-booked').textContent = activeMap.size;
             if (document.getElementById('bus-stat-chosen')) document.getElementById('bus-stat-chosen').textContent = chosenCount;
-            if (document.getElementById('bus-stat-free')) document.getElementById('bus-stat-free').textContent = Math.max(0, 45 - activeMap.size - chosenCount);
+            if (document.getElementById('bus-stat-free')) document.getElementById('bus-stat-free').textContent = Math.max(0, BUS_SEATS_PER_BUS - activeMap.size - chosenCount);
 
             // Toggle Admin vs Member guide panel, legend badges & passenger table
             const adminBox = document.getElementById('bus-admin-controls');
@@ -10999,7 +11355,7 @@
                             ? ` <button type="button" onclick="selectActiveBus(${Number(activeBooker.busNumber)})" class="ml-2 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-prompt font-semibold transition"><i class="fa-solid fa-bus"></i> ดูที่นั่งของท่าน (คันที่ ${activeBooker.busNumber})</button>`
                             : '';
                         if (rndStatus) {
-                            rndStatus.innerHTML = `<div class="text-emerald-800 text-sm sm:text-base"><i class="fa-solid fa-circle-check mr-1.5"></i>ท่านได้รับที่นั่งแล้ว: <strong>รถบัสคันที่ ${activeBooker.busNumber} ที่นั่ง ${mySeatStr}</strong> (${Number(activeBooker.busSeat) <= 39 ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(activeBooker.busSeat)})${partnerTxt}${jumpBtnHtml}</div><div class="text-xs text-slate-500 mt-1">1 สิทธิจองได้ 1 ที่นั่งเท่านั้น (ไม่สามารถสุ่มซ้ำหรือจองอีกคันได้ หากต้องการเปลี่ยนแปลงกรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ)</div>`;
+                            rndStatus.innerHTML = `<div class="text-emerald-800 text-sm sm:text-base"><i class="fa-solid fa-circle-check mr-1.5"></i>ท่านได้รับที่นั่งแล้ว: <strong>รถบัสคันที่ ${activeBooker.busNumber} ที่นั่ง ${mySeatStr}</strong> (${Number(activeBooker.busSeat) <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(activeBooker.busSeat)})${partnerTxt}${jumpBtnHtml}</div><div class="text-xs text-slate-500 mt-1">1 สิทธิจองได้ 1 ที่นั่งเท่านั้น (ไม่สามารถสุ่มซ้ำหรือจองอีกคันได้ หากต้องการเปลี่ยนแปลงกรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ)</div>`;
                         }
                         if (rndActions) rndActions.classList.add('hidden');
                     } else {
