@@ -2342,6 +2342,9 @@
                             </select>
                         </div>
                         <div class="lg:col-span-4 flex flex-wrap gap-2 justify-start lg:justify-end">
+                            <button type="button" onclick="selectLocalBackupFolder()" class="px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5" title="เลือกโฟลเดอร์ในเครื่อง (เช่น D:\dashboard\satun-coop-2570-main\backups) เพื่อเขียนไฟล์ JSON อัตโนมัติ">
+                                <i class="fa-solid fa-folder-open"></i> <span id="btn-local-folder-label">เลือกโฟลเดอร์ในเครื่อง</span>
+                            </button>
                             <button type="button" onclick="runAutoBackupNow(true)" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
                                 <i class="fa-solid fa-cloud-arrow-up"></i> สำรองข้อมูลทันที
                             </button>
@@ -8313,6 +8316,46 @@
         let autoBackupInFlight = false;
         let lastAutoBackupFingerprint = '';
         let lastAutoBackupTimestampMs = 0;
+        let selectedBackupDirHandle = null;
+
+        window.selectLocalBackupFolder = async function() {
+            if (!isAdminAuthenticated) return;
+            if (typeof window.showDirectoryPicker !== 'function') {
+                showToast('เบราว์เซอร์นี้ไม่รองรับการเลือกโฟลเดอร์โดยตรง (แนะนำใช้ Chrome / Edge หรือรันไฟล์ run-backup.bat ในโฟลเดอร์โปรเจกต์)', 'warning');
+                return;
+            }
+            try {
+                const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+                selectedBackupDirHandle = handle;
+                const lbl = document.getElementById('btn-local-folder-label');
+                if (lbl) lbl.textContent = `โฟลเดอร์: ${handle.name}`;
+                showToast(`เชื่อมต่อโฟลเดอร์ "${handle.name}" แล้ว ระบบจะบันทึกไฟล์ JSON ลงโฟลเดอร์นี้อัตโนมัติทุกครั้งที่สำรองข้อมูล`, 'success');
+                await runAutoBackupNow(true, `สำรองลงโฟลเดอร์ ${handle.name}`);
+            } catch (err) {
+                if (err?.name !== 'AbortError') {
+                    console.warn('Directory picker error:', err);
+                    showToast('ไม่สามารถเข้าถึงโฟลเดอร์ที่เลือกได้', 'error');
+                }
+            }
+        };
+
+        async function writeBackupToSelectedFolder(fullPayload) {
+            if (!selectedBackupDirHandle) return false;
+            try {
+                const now = new Date();
+                const pad = n => String(n).padStart(2, '0');
+                const stamp = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}_${pad(now.getHours())}-${pad(now.getMinutes())}-${pad(now.getSeconds())}`;
+                const fileName = `satun_2570_full_backup_${stamp}.json`;
+                const fileHandle = await selectedBackupDirHandle.getFileHandle(fileName, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(JSON.stringify(fullPayload, null, 2));
+                await writable.close();
+                return true;
+            } catch (err) {
+                console.warn('Write to local backup folder failed:', err);
+                return false;
+            }
+        }
 
         function openAutoBackupDB() {
             return new Promise((resolve, reject) => {
@@ -8585,7 +8628,10 @@
                     console.warn('Local IndexedDB backup failed:', idbErr);
                 }
 
-                // 2. Cloud Light Snapshot in Firestore (append-only satun_backups, strips heavy base64 images to stay < 1 MiB)
+                // 2. Write to user-selected local PC folder (e.g. D:\dashboard\satun-coop-2570-main\backups) if connected
+                const folderSaved = await writeBackupToSelectedFolder(fullPayload);
+
+                // 3. Cloud Light Snapshot in Firestore (append-only satun_backups, strips heavy base64 images to stay < 1 MiB)
                 let cloudSaved = false;
                 if (isCloudMode && db && currentUser) {
                     try {
@@ -8617,12 +8663,10 @@
                 await renderAutoBackupLists();
 
                 if (isManual) {
-                    showToast(
-                        cloudSaved
-                            ? `สำรองข้อมูลสำเร็จทั้งในเครื่องและบน Cloud แล้ว (${confirmedCount}/${membersData.length} ราย)`
-                            : `สำรองข้อมูลในเครื่องเรียบร้อยแล้ว (${confirmedCount}/${membersData.length} ราย)`,
-                        'success'
-                    );
+                    const targets = ['ในเครื่อง'];
+                    if (folderSaved && selectedBackupDirHandle) targets.push(`โฟลเดอร์ "${selectedBackupDirHandle.name}"`);
+                    if (cloudSaved) targets.push('Cloud');
+                    showToast(`สำรองข้อมูลสำเร็จ (${targets.join(' + ')}) — ${confirmedCount}/${membersData.length} ราย`, 'success');
                 }
                 return true;
             } finally {
