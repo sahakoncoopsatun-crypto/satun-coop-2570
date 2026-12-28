@@ -922,8 +922,8 @@
                                 </div>
                             </div>
 
-                            <!-- Seat & Roommate Pairing Subsection -->
-                            <div class="mt-5 p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-4">
+                            <!-- Seat & Roommate Pairing Subsection (Hidden from members; visible to staff only) -->
+                            <div id="form-pairing-subsection" class="hidden mt-5 p-4 sm:p-5 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-4">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <div>
                                         <h4 class="text-sm font-prompt font-bold text-[#1e3a8a] flex items-center gap-2">
@@ -5254,6 +5254,11 @@
         function renderIncomingPairingAlert(member) {
             const box = document.getElementById('incoming-pairing-alert');
             if (!box) return;
+            if (!isAdminAuthenticated) {
+                box.classList.add('hidden');
+                box.innerHTML = '';
+                return;
+            }
             const requests = getIncomingPartnerRequests(member);
             if (requests.length === 0) {
                 box.classList.add('hidden');
@@ -5615,7 +5620,7 @@
                     }
                 }
                 if (managePairingCard) {
-                    if (member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed(member)) {
+                    if (isAdminAuthenticated && member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed(member)) {
                         managePairingCard.classList.remove('hidden');
                         populateManagePairingCard(member);
                     } else {
@@ -5949,6 +5954,8 @@
             document.getElementById('field-seatPartnerId').value = m.seatPartnerMemberId || '';
             document.getElementById('field-roomPartnerId').value = m.roomPartnerMemberId || '';
             document.getElementById('field-pairingNote').value = m.pairingNote || '';
+            const formPairingEl = document.getElementById('form-pairing-subsection');
+            if (formPairingEl) formPairingEl.classList.toggle('hidden', !isAdminAuthenticated);
             lookupPartnerInForm('seat');
             lookupPartnerInForm('room');
 
@@ -6528,7 +6535,7 @@
                         </div>
                     </div>
 
-                    ${m.status === 'confirmed' ? `
+                    ${(m.status === 'confirmed' && isAdminAuthenticated) ? `
                         <div class="bg-white/80 rounded-xl p-3.5 border border-black/5 grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
                             <div>
                                 <span class="text-slate-500 font-prompt">คู่ที่นั่งเดินทาง:</span>
