@@ -2217,6 +2217,83 @@
                     </div>
                 </div>
 
+                <!-- 3.25 Automatic Backup & Snapshot Center (Local IndexedDB + Cloud Firestore) -->
+                <div class="bg-white rounded-2xl shadow-sm border-2 border-emerald-200 p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-emerald-100">
+                        <div>
+                            <h3 class="text-base font-bold text-[#1e3a8a] flex items-center gap-2">
+                                <i class="fa-solid fa-shield-halved text-emerald-600"></i>
+                                ศูนย์สำรองข้อมูลอัตโนมัติ 2 ชั้น (Auto-Backup: ในเครื่อง + Cloud Firestore)
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">
+                                ระบบจะบันทึกจุดสำรองข้อมูล (Snapshot) อัตโนมัติทั้งในเบราว์เซอร์ (เต็มรูปแบบรวมรูปลายเซ็น/บัตร ปชช.) และบน Cloud Firestore (ป้องกันการลบ/เขียนทับ) เพื่อให้กู้คืนได้ทันทีใน 1 คลิก
+                            </p>
+                        </div>
+                        <span id="auto-backup-status-pill" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800 whitespace-nowrap">
+                            สถานะ: เปิดสำรองอัตโนมัติ
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
+                        <label class="lg:col-span-5 flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="setting-auto-backup-enabled" onchange="saveAutoBackupSettings()" class="w-4 h-4 accent-emerald-700">
+                            <span class="text-xs sm:text-sm font-prompt font-semibold text-emerald-950">
+                                เปิดสำรองข้อมูลอัตโนมัติเมื่อเปิดหน้าเจ้าหน้าที่
+                            </span>
+                        </label>
+                        <div class="lg:col-span-3 flex items-center gap-2">
+                            <label for="setting-auto-backup-interval" class="text-xs font-prompt font-semibold text-slate-700 whitespace-nowrap">ความถี่:</label>
+                            <select id="setting-auto-backup-interval" onchange="saveAutoBackupSettings()" class="flex-1 px-2.5 py-2 rounded-xl border border-emerald-300 text-xs bg-white outline-none focus:border-emerald-600">
+                                <option value="15">ทุก 15 นาที</option>
+                                <option value="30">ทุก 30 นาที</option>
+                                <option value="60">ทุก 1 ชั่วโมง</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-4 flex flex-wrap gap-2 justify-start lg:justify-end">
+                            <button type="button" onclick="runAutoBackupNow(true)" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> สำรองข้อมูลทันที
+                            </button>
+                            <button type="button" onclick="exportBackupJSON()" class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white font-prompt font-medium text-xs shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-file-export"></i> ดาวน์โหลด JSON
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="auto-backup-last-meta" class="text-xs text-slate-600 font-prompt flex flex-wrap items-center gap-x-4 gap-y-1">
+                        <span><i class="fa-regular fa-clock text-emerald-600 mr-1"></i>สำรองอัตโนมัติล่าสุด: <strong id="auto-backup-last-time">ยังไม่มีประวัติ</strong></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <!-- Local IndexedDB Full Snapshots -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-prompt font-bold text-slate-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-hard-drive text-sky-600"></i>
+                                    <span>สำรองอัตโนมัติในเครื่อง (เต็มรูปแบบรวมรูปภาพ • เก็บ 10 ชุด)</span>
+                                </div>
+                                <span id="local-backup-count-badge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-prompt font-semibold">0 ชุด</span>
+                            </div>
+                            <div id="local-backups-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs">
+                                <div class="text-slate-400 py-4 text-center">ยังไม่มีจุดสำรองในเครื่อง</div>
+                            </div>
+                        </div>
+
+                        <!-- Cloud Firestore Append-Only Snapshots -->
+                        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="text-xs font-prompt font-bold text-slate-800 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cloud text-emerald-600"></i>
+                                    <span>สำรองอัตโนมัติบน Cloud Firestore (ข้อมูลครบ • ห้ามลบ/ทับ)</span>
+                                </div>
+                                <span id="cloud-backup-count-badge" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-prompt font-semibold">0 ชุด</span>
+                            </div>
+                            <div id="cloud-backups-list" class="space-y-2 max-h-64 overflow-y-auto pr-1 text-xs">
+                                <div class="text-slate-400 py-4 text-center">ยังไม่มีจุดสำรองบน Cloud</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 3.3 Simulation & Sandbox Testing Module -->
                 <div class="bg-white rounded-2xl shadow-sm border-2 border-amber-200 p-5 sm:p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-amber-100">
@@ -3303,7 +3380,9 @@
             publicSiteBaseUrl: "https://satun-coop-2570.vercel.app/",
             popupEnabled: true,
             popupTitle: "ประกาศแจ้งสมาชิกผู้มีสิทธิโครงการศึกษาดูงาน ประจำปี 2570",
-            popupMessage: "ขอให้สมาชิกผู้มีสิทธิตรวจสอบข้อมูลและยืนยันสิทธิเข้าร่วมโครงการฯ ภายในวันและเวลาที่กำหนด หากพ้นกำหนดระบบจะถือว่าสละสิทธิและดำเนินการเรียกลำดับสำรองถัดไป\n\nสอบถามเพิ่มเติม: ฝ่ายจัดการ สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด"
+            popupMessage: "ขอให้สมาชิกผู้มีสิทธิตรวจสอบข้อมูลและยืนยันสิทธิเข้าร่วมโครงการฯ ภายในวันและเวลาที่กำหนด หากพ้นกำหนดระบบจะถือว่าสละสิทธิและดำเนินการเรียกลำดับสำรองถัดไป\n\nสอบถามเพิ่มเติม: ฝ่ายจัดการ สหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด",
+            autoBackupEnabled: true,
+            autoBackupIntervalMinutes: 30
         };
 
         let isAdminAuthenticated = sessionStorage.getItem('satun_admin_auth') === '1';
@@ -5887,7 +5966,7 @@
             }
 
             const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId);
-            await setDoc(docRef, cleanPayload, { merge: true });
+            await setDoc(docRef, { ...cleanPayload, _clientVersion: 2 }, { merge: true });
         }
 
         // ==================== TAB 2: DEDICATED STATUS VERIFICATION SYSTEM ====================
@@ -6322,6 +6401,9 @@
                 gate.classList.add('hidden');
                 content.classList.remove('hidden');
                 requestAnimationFrame(() => resizeOfficerSignatureCanvas(true));
+                updateAutoBackupSettingsUI();
+                renderAutoBackupLists();
+                setTimeout(() => maybeRunScheduledAutoBackup('สำรองอัตโนมัติเมื่อเปิดหน้าเจ้าหน้าที่'), 3500);
             } else {
                 gate.classList.remove('hidden');
                 content.classList.add('hidden');
@@ -7772,9 +7854,9 @@
                             const batch = writeBatch(db);
                             for (const m of parsed.members) {
                                 const { id, ...payload } = m;
-                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id || `restore_${Date.now()}`), payload);
+                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id || `restore_${Date.now()}`), { ...payload, _clientVersion: 2 });
                             }
-                            batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'), projectSettings, { merge: true });
+                            batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'), { ...projectSettings, _clientVersion: 2 }, { merge: true });
                             await batch.commit();
                         } else {
                             membersData = parsed.members;
@@ -7790,6 +7872,470 @@
             } finally {
                 event.target.value = '';
             }
+        };
+
+        // ==================== AUTOMATIC BACKUP ENGINE (INDEXEDDB FULL + CLOUD LIGHT) ====================
+        const AUTO_BACKUP_IDB_NAME = 'satun_coop_2570_auto_backups';
+        const AUTO_BACKUP_IDB_STORE = 'snapshots';
+        const AUTO_BACKUP_MAX_LOCAL = 10;
+        const AUTO_BACKUP_MAX_CLOUD_DISPLAY = 15;
+        let cloudBackupsList = [];
+        let localBackupsMetaCache = [];
+        let autoBackupInFlight = false;
+        let lastAutoBackupFingerprint = '';
+        let lastAutoBackupTimestampMs = 0;
+
+        function openAutoBackupDB() {
+            return new Promise((resolve, reject) => {
+                if (typeof indexedDB === 'undefined') {
+                    reject(new Error('IndexedDB not supported'));
+                    return;
+                }
+                const req = indexedDB.open(AUTO_BACKUP_IDB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const idb = req.result;
+                    if (!idb.objectStoreNames.contains(AUTO_BACKUP_IDB_STORE)) {
+                        idb.createObjectStore(AUTO_BACKUP_IDB_STORE, { keyPath: 'id' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function saveLocalAutoBackupRecord(record) {
+            const idb = await openAutoBackupDB();
+            await new Promise((resolve, reject) => {
+                const tx = idb.transaction(AUTO_BACKUP_IDB_STORE, 'readwrite');
+                tx.objectStore(AUTO_BACKUP_IDB_STORE).put(record);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+            // Prune oldest records beyond AUTO_BACKUP_MAX_LOCAL
+            const all = await listLocalAutoBackupRecords();
+            if (all.length > AUTO_BACKUP_MAX_LOCAL) {
+                const toDelete = all.slice(AUTO_BACKUP_MAX_LOCAL);
+                await new Promise((resolve, reject) => {
+                    const tx = idb.transaction(AUTO_BACKUP_IDB_STORE, 'readwrite');
+                    const store = tx.objectStore(AUTO_BACKUP_IDB_STORE);
+                    toDelete.forEach(item => store.delete(item.id));
+                    tx.oncomplete = () => resolve();
+                    tx.onerror = () => reject(tx.error);
+                });
+            }
+            idb.close();
+        }
+
+        async function listLocalAutoBackupRecords() {
+            try {
+                const idb = await openAutoBackupDB();
+                const items = await new Promise((resolve, reject) => {
+                    const tx = idb.transaction(AUTO_BACKUP_IDB_STORE, 'readonly');
+                    const req = tx.objectStore(AUTO_BACKUP_IDB_STORE).getAll();
+                    req.onsuccess = () => resolve(req.result || []);
+                    req.onerror = () => reject(req.error);
+                });
+                idb.close();
+                items.sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+                return items;
+            } catch (err) {
+                console.warn('IndexedDB list error:', err);
+                return [];
+            }
+        }
+
+        async function getLocalAutoBackupById(id) {
+            const idb = await openAutoBackupDB();
+            const item = await new Promise((resolve, reject) => {
+                const tx = idb.transaction(AUTO_BACKUP_IDB_STORE, 'readonly');
+                const req = tx.objectStore(AUTO_BACKUP_IDB_STORE).get(id);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+            idb.close();
+            return item;
+        }
+
+        async function deleteLocalAutoBackupById(id) {
+            const idb = await openAutoBackupDB();
+            await new Promise((resolve, reject) => {
+                const tx = idb.transaction(AUTO_BACKUP_IDB_STORE, 'readwrite');
+                tx.objectStore(AUTO_BACKUP_IDB_STORE).delete(id);
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+            });
+            idb.close();
+        }
+
+        function computeBackupFingerprint() {
+            const total = membersData.length;
+            const confirmed = membersData.filter(m => m.status === 'confirmed').length;
+            const declined = membersData.filter(m => m.status === 'declined').length;
+            const expired = membersData.filter(m => m.status === 'expired').length;
+            const pending = membersData.filter(m => m.status === 'pending').length;
+            let latestUpd = '';
+            for (const m of membersData) {
+                if (m.updatedAt && String(m.updatedAt) > latestUpd) latestUpd = String(m.updatedAt);
+            }
+            return `${total}|${confirmed}|${declined}|${expired}|${pending}|${projectSettings.primaryQuota || 0}|${latestUpd}`;
+        }
+
+        function stripHeavyImagesForCloudBackup(member) {
+            const { signatureDataUrl, certifiedIdCardDataUrl, officerSignatureDataUrl, ...light } = member || {};
+            return light;
+        }
+
+        function formatBytesShort(bytes) {
+            if (!bytes || bytes < 1024) return `${bytes || 0} B`;
+            if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+            return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+        }
+
+        function updateAutoBackupSettingsUI() {
+            const enabledEl = document.getElementById('setting-auto-backup-enabled');
+            const intervalEl = document.getElementById('setting-auto-backup-interval');
+            const pillEl = document.getElementById('auto-backup-status-pill');
+            const enabled = projectSettings.autoBackupEnabled !== false;
+            const intervalMin = Number(projectSettings.autoBackupIntervalMinutes || 30);
+
+            if (enabledEl) enabledEl.checked = enabled;
+            if (intervalEl) intervalEl.value = String([15, 30, 60].includes(intervalMin) ? intervalMin : 30);
+            if (pillEl) {
+                pillEl.className = enabled
+                    ? 'px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800 whitespace-nowrap'
+                    : 'px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-slate-200 text-slate-700 whitespace-nowrap';
+                pillEl.textContent = enabled ? `สถานะ: เปิดสำรองอัตโนมัติ (ทุก ${intervalMin} นาที)` : 'สถานะ: ปิดสำรองอัตโนมัติ';
+            }
+        }
+
+        window.saveAutoBackupSettings = async function() {
+            if (!isAdminAuthenticated) return;
+            const enabled = !!document.getElementById('setting-auto-backup-enabled')?.checked;
+            const intervalMinutes = parseInt(document.getElementById('setting-auto-backup-interval')?.value || '30', 10) || 30;
+            projectSettings = {
+                ...projectSettings,
+                autoBackupEnabled: enabled,
+                autoBackupIntervalMinutes: intervalMinutes
+            };
+            updateAutoBackupSettingsUI();
+            try {
+                await persistSettings();
+                showToast(enabled ? `เปิดระบบสำรองข้อมูลอัตโนมัติ (ทุก ${intervalMinutes} นาที) แล้ว` : 'ปิดระบบสำรองข้อมูลอัตโนมัติชั่วคราวแล้ว', 'success');
+            } catch (err) {
+                console.error('Save auto backup settings error:', err);
+                showToast('บันทึกการตั้งค่าสำรองข้อมูลไม่สำเร็จ', 'error');
+            }
+        };
+
+        async function renderAutoBackupLists() {
+            const localListEl = document.getElementById('local-backups-list');
+            const cloudListEl = document.getElementById('cloud-backups-list');
+            const localBadgeEl = document.getElementById('local-backup-count-badge');
+            const cloudBadgeEl = document.getElementById('cloud-backup-count-badge');
+            const lastTimeEl = document.getElementById('auto-backup-last-time');
+
+            const localItems = await listLocalAutoBackupRecords();
+            localBackupsMetaCache = localItems.map(({ payload, ...meta }) => meta);
+
+            if (localBadgeEl) localBadgeEl.textContent = `${localItems.length} ชุด`;
+            if (cloudBadgeEl) cloudBadgeEl.textContent = `${cloudBackupsList.length} ชุด`;
+
+            const latestLocalTs = localItems[0]?.createdAt || '';
+            const latestCloudTs = cloudBackupsList[0]?.createdAt || '';
+            const latestTs = latestLocalTs > latestCloudTs ? latestLocalTs : latestCloudTs;
+            if (lastTimeEl) {
+                lastTimeEl.textContent = latestTs ? formatThaiDateTime(latestTs) : 'ยังไม่มีประวัติ';
+            }
+
+            if (localListEl) {
+                if (localItems.length === 0) {
+                    localListEl.innerHTML = '<div class="text-slate-400 py-4 text-center">ยังไม่มีจุดสำรองในเครื่อง</div>';
+                } else {
+                    localListEl.innerHTML = localItems.map(item => `
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="font-prompt font-semibold text-slate-800 truncate">${escapeHtml(formatThaiDateTime(item.createdAt))}</div>
+                                <div class="text-[11px] text-slate-500">
+                                    ยืนยัน ${item.confirmedCount || 0} / ทั้งหมด ${item.totalCount || 0} ราย • ${escapeHtml(item.triggerLabel || 'อัตโนมัติ')} • ${formatBytesShort(item.sizeBytes || 0)}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                                <button type="button" onclick="downloadLocalBackupSnapshot('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-prompt" title="ดาวน์โหลดไฟล์ JSON">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                                <button type="button" onclick="restoreLocalBackupSnapshot('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-prompt font-semibold" title="กู้คืนจุดสำรองนี้">
+                                    กู้คืน
+                                </button>
+                                <button type="button" onclick="removeLocalBackupSnapshot('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px]" title="ลบจุดสำรองนี้">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+
+            if (cloudListEl) {
+                const topCloud = cloudBackupsList.slice(0, AUTO_BACKUP_MAX_CLOUD_DISPLAY);
+                if (topCloud.length === 0) {
+                    cloudListEl.innerHTML = '<div class="text-slate-400 py-4 text-center">ยังไม่มีจุดสำรองบน Cloud</div>';
+                } else {
+                    cloudListEl.innerHTML = topCloud.map(item => `
+                        <div class="p-2.5 rounded-xl bg-white border border-emerald-200/80 flex items-center justify-between gap-2">
+                            <div class="min-w-0">
+                                <div class="font-prompt font-semibold text-slate-800 truncate">${escapeHtml(formatThaiDateTime(item.createdAt))}</div>
+                                <div class="text-[11px] text-slate-500">
+                                    ยืนยัน ${item.confirmedCount || 0} / ทั้งหมด ${item.totalCount || 0} ราย • ${escapeHtml(item.triggerLabel || 'อัตโนมัติ')}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                                <button type="button" onclick="downloadCloudBackupSnapshot('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-prompt" title="ดาวน์โหลดไฟล์ JSON">
+                                    <i class="fa-solid fa-download"></i>
+                                </button>
+                                <button type="button" onclick="restoreCloudBackupSnapshot('${escapeHtml(item.id)}')" class="px-2 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-[11px] font-prompt font-semibold" title="กู้คืนจุดสำรองนี้">
+                                    กู้คืน
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        window.runAutoBackupNow = async function(isManual = false, triggerReason = '') {
+            if (autoBackupInFlight) return false;
+            if (isSimulationMode) {
+                if (isManual) showToast('ไม่สามารถสำรองข้อมูลขณะอยู่ในโหมดจำลองได้', 'warning');
+                return false;
+            }
+            if (!Array.isArray(membersData) || membersData.length === 0) {
+                if (isManual) showToast('ยังไม่มีข้อมูลสมาชิกสำหรับสำรอง', 'warning');
+                return false;
+            }
+
+            const confirmedCount = membersData.filter(m => m.status === 'confirmed').length;
+            // Anomaly guard: prevent auto-backup from snapshotting a wiped state if previous backup had confirmed members
+            if (!isManual) {
+                const prevConfirmed = Math.max(
+                    localBackupsMetaCache[0]?.confirmedCount || 0,
+                    cloudBackupsList[0]?.confirmedCount || 0
+                );
+                if (prevConfirmed > 0 && confirmedCount === 0) {
+                    console.warn('Auto-backup skipped: anomaly guard detected 0 confirmed members.');
+                    return false;
+                }
+            }
+
+            autoBackupInFlight = true;
+            try {
+                const nowIso = new Date().toISOString();
+                const snapId = `bak_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                const label = triggerReason || (isManual ? 'เจ้าหน้าที่กดสำรองเอง' : 'สำรองอัตโนมัติ');
+
+                // 1. Local Full Snapshot in IndexedDB (includes signatures & ID card photos)
+                const fullPayload = {
+                    exportedAt: nowIso,
+                    backupType: 'full_local',
+                    settings: projectSettings,
+                    members: membersData,
+                    auditLogs
+                };
+                const fullJson = JSON.stringify(fullPayload);
+                const fullBytes = new Blob([fullJson]).size;
+                try {
+                    await saveLocalAutoBackupRecord({
+                        id: snapId,
+                        createdAt: nowIso,
+                        triggerLabel: label,
+                        totalCount: membersData.length,
+                        confirmedCount,
+                        sizeBytes: fullBytes,
+                        payload: fullPayload
+                    });
+                } catch (idbErr) {
+                    console.warn('Local IndexedDB backup failed:', idbErr);
+                }
+
+                // 2. Cloud Light Snapshot in Firestore (append-only satun_backups, strips heavy base64 images to stay < 1 MiB)
+                let cloudSaved = false;
+                if (isCloudMode && db && currentUser) {
+                    try {
+                        const { officerSignatureDataUrl, ...lightSettings } = projectSettings || {};
+                        const lightMembers = membersData.map(stripHeavyImagesForCloudBackup);
+                        const cloudDocPayload = {
+                            createdAt: nowIso,
+                            triggerLabel: label,
+                            totalCount: membersData.length,
+                            confirmedCount,
+                            settings: lightSettings,
+                            members: lightMembers,
+                            _clientVersion: 2
+                        };
+                        const cloudBytes = new Blob([JSON.stringify(cloudDocPayload)]).size;
+                        if (cloudBytes < 950000) {
+                            await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'satun_backups', snapId), cloudDocPayload);
+                            cloudSaved = true;
+                        } else {
+                            console.warn('Cloud backup skipped because payload exceeded 950KB:', cloudBytes);
+                        }
+                    } catch (cloudErr) {
+                        console.warn('Cloud auto-backup write failed (ensure firestore.rules is published):', cloudErr);
+                    }
+                }
+
+                lastAutoBackupFingerprint = computeBackupFingerprint();
+                lastAutoBackupTimestampMs = Date.now();
+                await renderAutoBackupLists();
+
+                if (isManual) {
+                    showToast(
+                        cloudSaved
+                            ? `สำรองข้อมูลสำเร็จทั้งในเครื่องและบน Cloud แล้ว (${confirmedCount}/${membersData.length} ราย)`
+                            : `สำรองข้อมูลในเครื่องเรียบร้อยแล้ว (${confirmedCount}/${membersData.length} ราย)`,
+                        'success'
+                    );
+                }
+                return true;
+            } finally {
+                autoBackupInFlight = false;
+            }
+        };
+
+        async function maybeRunScheduledAutoBackup(triggerReason = 'สำรองอัตโนมัติ') {
+            if (!isAdminAuthenticated || isSimulationMode) return;
+            if (projectSettings.autoBackupEnabled === false) return;
+            if (!Array.isArray(membersData) || membersData.length === 0) return;
+
+            const intervalMs = Math.max(5, Number(projectSettings.autoBackupIntervalMinutes || 30)) * 60 * 1000;
+            const nowMs = Date.now();
+            const fp = computeBackupFingerprint();
+
+            // Check latest persisted backup timestamp on first load
+            if (lastAutoBackupTimestampMs === 0) {
+                const localItems = await listLocalAutoBackupRecords();
+                const latestIso = localItems[0]?.createdAt || cloudBackupsList[0]?.createdAt || '';
+                if (latestIso) {
+                    const parsedMs = new Date(latestIso).getTime();
+                    if (!isNaN(parsedMs)) lastAutoBackupTimestampMs = parsedMs;
+                }
+            }
+
+            const elapsed = nowMs - lastAutoBackupTimestampMs;
+            if (lastAutoBackupTimestampMs === 0 || (elapsed >= intervalMs && fp !== lastAutoBackupFingerprint)) {
+                await runAutoBackupNow(false, triggerReason);
+            }
+        }
+
+        window.downloadLocalBackupSnapshot = async function(id) {
+            if (!isAdminAuthenticated) return;
+            const rec = await getLocalAutoBackupById(id);
+            if (!rec || !rec.payload) {
+                showToast('ไม่พบจุดสำรองข้อมูลในเครื่อง', 'warning');
+                return;
+            }
+            const stamp = String(rec.createdAt || '').replace(/[:.]/g, '-').slice(0, 19);
+            triggerFileDownload(JSON.stringify(rec.payload, null, 2), `satun_2570_local_backup_${stamp}.json`, 'application/json');
+            showToast('ดาวน์โหลดไฟล์สำรอง JSON เต็มรูปแบบแล้ว', 'success');
+        };
+
+        window.downloadCloudBackupSnapshot = function(id) {
+            if (!isAdminAuthenticated) return;
+            const rec = cloudBackupsList.find(b => b.id === id);
+            if (!rec) {
+                showToast('ไม่พบจุดสำรองข้อมูลบน Cloud', 'warning');
+                return;
+            }
+            const stamp = String(rec.createdAt || '').replace(/[:.]/g, '-').slice(0, 19);
+            const payload = {
+                exportedAt: rec.createdAt,
+                backupType: 'cloud_light',
+                settings: rec.settings || projectSettings,
+                members: rec.members || []
+            };
+            triggerFileDownload(JSON.stringify(payload, null, 2), `satun_2570_cloud_backup_${stamp}.json`, 'application/json');
+            showToast('ดาวน์โหลดไฟล์สำรองจาก Cloud แล้ว', 'success');
+        };
+
+        async function executeSnapshotRestore(backupMembers, backupSettings, isMergeLight = false, sourceLabel = '') {
+            if (!Array.isArray(backupMembers) || backupMembers.length === 0) {
+                showToast('ไม่พบข้อมูลสมาชิกในจุดสำรองนี้', 'error');
+                return;
+            }
+            if (backupSettings) {
+                projectSettings = { ...projectSettings, ...backupSettings };
+                ensureRoundSchedules();
+            }
+            if (isCloudMode && db && currentUser) {
+                const chunkSize = 400;
+                for (let i = 0; i < backupMembers.length; i += chunkSize) {
+                    const batch = writeBatch(db);
+                    const slice = backupMembers.slice(i, i + chunkSize);
+                    for (const m of slice) {
+                        const { id, ...payload } = m;
+                        const docId = id || `restore_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+                        batch.set(
+                            doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId),
+                            { ...payload, _clientVersion: 2 },
+                            isMergeLight ? { merge: true } : undefined
+                        );
+                    }
+                    if (i === 0) {
+                        batch.set(
+                            doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'),
+                            { ...projectSettings, _clientVersion: 2 },
+                            { merge: true }
+                        );
+                    }
+                    await batch.commit();
+                }
+            } else {
+                membersData = backupMembers;
+                saveToLocalStorage();
+                refreshAllUI();
+            }
+            await addAuditLog('เจ้าหน้าที่', 'กู้คืนข้อมูลจากจุดสำรองอัตโนมัติ', `กู้คืน ${backupMembers.length} ราย จาก ${sourceLabel}`);
+            showToast(`กู้คืนข้อมูล ${backupMembers.length} ราย จาก ${sourceLabel} เรียบร้อยแล้ว`, 'success');
+        }
+
+        window.restoreLocalBackupSnapshot = async function(id) {
+            if (!isAdminAuthenticated) return;
+            const rec = await getLocalAutoBackupById(id);
+            if (!rec || !rec.payload || !Array.isArray(rec.payload.members)) {
+                showToast('ไม่พบจุดสำรองข้อมูลในเครื่อง', 'warning');
+                return;
+            }
+            openConfirmModal(
+                'ยืนยันการกู้คืนข้อมูลจากจุดสำรองในเครื่อง',
+                `ต้องการกู้คืนข้อมูลเต็มรูปแบบ (${rec.confirmedCount || 0} ยืนยัน / ทั้งหมด ${rec.totalCount || 0} ราย) จากวันที่ ${formatThaiDateTime(rec.createdAt)} ใช่หรือไม่?`,
+                async () => {
+                    await executeSnapshotRestore(rec.payload.members, rec.payload.settings, false, `จุดสำรองในเครื่อง (${formatThaiDateTime(rec.createdAt)})`);
+                },
+                'bg-sky-700 hover:bg-sky-800'
+            );
+        };
+
+        window.restoreCloudBackupSnapshot = function(id) {
+            if (!isAdminAuthenticated) return;
+            const rec = cloudBackupsList.find(b => b.id === id);
+            if (!rec || !Array.isArray(rec.members)) {
+                showToast('ไม่พบจุดสำรองข้อมูลบน Cloud', 'warning');
+                return;
+            }
+            openConfirmModal(
+                'ยืนยันการกู้คืนข้อมูลจากจุดสำรองบน Cloud',
+                `ต้องการกู้คืนข้อมูล (${rec.confirmedCount || 0} ยืนยัน / ทั้งหมด ${rec.totalCount || 0} ราย) จากวันที่ ${formatThaiDateTime(rec.createdAt)} ใช่หรือไม่? (ระบบจะคงรูปลายเซ็น/บัตร ปชช. เดิมที่ยังอยู่ไว้ให้ด้วย)`,
+                async () => {
+                    await executeSnapshotRestore(rec.members, rec.settings, true, `Cloud Snapshot (${formatThaiDateTime(rec.createdAt)})`);
+                },
+                'bg-emerald-700 hover:bg-emerald-800'
+            );
+        };
+
+        window.removeLocalBackupSnapshot = async function(id) {
+            if (!isAdminAuthenticated) return;
+            await deleteLocalAutoBackupById(id);
+            await renderAutoBackupLists();
+            showToast('ลบจุดสำรองข้อมูลในเครื่องแล้ว', 'info');
         };
 
         function triggerFileDownload(content, filename, mimeType) {
@@ -8584,7 +9130,7 @@
         async function persistSettings() {
             if (isCloudMode && db && currentUser) {
                 const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig');
-                await setDoc(settingsRef, projectSettings, { merge: true });
+                await setDoc(settingsRef, { ...projectSettings, _clientVersion: 2 }, { merge: true });
             } else {
                 saveToLocalStorage();
                 refreshAllUI();
@@ -9284,6 +9830,7 @@
             if (popMsgEl && !popMsgEl.matches(':focus')) popMsgEl.value = projectSettings.popupMessage || '';
             syncAnnouncementPopupContent();
             maybeShowWelcomePopupOnce();
+            updateAutoBackupSettingsUI();
         }
 
         // ==================== OFFICIAL LOGO & POPUP NOTIFICATIONS ====================
@@ -11629,7 +12176,15 @@
                 renderAuditLogs();
             }, (err) => console.error("Audit log snapshot error:", err));
 
-            firestoreUnsubs.push(unsubParticipants, unsubSettings, unsubLogs);
+            const backupsRef = collection(db, 'artifacts', appId, 'public', 'data', 'satun_backups');
+            const unsubBackups = onSnapshot(backupsRef, (snapshot) => {
+                cloudBackupsList = snapshot.docs
+                    .map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => String(b.createdAt || '').localeCompare(String(a.createdAt || '')));
+                renderAutoBackupLists();
+            }, (err) => console.warn("Backups snapshot error:", err));
+
+            firestoreUnsubs.push(unsubParticipants, unsubSettings, unsubLogs, unsubBackups);
         }
 
         function resolveConfiguredFirebaseConfig() {
@@ -11745,7 +12300,11 @@
                 showToast("กรุณาเชื่อมต่อ Firebase Cloud ให้สำเร็จก่อนอัปโหลดรายชื่อ", "warning");
                 return;
             }
-            const sourceList = membersData.length > 0 ? membersData : DEFAULT_SEED_MEMBERS;
+            if (!Array.isArray(membersData) || membersData.length === 0) {
+                showToast("ไม่พบข้อมูลสมาชิกที่โหลดจาก Cloud (ระบบป้องกันการอัปโหลดค่าเริ่มต้นทับข้อมูลจริง)", "warning");
+                return;
+            }
+            const sourceList = membersData;
             openConfirmModal(
                 "อัปโหลดรายชื่อทั้งหมดขึ้น Firebase Firestore",
                 `ต้องการซิงค์รายชื่อสมาชิกจำนวน ${sourceList.length} ราย และการตั้งค่าโครงการขึ้นฐานข้อมูล Cloud Firestore (${activeFirebaseConfig?.projectId || ''}) ใช่หรือไม่?`,
@@ -11758,10 +12317,10 @@
                             slice.forEach(m => {
                                 const { id, ...payload } = m;
                                 const docId = id || `coop2570_${m.memberId}`;
-                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId), payload, { merge: true });
+                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', docId), { ...payload, _clientVersion: 2 }, { merge: true });
                             });
                             if (i === 0) {
-                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'), projectSettings, { merge: true });
+                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig'), { ...projectSettings, _clientVersion: 2 }, { merge: true });
                             }
                             await batch.commit();
                         }
@@ -12219,11 +12778,12 @@
             checkVerifyLockout();
             applyUrlModeAndDeepLink();
 
-            // Periodic registration window & overdue refresh (every 30s) — auto-closes live when deadline passes
+            // Periodic registration window, overdue refresh & auto-backup check (every 30s)
             setInterval(() => {
                 evaluateRegistrationWindow();
                 renderReplacementQueuePanel();
                 checkVerifyLockout();
+                maybeRunScheduledAutoBackup('สำรองอัตโนมัติตามรอบเวลา');
                 if (verifiedMemberSessionId) {
                     const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
                     if (activeM && (!canMemberSubmitNow(activeM).allowed || isCancelDeadlinePassed(activeM))) {
