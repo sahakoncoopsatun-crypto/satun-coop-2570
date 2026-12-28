@@ -5589,12 +5589,17 @@
                         ` : ''}
                     </div>
                 </div>
-                ${!eligibility.allowed ? `
+                ${!eligibility.allowed ? (isMemberMissingDocs(member) ? `
+                    <div class="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex items-start gap-2">
+                        <i class="fa-solid fa-file-signature text-amber-600 mt-0.5"></i>
+                        <span>ข้อมูลการยืนยันสิทธิของท่านบันทึกไว้เรียบร้อยแล้ว กรุณาลงลายมือชื่อและอัปโหลดรูปสำเนาบัตรประชาชนเพิ่มเติมด้านล่าง</span>
+                    </div>
+                ` : `
                     <div class="mt-3 p-3 rounded-xl bg-white border border-amber-300 text-xs sm:text-sm text-amber-900 flex items-start gap-2">
                         <i class="fa-solid fa-circle-info text-amber-600 mt-0.5"></i>
                         <span>${escapeHtml(eligibility.reason)}</span>
                     </div>
-                ` : ''}
+                `) : ''}
             `;
 
             const formWrapper = document.getElementById('agreement-form-wrapper');
@@ -5612,9 +5617,12 @@
             } else {
                 formWrapper.classList.add('hidden');
                 if (supplementCard) {
+                    const closedBanner = document.getElementById('reg-window-closed-banner');
                     if (isMemberMissingDocs(member)) {
                         supplementCard.classList.remove('hidden');
+                        if (closedBanner) closedBanner.classList.add('hidden');
                         populateSupplementDocsCard(member);
+                        setTimeout(() => supplementCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
                     } else {
                         supplementCard.classList.add('hidden');
                     }
@@ -10121,8 +10129,9 @@
             const directTitle = document.getElementById('confirm-direct-link-title');
             const directDesc = document.getElementById('confirm-direct-link-desc');
 
-            if (mode === 'confirm') {
-                // Standalone Confirmation Link Mode: hide Admin & full Roster tabs
+            if (mode === 'confirm' || mode === 'supplement') {
+                // Standalone Confirmation / ID Card Upload Link Mode: force directly onto Tab 1 and hide all other tabs
+                if (btnStatus) btnStatus.classList.add('hidden');
                 if (btnList) btnList.classList.add('hidden');
                 if (btnBus) btnBus.classList.add('hidden');
                 if (btnAdmin) btnAdmin.classList.add('hidden');
@@ -10133,12 +10142,13 @@
                     const found = membersData.find(m => normalizeMemberId(m.memberId) === normalizeMemberId(mid));
                     if (directTitle) {
                         directTitle.textContent = found
-                            ? `ลิงก์ยืนยันสิทธิเฉพาะบุคคล: ${found.fullName} (สมาชิกเลขที่ ${found.memberId})`
-                            : `ลิงก์ยืนยันสิทธิเฉพาะสมาชิกเลขที่ ${mid}`;
+                            ? `ลิงก์ยืนยันสิทธิ / แนบบัตรประชาชนเฉพาะบุคคล: ${found.fullName} (สมาชิกเลขที่ ${found.memberId})`
+                            : `ลิงก์ยืนยันสิทธิ / แนบบัตรประชาชนเฉพาะสมาชิกเลขที่ ${mid}`;
                     }
                     if (directDesc) {
-                        directDesc.textContent = 'ระบบกรอกเลขทะเบียนสมาชิกให้ท่านแล้ว กรุณากรอกเลขประจำตัวประชาชน 13 หลักเพื่อเข้าสู่แบบฟอร์มยืนยันสิทธิ';
+                        directDesc.textContent = 'ระบบกรอกเลขทะเบียนสมาชิกให้ท่านแล้ว กรุณากรอกเลขประจำตัวประชาชน 13 หลักเพื่อเข้าสู่หน้ายืนยันสิทธิและแนบบัตรประชาชน';
                     }
+                    setTimeout(() => document.getElementById('verify-nationalId')?.focus(), 200);
                 }
                 switchTab('form');
             } else if (mode === 'status') {
@@ -10401,7 +10411,7 @@
         function maybeShowWelcomePopupOnce() {
             if (welcomePopupShownThisSession) return;
             if (projectSettings.popupEnabled === false) return;
-            if (activeUrlMode === 'admin') return;
+            if (activeUrlMode === 'admin' || activeUrlMode === 'confirm' || activeUrlMode === 'supplement') return;
             const dismissedDay = localStorage.getItem('satun_2570_popup_dismissed_day');
             if (dismissedDay === getTodayLocalDateKey()) {
                 welcomePopupShownThisSession = true;
