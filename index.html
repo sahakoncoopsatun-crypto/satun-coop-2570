@@ -560,6 +560,92 @@
                 <!-- Populated dynamically -->
             </div>
 
+            <!-- Supplement Missing Signature & ID Card Card (Shown for already-confirmed members missing signature or ID card, even after deadline/lock) -->
+            <div id="member-supplement-docs-card" class="hidden bg-white rounded-2xl shadow-sm border-2 border-amber-300 overflow-hidden">
+                <div class="bg-gradient-to-r from-amber-50 to-orange-50 px-5 sm:px-6 py-4 border-b border-amber-200 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-amber-950 flex items-center gap-2">
+                            <i class="fa-solid fa-file-signature text-amber-600"></i>
+                            แนบสำเนาบัตรประชาชน และลงลายมือชื่อเพิ่มเติม
+                        </h3>
+                        <p class="text-xs text-amber-900/80 mt-0.5">
+                            ข้อมูลการยืนยันสิทธิของท่าน (ชื่อ-ที่อยู่-คู่ที่นั่ง/ห้องพัก-วันเวลาลงนามเดิม) อยู่ในระบบครบถ้วนแล้ว กรุณาลงลายมือชื่อและแนบรูปบัตรประชาชนเพิ่มเติมเพื่อความสมบูรณ์ของเอกสารเท่านั้น
+                        </p>
+                    </div>
+                    <span id="supplement-missing-pill" class="px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-amber-200 text-amber-950 whitespace-nowrap">
+                        รอแนบเอกสารเพิ่มเติม
+                    </span>
+                </div>
+                <form onsubmit="saveSupplementDocs(event)" class="p-5 sm:p-6 space-y-5">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <!-- Supplement Signature -->
+                        <div id="supplement-sig-section" class="p-4 rounded-2xl bg-indigo-50/60 border border-indigo-200 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-xs sm:text-sm font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-signature text-indigo-600"></i>
+                                    <span>1. ลงลายมือชื่อของท่าน</span>
+                                    <span id="supplement-sig-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">จำเป็น</span>
+                                </label>
+                                <button type="button" onclick="clearSupplementSignaturePad()" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-prompt font-medium transition">
+                                    <i class="fa-solid fa-eraser mr-1"></i>ล้างลายเซ็น
+                                </button>
+                            </div>
+                            <div id="supplement-sig-existing-wrap" class="hidden p-3 rounded-xl bg-white border border-emerald-200 text-center space-y-1">
+                                <img id="supplement-sig-existing-img" src="" alt="ลายเซ็นเดิม" class="max-h-24 mx-auto object-contain">
+                                <div class="text-[11px] text-emerald-700 font-prompt"><i class="fa-solid fa-circle-check mr-1"></i>มีลายมือชื่อในระบบแล้ว (สามารถเซ็นใหม่ด้านล่างได้หากต้องการเปลี่ยน)</div>
+                            </div>
+                            <div class="relative rounded-xl border-2 border-dashed border-indigo-300 bg-white overflow-hidden">
+                                <canvas id="supplement-signature-canvas" class="w-full h-40 block cursor-crosshair touch-none"></canvas>
+                                <div id="supplement-signature-placeholder" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-slate-400 text-xs font-prompt gap-1">
+                                    <i class="fa-solid fa-pen-nib text-lg text-indigo-300"></i>
+                                    <span>ใช้นิ้วหรือเมาส์เซ็นชื่อในกรอบนี้</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Supplement ID Card -->
+                        <div id="supplement-idcard-section" class="p-4 rounded-2xl bg-sky-50/60 border border-sky-200 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-xs sm:text-sm font-prompt font-bold text-[#1e3a8a] flex items-center gap-1.5">
+                                    <i class="fa-solid fa-id-card text-sky-600"></i>
+                                    <span>2. อัปโหลดรูปสำเนาบัตรประชาชน</span>
+                                    <span id="supplement-idcard-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">จำเป็น</span>
+                                </label>
+                                <div class="flex items-center gap-1.5">
+                                    <input type="file" id="supplement-idcard-file" accept="image/*" class="hidden" onchange="handleSupplementIdCardUpload(event)">
+                                    <button type="button" onclick="document.getElementById('supplement-idcard-file').click()" class="px-3 py-1 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt font-semibold transition">
+                                        <i class="fa-solid fa-camera mr-1"></i>เลือกรูป / ถ่ายรูป
+                                    </button>
+                                    <button type="button" id="btn-supplement-clear-idcard" onclick="clearSupplementIdCard()" class="hidden px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-prompt">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <p class="text-[11px] text-slate-600">ระบบจะประทับข้อความ "สำเนาถูกต้อง ใช้สำหรับโครงการศึกษาดูงานฯ" พร้อมลายเซ็นและวันลงนามเดิมให้อัตโนมัติ</p>
+                            <div id="supplement-idcard-empty" onclick="document.getElementById('supplement-idcard-file').click()" class="cursor-pointer py-8 text-center rounded-xl border-2 border-dashed border-sky-300 bg-white hover:bg-sky-50/40 transition text-xs text-slate-500 space-y-1">
+                                <i class="fa-solid fa-cloud-arrow-up text-2xl text-sky-400"></i>
+                                <div class="font-prompt font-semibold text-slate-700">คลิกเพื่อเลือกรูปภาพ หรือถ่ายรูปบัตรประชาชน</div>
+                                <div class="text-[11px] text-slate-400">รองรับไฟล์ JPG, PNG</div>
+                            </div>
+                            <div id="supplement-idcard-preview-wrap" class="hidden space-y-1">
+                                <img id="supplement-idcard-preview" src="" alt="ตัวอย่างสำเนาบัตรประชาชน" class="w-full max-h-48 object-contain rounded-xl border border-sky-200 bg-white p-1">
+                                <div id="supplement-idcard-status" class="text-[11px] text-emerald-700 font-prompt text-center"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-amber-100">
+                        <div class="text-xs text-slate-500">
+                            <i class="fa-solid fa-lock text-emerald-600 mr-1"></i>เมื่อบันทึกแล้ว ระบบจะล็อกเอกสารกลับตามเดิมโดยอัตโนมัติ
+                        </div>
+                        <button type="submit" id="btn-save-supplement-docs" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            <span>บันทึกลายเซ็นและรูปบัตรประชาชนเพิ่มเติม</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
             <!-- Standalone Seat & Room Pairing Card (Shown for already-confirmed members so they can set/update partners even after agreement lock) -->
             <div id="member-pairing-manage-card" class="hidden bg-white rounded-2xl shadow-sm border border-indigo-200 overflow-hidden">
                 <div class="bg-gradient-to-r from-indigo-50 to-sky-50 px-5 sm:px-6 py-4 border-b border-indigo-100 flex flex-wrap items-center justify-between gap-2">
@@ -2019,12 +2105,18 @@
 
                     <!-- Admin Search & Filter -->
                     <div class="flex flex-col sm:flex-row gap-2.5 justify-between items-center">
-                        <div class="text-xs font-prompt text-slate-500" id="admin-roster-summary">แสดงทั้งหมด 0 รายการ</div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="text-xs font-prompt text-slate-500" id="admin-roster-summary">แสดงทั้งหมด 0 รายการ</div>
+                            <button type="button" id="btn-filter-missing-docs" onclick="filterAdminMissingDocs()" class="hidden px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-[11px] font-prompt font-semibold transition">
+                                <i class="fa-solid fa-file-circle-exclamation mr-1"></i><span id="btn-filter-missing-docs-text">ขาดบัตร/ลายเซ็น (0 ราย)</span>
+                            </button>
+                        </div>
                         <div class="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                             <input type="text" id="admin-search-input" oninput="renderAdminRosterTable()" placeholder="ค้นหาชื่อ, เลขสมาชิก, สังกัด..."
                                 class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:border-[#1e3a8a] outline-none">
                             <select id="admin-tier-filter" onchange="renderAdminRosterTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none">
                                 <option value="confirmed" selected>ยืนยันสิทธิแล้ว</option>
+                                <option value="missing_docs">ขาดลายเซ็น / บัตร ปชช. (ยืนยันแล้ว)</option>
                                 <option value="all">ทุกกลุ่มและสถานะ</option>
                                 <option value="primary">เฉพาะตัวจริง</option>
                                 <option value="waitlist">เฉพาะสำรอง</option>
@@ -5026,6 +5118,7 @@
             document.getElementById('btn-logout-member').classList.add('hidden');
             document.getElementById('verified-member-banner').classList.add('hidden');
             document.getElementById('incoming-pairing-alert').classList.add('hidden');
+            document.getElementById('member-supplement-docs-card')?.classList.add('hidden');
             document.getElementById('member-pairing-manage-card').classList.add('hidden');
             document.getElementById('agreement-form-wrapper').classList.add('hidden');
             clearSignaturePad();
@@ -5491,16 +5584,26 @@
 
             const formWrapper = document.getElementById('agreement-form-wrapper');
             const managePairingCard = document.getElementById('member-pairing-manage-card');
+            const supplementCard = document.getElementById('member-supplement-docs-card');
 
             renderIncomingPairingAlert(member);
 
             if (eligibility.allowed) {
                 formWrapper.classList.remove('hidden');
+                if (supplementCard) supplementCard.classList.add('hidden');
                 if (managePairingCard) managePairingCard.classList.add('hidden');
                 populateVerifiedForm(member);
                 requestAnimationFrame(() => resizeSignatureCanvas(true));
             } else {
                 formWrapper.classList.add('hidden');
+                if (supplementCard) {
+                    if (isMemberMissingDocs(member)) {
+                        supplementCard.classList.remove('hidden');
+                        populateSupplementDocsCard(member);
+                    } else {
+                        supplementCard.classList.add('hidden');
+                    }
+                }
                 if (managePairingCard) {
                     if (member.status === 'confirmed' && member.tier !== 'waitlist' && !isCancelDeadlinePassed(member)) {
                         managePairingCard.classList.remove('hidden');
@@ -5511,6 +5614,295 @@
                 }
             }
         }
+
+        // ==================== SUPPLEMENT MISSING SIGNATURE & ID CARD MODULE ====================
+        let supplementSigCanvas = null;
+        let supplementSigCtx = null;
+        let isSupplementSigDrawing = false;
+        let hasSupplementSigDrawn = false;
+        let supplementRawIdCardImg = null;
+        let supplementCertifiedIdCardUrl = '';
+        let supplementIdCardChanged = false;
+        let supplementSigInitialized = false;
+
+        function isMemberMissingDocs(member) {
+            if (!member || member.status !== 'confirmed') return false;
+            const hasSig = !!(member.signatureDataUrl && String(member.signatureDataUrl).length > 50);
+            const hasId = !!(member.certifiedIdCardDataUrl && String(member.certifiedIdCardDataUrl).length > 50);
+            return !hasSig || !hasId;
+        }
+
+        function getMissingDocsLabel(member) {
+            if (!member || member.status !== 'confirmed') return '';
+            const hasSig = !!(member.signatureDataUrl && String(member.signatureDataUrl).length > 50);
+            const hasId = !!(member.certifiedIdCardDataUrl && String(member.certifiedIdCardDataUrl).length > 50);
+            if (!hasSig && !hasId) return 'ขาดลายเซ็น + รูปบัตร ปชช.';
+            if (!hasSig) return 'ขาดลายเซ็น';
+            if (!hasId) return 'ขาดรูปบัตร ปชช.';
+            return '';
+        }
+
+        function initSupplementSignaturePad() {
+            if (supplementSigInitialized) return;
+            supplementSigCanvas = document.getElementById('supplement-signature-canvas');
+            if (!supplementSigCanvas) return;
+            supplementSigCtx = supplementSigCanvas.getContext('2d');
+            supplementSigInitialized = true;
+
+            const getPos = (e) => {
+                const rect = supplementSigCanvas.getBoundingClientRect();
+                const pt = e.touches && e.touches[0] ? e.touches[0] : e;
+                return { x: pt.clientX - rect.left, y: pt.clientY - rect.top };
+            };
+            const startDraw = (e) => {
+                e.preventDefault();
+                isSupplementSigDrawing = true;
+                const pos = getPos(e);
+                supplementSigCtx.beginPath();
+                supplementSigCtx.moveTo(pos.x, pos.y);
+            };
+            const moveDraw = (e) => {
+                if (!isSupplementSigDrawing) return;
+                e.preventDefault();
+                const pos = getPos(e);
+                supplementSigCtx.lineWidth = 2.4;
+                supplementSigCtx.lineCap = 'round';
+                supplementSigCtx.lineJoin = 'round';
+                supplementSigCtx.strokeStyle = '#0f2771';
+                supplementSigCtx.lineTo(pos.x, pos.y);
+                supplementSigCtx.stroke();
+                hasSupplementSigDrawn = true;
+                document.getElementById('supplement-signature-placeholder')?.classList.add('hidden');
+            };
+            const endDraw = () => {
+                if (!isSupplementSigDrawing) return;
+                isSupplementSigDrawing = false;
+                if (supplementRawIdCardImg && supplementIdCardChanged) {
+                    renderSupplementIdCardPreview();
+                }
+            };
+
+            supplementSigCanvas.addEventListener('mousedown', startDraw);
+            supplementSigCanvas.addEventListener('mousemove', moveDraw);
+            window.addEventListener('mouseup', endDraw);
+            supplementSigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+            supplementSigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+            window.addEventListener('touchend', endDraw);
+        }
+
+        function resizeSupplementSignatureCanvas() {
+            if (!supplementSigCanvas) initSupplementSignaturePad();
+            if (!supplementSigCanvas || !supplementSigCtx) return;
+            const rect = supplementSigCanvas.getBoundingClientRect();
+            const dpr = Math.max(window.devicePixelRatio || 1, 1);
+            const w = Math.max(rect.width || 300, 200);
+            const h = Math.max(rect.height || 160, 120);
+            supplementSigCanvas.width = Math.round(w * dpr);
+            supplementSigCanvas.height = Math.round(h * dpr);
+            supplementSigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            supplementSigCtx.clearRect(0, 0, w, h);
+            hasSupplementSigDrawn = false;
+            document.getElementById('supplement-signature-placeholder')?.classList.remove('hidden');
+        }
+
+        window.clearSupplementSignaturePad = function() {
+            resizeSupplementSignatureCanvas();
+            if (supplementRawIdCardImg && supplementIdCardChanged) {
+                renderSupplementIdCardPreview();
+            }
+        };
+
+        window.handleSupplementIdCardUpload = function(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new Image();
+                img.onload = function() {
+                    supplementRawIdCardImg = img;
+                    supplementIdCardChanged = true;
+                    renderSupplementIdCardPreview();
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function renderSupplementIdCardPreview() {
+            if (!supplementRawIdCardImg) return;
+            const member = membersData.find(m => m.id === verifiedMemberSessionId);
+            if (!member) return;
+
+            const canvas = document.createElement('canvas');
+            const maxW = 920;
+            const scale = Math.min(1, maxW / supplementRawIdCardImg.width);
+            const targetW = Math.round(supplementRawIdCardImg.width * scale);
+            const targetH = Math.round(supplementRawIdCardImg.height * scale);
+            const padBottom = Math.max(150, Math.round(targetH * 0.34));
+            canvas.width = targetW;
+            canvas.height = targetH + padBottom;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(supplementRawIdCardImg, 0, 0, targetW, targetH);
+
+            const now = new Date();
+            const day = member.signDay || String(now.getDate());
+            const month = member.signMonth || THAI_MONTHS[now.getMonth()];
+            const year = member.signYear || String(now.getFullYear() + 543);
+            const timeStr = member.signTime || '';
+            const dateLine = timeStr ? `วันที่ ${day} เดือน ${month} พ.ศ. ${year} เวลา ${timeStr}` : `วันที่ ${day} เดือน ${month} พ.ศ. ${year}`;
+            const ipText = member.signIp ? `IP: ${member.signIp}` : (detectedClientIp ? `IP: ${detectedClientIp}` : '');
+
+            drawCertifiedStampOnCanvas(ctx, targetW, targetH, {
+                offsetX: 0,
+                offsetY: 0,
+                fullName: member.fullName || '',
+                dateLine,
+                ipText,
+                signatureCanvas: (hasSupplementSigDrawn && supplementSigCanvas) ? supplementSigCanvas : null,
+                showSignaturePlaceholder: !(hasSupplementSigDrawn && supplementSigCanvas)
+            });
+
+            supplementCertifiedIdCardUrl = exportCompressedIdCardDataUrl(canvas, 220000);
+            const previewEl = document.getElementById('supplement-idcard-preview');
+            if (previewEl) previewEl.src = supplementCertifiedIdCardUrl;
+            document.getElementById('supplement-idcard-empty')?.classList.add('hidden');
+            document.getElementById('supplement-idcard-preview-wrap')?.classList.remove('hidden');
+            document.getElementById('btn-supplement-clear-idcard')?.classList.remove('hidden');
+            const statusEl = document.getElementById('supplement-idcard-status');
+            if (statusEl) statusEl.textContent = 'ประทับตรา "สำเนาถูกต้อง" อัตโนมัติเรียบร้อย พร้อมบันทึก';
+        }
+
+        window.clearSupplementIdCard = function() {
+            supplementRawIdCardImg = null;
+            supplementCertifiedIdCardUrl = '';
+            supplementIdCardChanged = false;
+            const inputEl = document.getElementById('supplement-idcard-file');
+            if (inputEl) inputEl.value = '';
+            document.getElementById('supplement-idcard-empty')?.classList.remove('hidden');
+            document.getElementById('supplement-idcard-preview-wrap')?.classList.add('hidden');
+            document.getElementById('btn-supplement-clear-idcard')?.classList.add('hidden');
+        };
+
+        function populateSupplementDocsCard(member) {
+            initSupplementSignaturePad();
+            const hasSig = !!(member.signatureDataUrl && String(member.signatureDataUrl).length > 50);
+            const hasId = !!(member.certifiedIdCardDataUrl && String(member.certifiedIdCardDataUrl).length > 50);
+
+            const pillEl = document.getElementById('supplement-missing-pill');
+            if (pillEl) pillEl.textContent = getMissingDocsLabel(member) || 'รอแนบเอกสารเพิ่มเติม';
+
+            const sigBadge = document.getElementById('supplement-sig-badge');
+            if (sigBadge) {
+                sigBadge.className = hasSig
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800';
+                sigBadge.textContent = hasSig ? 'มีแล้ว' : 'จำเป็น';
+            }
+            const idBadge = document.getElementById('supplement-idcard-badge');
+            if (idBadge) {
+                idBadge.className = hasId
+                    ? 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800'
+                    : 'px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800';
+                idBadge.textContent = hasId ? 'มีแล้ว' : 'จำเป็น';
+            }
+
+            const existingSigWrap = document.getElementById('supplement-sig-existing-wrap');
+            const existingSigImg = document.getElementById('supplement-sig-existing-img');
+            if (hasSig && existingSigWrap && existingSigImg) {
+                existingSigImg.src = member.signatureDataUrl;
+                existingSigWrap.classList.remove('hidden');
+            } else if (existingSigWrap) {
+                existingSigWrap.classList.add('hidden');
+            }
+
+            supplementRawIdCardImg = null;
+            supplementIdCardChanged = false;
+            supplementCertifiedIdCardUrl = hasId ? member.certifiedIdCardDataUrl : '';
+            const fileInput = document.getElementById('supplement-idcard-file');
+            if (fileInput) fileInput.value = '';
+
+            if (hasId) {
+                const previewEl = document.getElementById('supplement-idcard-preview');
+                if (previewEl) previewEl.src = member.certifiedIdCardDataUrl;
+                document.getElementById('supplement-idcard-empty')?.classList.add('hidden');
+                document.getElementById('supplement-idcard-preview-wrap')?.classList.remove('hidden');
+                document.getElementById('btn-supplement-clear-idcard')?.classList.add('hidden');
+                const statusEl = document.getElementById('supplement-idcard-status');
+                if (statusEl) statusEl.textContent = 'มีรูปสำเนาบัตรประชาชนในระบบแล้ว (สามารถอัปโหลดใหม่ได้หากต้องการเปลี่ยน)';
+            } else {
+                document.getElementById('supplement-idcard-empty')?.classList.remove('hidden');
+                document.getElementById('supplement-idcard-preview-wrap')?.classList.add('hidden');
+                document.getElementById('btn-supplement-clear-idcard')?.classList.add('hidden');
+            }
+
+            requestAnimationFrame(() => resizeSupplementSignatureCanvas());
+        }
+
+        window.saveSupplementDocs = async function(e) {
+            e.preventDefault();
+            const member = membersData.find(m => m.id === verifiedMemberSessionId);
+            if (!member || member.status !== 'confirmed') return;
+
+            const hasExistingSig = !!(member.signatureDataUrl && String(member.signatureDataUrl).length > 50);
+            const hasExistingId = !!(member.certifiedIdCardDataUrl && String(member.certifiedIdCardDataUrl).length > 50);
+
+            if (!hasExistingSig && !hasSupplementSigDrawn) {
+                showToast('กรุณาลงลายมือชื่อในกรอบก่อนบันทึกครับ', 'warning');
+                return;
+            }
+            if (!hasExistingId && !supplementCertifiedIdCardUrl) {
+                showToast('กรุณาอัปโหลดรูปสำเนาบัตรประจำตัวประชาชนก่อนบันทึกครับ', 'warning');
+                return;
+            }
+
+            if (supplementRawIdCardImg && supplementIdCardChanged) {
+                renderSupplementIdCardPreview();
+            }
+
+            const finalSig = hasSupplementSigDrawn && supplementSigCanvas
+                ? supplementSigCanvas.toDataURL('image/png')
+                : (member.signatureDataUrl || '');
+            const finalIdCard = supplementCertifiedIdCardUrl || member.certifiedIdCardDataUrl || '';
+
+            const btn = document.getElementById('btn-save-supplement-docs');
+            if (btn) btn.disabled = true;
+
+            try {
+                const updated = {
+                    ...member,
+                    signatureDataUrl: finalSig,
+                    certifiedIdCardDataUrl: finalIdCard,
+                    submittedLocked: true,
+                    updatedAt: new Date().toISOString()
+                };
+                if (isCloudMode && db && currentUser) {
+                    await persistMemberRecord(member.id, updated);
+                } else {
+                    const idx = membersData.findIndex(x => x.id === member.id);
+                    if (idx >= 0) membersData[idx] = updated;
+                    saveToLocalStorage();
+                    refreshAllUI();
+                }
+                await addAuditLog(member.fullName, 'แนบลายเซ็น/บัตร ปชช. เพิ่มเติม', `สมาชิกเลขที่ ${member.memberId} ส่งลายเซ็นและสำเนาบัตรประชาชนเพิ่มเติมเรียบร้อย`);
+                showToast('บันทึกลายเซ็นและรูปบัตรประชาชนเพิ่มเติมเรียบร้อยแล้ว!', 'success');
+                renderVerifiedMemberView(updated);
+            } catch (err) {
+                console.error('Save supplement docs error:', err);
+                showToast('บันทึกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
+            }
+        };
+
+        window.filterAdminMissingDocs = function() {
+            const sel = document.getElementById('admin-tier-filter');
+            if (sel) {
+                sel.value = 'missing_docs';
+                renderAdminRosterTable();
+            }
+        };
 
         window.autoFillAddressSubpartsFromField = function() {
             const raw = document.getElementById('field-address')?.value || '';
@@ -6807,11 +7199,20 @@
                     (m.affiliation && m.affiliation.toLowerCase().includes(q));
                 if (!matchText) return false;
                 if (filter === 'all') return true;
+                if (filter === 'missing_docs') return isMemberMissingDocs(m);
                 if (filter === 'primary') return m.tier !== 'waitlist';
                 if (filter === 'waitlist') return m.tier === 'waitlist';
                 if (filter === 'hidden_public') return !!m.hiddenFromPublicRoster;
                 return m.status === filter;
             });
+
+            const missingDocsCount = membersData.filter(m => isMemberMissingDocs(m)).length;
+            const missingDocsBtn = document.getElementById('btn-filter-missing-docs');
+            const missingDocsText = document.getElementById('btn-filter-missing-docs-text');
+            if (missingDocsBtn && missingDocsText) {
+                missingDocsBtn.classList.toggle('hidden', missingDocsCount === 0);
+                missingDocsText.textContent = `ขาดบัตร/ลายเซ็น (${missingDocsCount} ราย)`;
+            }
 
             const hiddenCount = membersData.filter(m => !!m.hiddenFromPublicRoster).length;
             const summaryEl = document.getElementById('admin-roster-summary');
@@ -6864,10 +7265,13 @@
                         <td class="py-2.5 px-3 text-xs text-slate-600">
                             <div class="font-mono text-[11px]">ปชช: ${escapeHtml(maskNationalId(m.nationalId))}</div>
                             <div class="text-[11px] text-slate-500">เกิด: ${escapeHtml(formatBirthDateThai(m.birthDate))}</div>
-                            <div class="mt-0.5">
+                            <div class="mt-0.5 flex flex-wrap gap-1">
                                 ${m.certifiedIdCardDataUrl
                                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-prompt"><i class="fa-solid fa-id-card"></i> มีรูปบัตรแล้ว</span>`
-                                    : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-slate-100 text-slate-400 text-[10px] font-prompt"><i class="fa-regular fa-id-card"></i> ยังไม่มีรูปบัตร</span>`}
+                                    : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-prompt"><i class="fa-regular fa-id-card"></i> ยังไม่มีรูปบัตร</span>`}
+                                ${m.signatureDataUrl
+                                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-prompt"><i class="fa-solid fa-signature"></i> มีลายเซ็น</span>`
+                                    : `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-prompt"><i class="fa-solid fa-pen-nib"></i> ยังไม่มีลายเซ็น</span>`}
                             </div>
                         </td>
                         <td class="py-2.5 px-3 whitespace-nowrap">
