@@ -2017,9 +2017,9 @@
                                 <span>นำเข้า CSV</span>
                                 <input type="file" id="csv-import-input" accept=".csv,text/csv" class="hidden" onchange="handleCsvImport(event)">
                             </label>
-                            <button type="button" onclick="openRosterPrintModal()" class="px-3.5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5">
+                            <button type="button" onclick="openRosterPrintModal('admin')" class="px-3.5 py-2 rounded-xl bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5" title="พิมพ์รายชื่อ A4 แยกตามกลุ่ม / เอกสาร / รอบ / รถบัส">
                                 <i class="fa-solid fa-print"></i>
-                                <span>พิมพ์ประกาศ A4</span>
+                                <span>พิมพ์รายชื่อแยก (A4)</span>
                             </button>
                             <button type="button" onclick="openBatchAgreementPrintModal()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-prompt font-semibold text-xs shadow-sm transition flex items-center gap-1.5" title="พิมพ์หรือบันทึกไฟล์ PDF บันทึกข้อตกลงตามรายชื่อผู้ยืนยันสิทธิ">
                                 <i class="fa-solid fa-file-pdf"></i>
@@ -3100,10 +3100,20 @@
                     <div class="sm:col-span-5">
                         <label class="block font-prompt font-semibold text-slate-700 mb-1">กลุ่มรายชื่อที่จะพิมพ์ประกาศ</label>
                         <select id="roster-print-scope" onchange="renderRosterPrintPreview()" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white outline-none focus:border-[#1e3a8a]">
-                            <option value="confirmed">เฉพาะผู้ยืนยันสิทธิแล้ว (ผู้เข้าร่วมโครงการ)</option>
+                            <option value="confirmed">เฉพาะผู้ยืนยันสิทธิแล้วทั้งหมด (ผู้เข้าร่วมโครงการ)</option>
+                            <option value="missing_docs">แยกเฉพาะ: ยืนยันแล้วแต่ขาดลายเซ็น / บัตร ปชช.</option>
+                            <option value="docs_complete">แยกเฉพาะ: ยืนยันแล้วและเอกสารครบ (มีลายเซ็น + บัตร ปชช.)</option>
+                            <option value="round_1_confirmed">แยกตามรอบ: รอบที่ 1 (ยืนยันสิทธิแล้ว)</option>
+                            <option value="round_2_confirmed">แยกตามรอบ: รอบที่ 2 (ยืนยันสิทธิแล้ว)</option>
+                            <option value="bus_1">แยกตามรถบัส: รถบัสคันที่ 1</option>
+                            <option value="bus_2">แยกตามรถบัส: รถบัสคันที่ 2</option>
+                            <option value="pending">แยกตามสถานะ: รอดำเนินการ</option>
+                            <option value="declined">แยกตามสถานะ: สละสิทธิ</option>
+                            <option value="expired">แยกตามสถานะ: พ้นกำหนดเวลา</option>
                             <option value="primary_active">ผู้มีสิทธิตัวจริงทั้งหมด (ยืนยันแล้ว + รอดำเนินการ)</option>
                             <option value="primary_and_waitlist">ผู้มีสิทธิตัวจริง + รายชื่อสำรองทั้งหมด</option>
-                            <option value="current_filter">ตามตัวกรองที่กำลังแสดงในหน้าตาราง</option>
+                            <option value="admin_current_filter">ตามตัวกรองที่กำลังแสดงในตารางเจ้าหน้าที่</option>
+                            <option value="current_filter">ตามตัวกรองที่กำลังแสดงในหน้าประกาศรายชื่อ</option>
                         </select>
                     </div>
                     <div class="sm:col-span-4">
@@ -8901,7 +8911,7 @@
         };
 
         // ==================== OFFICIAL ROSTER ANNOUNCEMENT PRINT (A4) ====================
-        window.openRosterPrintModal = function() {
+        window.openRosterPrintModal = function(source = '') {
             const accessMode = getEffectiveRosterAccessMode();
             const canView = isAdminAuthenticated || accessMode === 'public' || accessMode === 'masked' || (accessMode === 'passcode' && isRosterPasscodeUnlocked);
             const canPrint = isAdminAuthenticated || (projectSettings.allowPublicRosterPrint !== false);
@@ -8912,13 +8922,23 @@
             const modal = document.getElementById('roster-print-modal');
             if (!modal) return;
 
-            // Default scope: match Tab 2 filter if user selected a specific filter, otherwise 'confirmed'
-            const tabFilter = document.getElementById('list-status-filter')?.value || 'all';
             const scopeEl = document.getElementById('roster-print-scope');
             if (scopeEl) {
-                if (tabFilter === 'confirmed') scopeEl.value = 'confirmed';
-                else if (tabFilter === 'all') scopeEl.value = 'confirmed';
-                else scopeEl.value = 'current_filter';
+                if (source === 'admin' && isAdminAuthenticated) {
+                    const adminFilter = document.getElementById('admin-tier-filter')?.value || 'confirmed';
+                    const adminSearch = (document.getElementById('admin-search-input')?.value || '').trim();
+                    if (adminSearch) {
+                        scopeEl.value = 'admin_current_filter';
+                    } else if (['confirmed', 'missing_docs', 'pending', 'declined', 'expired'].includes(adminFilter)) {
+                        scopeEl.value = adminFilter;
+                    } else {
+                        scopeEl.value = 'admin_current_filter';
+                    }
+                } else {
+                    const tabFilter = document.getElementById('list-status-filter')?.value || 'all';
+                    if (tabFilter === 'confirmed' || tabFilter === 'all') scopeEl.value = 'confirmed';
+                    else scopeEl.value = 'current_filter';
+                }
             }
 
             // Default mask toggle: unchecked only if admin logged in (admin can re-check anytime)
@@ -8964,12 +8984,56 @@
             if (scope === 'confirmed') {
                 list = primaryList.filter(m => m.status === 'confirmed');
                 titleText = 'เรื่อง ประกาศรายชื่อผู้เข้าร่วมโครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐';
+            } else if (scope === 'missing_docs') {
+                list = primaryList.filter(m => isMemberMissingDocs(m));
+                titleText = 'เรื่อง รายชื่อผู้ยืนยันสิทธิที่ยังขาดลายมือชื่อ / สำเนาบัตรประจำตัวประชาชน โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'docs_complete') {
+                list = primaryList.filter(m => m.status === 'confirmed' && !isMemberMissingDocs(m));
+                titleText = 'เรื่อง รายชื่อผู้ยืนยันสิทธิที่เอกสารครบถ้วน (มีลายมือชื่อและบัตร ปชช.) โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'round_1_confirmed') {
+                list = primaryList.filter(m => m.status === 'confirmed' && getNormalizedRoundKey(m) === '1');
+                titleText = 'เรื่อง รายชื่อผู้เข้าร่วมโครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐ (เฉพาะรอบที่ ๑)';
+            } else if (scope === 'round_2_confirmed') {
+                list = primaryList.filter(m => m.status === 'confirmed' && getNormalizedRoundKey(m) === '2');
+                titleText = 'เรื่อง รายชื่อผู้เข้าร่วมโครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐ (เฉพาะรอบที่ ๒)';
+            } else if (scope === 'bus_1' || scope === 'bus_2') {
+                const targetBus = scope === 'bus_1' ? 1 : 2;
+                list = visibleMembers
+                    .filter(m => Number(m.busNumber) === targetBus && m.status !== 'declined' && m.status !== 'expired')
+                    .sort((a, b) => (Number(a.busSeat) || 999) - (Number(b.busSeat) || 999));
+                titleText = `เรื่อง รายชื่อผู้เดินทางโครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐ (เฉพาะรถบัสคันที่ ${targetBus === 1 ? '๑' : '๒'})`;
+            } else if (scope === 'pending') {
+                list = primaryList.filter(m => m.status === 'pending');
+                titleText = 'เรื่อง รายชื่อสมาชิกที่รอดำเนินการยืนยันสิทธิ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'declined') {
+                list = primaryList.filter(m => m.status === 'declined');
+                titleText = 'เรื่อง รายชื่อสมาชิกที่แจ้งสละสิทธิ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'expired') {
+                list = primaryList.filter(m => m.status === 'expired');
+                titleText = 'เรื่อง รายชื่อสมาชิกที่พ้นกำหนดเวลายืนยันสิทธิ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
             } else if (scope === 'primary_active') {
                 list = primaryList.filter(m => m.status === 'confirmed' || m.status === 'pending');
                 titleText = 'เรื่อง ประกาศรายชื่อผู้มีสิทธิเข้าร่วมโครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐';
             } else if (scope === 'primary_and_waitlist') {
                 list = [...primaryList.filter(m => m.status !== 'declined' && m.status !== 'expired'), ...waitlistList];
                 titleText = 'เรื่อง ประกาศรายชื่อผู้มีสิทธิตัวจริงและรายชื่อสำรอง โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'admin_current_filter') {
+                const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
+                const adminFilter = document.getElementById('admin-tier-filter')?.value || 'confirmed';
+                list = [...primaryList, ...waitlistList].filter(m => {
+                    const matchText = !q ||
+                        (m.fullName && m.fullName.toLowerCase().includes(q)) ||
+                        (m.memberId && m.memberId.toLowerCase().includes(q)) ||
+                        (m.affiliation && m.affiliation.toLowerCase().includes(q));
+                    if (!matchText) return false;
+                    if (adminFilter === 'all') return true;
+                    if (adminFilter === 'missing_docs') return isMemberMissingDocs(m);
+                    if (adminFilter === 'primary') return m.tier !== 'waitlist';
+                    if (adminFilter === 'waitlist') return m.tier === 'waitlist';
+                    if (adminFilter === 'hidden_public') return !!m.hiddenFromPublicRoster;
+                    return m.status === adminFilter;
+                });
+                titleText = 'เรื่อง รายชื่อสมาชิกตามตัวกรองเจ้าหน้าที่ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
             } else {
                 const q = (document.getElementById('list-search-input')?.value || '').toLowerCase().trim();
                 const tabFilter = document.getElementById('list-status-filter')?.value || 'all';
@@ -9011,6 +9075,13 @@
                         : `ตัวจริง #${m.queueOrder}${roundSuffix}`;
                     const memberIdDisplay = maskId ? maskMemberId(m.memberId) : (m.memberId || '-');
                     const noteParts = [];
+                    if (scope === 'missing_docs') {
+                        const missLabel = getMissingDocsLabel(m);
+                        if (missLabel) noteParts.push(missLabel);
+                    }
+                    if ((scope === 'bus_1' || scope === 'bus_2') && m.busSeat) {
+                        noteParts.push(`ที่นั่ง ${m.busSeat}`);
+                    }
                     if (m.replacedFromName) noteParts.push(`แทน ${m.replacedFromName}`);
                     if (m.tier === 'waitlist') noteParts.push('รอเรียกสิทธิ');
                     return `
