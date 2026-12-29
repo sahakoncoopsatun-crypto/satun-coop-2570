@@ -3196,7 +3196,16 @@
             <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-prompt">
                     <span class="text-slate-600"><i class="fa-solid fa-hand-pointer text-blue-600 mr-1"></i>ลากเมาส์หรือนิ้วบนรูปเพื่อเลือกกรอบลายเซ็น</span>
-                    <div class="flex items-center gap-1.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="inline-flex items-center rounded-lg border border-slate-300 bg-white overflow-hidden shadow-sm">
+                            <button type="button" onclick="adjustSigExtractZoom(-0.5)" class="px-2 py-1 hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition" title="ซูมออก (Zoom Out)">
+                                <i class="fa-solid fa-magnifying-glass-minus"></i>
+                            </button>
+                            <button type="button" onclick="setSigExtractZoom(1)" id="sig-extract-zoom-label" class="px-2 py-1 border-x border-slate-200 hover:bg-slate-50 text-[#1e3a8a] text-[11px] font-bold min-w-[48px] text-center" title="คลิกเพื่อรีเซ็ตซูม 100%">100%</button>
+                            <button type="button" onclick="adjustSigExtractZoom(0.5)" class="px-2 py-1 hover:bg-slate-100 text-slate-700 text-[11px] font-bold transition" title="ซูมเข้า (Zoom In)">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                        </div>
                         <button type="button" onclick="setSigExtractPreset('bottom')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1e3a8a] border border-blue-200 text-[11px] font-semibold transition">
                             เลือกด้านล่างอัตโนมัติ
                         </button>
@@ -3206,8 +3215,10 @@
                     </div>
                 </div>
 
-                <div class="rounded-xl border-2 border-slate-200 bg-slate-100 p-2 flex items-center justify-center overflow-hidden">
-                    <canvas id="sig-extract-source-canvas" class="max-w-full max-h-[40vh] block cursor-crosshair touch-none rounded shadow-sm bg-white"></canvas>
+                <div id="sig-extract-viewport" class="rounded-xl border-2 border-slate-200 bg-slate-100 p-2 overflow-auto h-[42vh] min-h-[260px]">
+                    <div class="min-w-full min-h-full flex items-center justify-center">
+                        <canvas id="sig-extract-source-canvas" class="block cursor-crosshair touch-none rounded shadow-sm bg-white"></canvas>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs font-prompt">
@@ -7982,6 +7993,40 @@
         let sigExtractDragStart = { x: 0, y: 0 };
         let sigExtractEventsBound = false;
         let sigExtractLastPng = '';
+        let sigExtractZoom = 1;
+        let sigExtractBaseDispW = 360;
+        let sigExtractBaseDispH = 300;
+
+        window.setSigExtractZoom = function(nextZoom) {
+            const clamped = Math.max(0.5, Math.min(4.5, Math.round(nextZoom * 4) / 4));
+            const prevZoom = sigExtractZoom || 1;
+            sigExtractZoom = clamped;
+
+            const srcCanvas = document.getElementById('sig-extract-source-canvas');
+            const viewport = document.getElementById('sig-extract-viewport');
+            const lbl = document.getElementById('sig-extract-zoom-label');
+            if (lbl) lbl.textContent = `${Math.round(sigExtractZoom * 100)}%`;
+            if (!srcCanvas) return;
+
+            const newW = Math.round(sigExtractBaseDispW * sigExtractZoom);
+            const newH = Math.round(sigExtractBaseDispH * sigExtractZoom);
+            srcCanvas.style.width = `${newW}px`;
+            srcCanvas.style.height = `${newH}px`;
+
+            // Keep the selection center (or current center) visible in the scrollable viewport
+            if (viewport && prevZoom !== sigExtractZoom && srcCanvas.width > 0 && srcCanvas.height > 0) {
+                const selCx = sigExtractRect.w > 4 ? (sigExtractRect.x + sigExtractRect.w / 2) / srcCanvas.width : 0.5;
+                const selCy = sigExtractRect.h > 4 ? (sigExtractRect.y + sigExtractRect.h / 2) / srcCanvas.height : 0.5;
+                requestAnimationFrame(() => {
+                    viewport.scrollLeft = Math.max(0, newW * selCx - viewport.clientWidth / 2);
+                    viewport.scrollTop = Math.max(0, newH * selCy - viewport.clientHeight / 2);
+                });
+            }
+        };
+
+        window.adjustSigExtractZoom = function(delta) {
+            setSigExtractZoom((sigExtractZoom || 1) + delta);
+        };
 
         function bindSigExtractCanvasEvents() {
             if (sigExtractEventsBound) return;
@@ -8037,6 +8082,16 @@
             srcCanvas.addEventListener('touchstart', onStart, { passive: false });
             srcCanvas.addEventListener('touchmove', onMove, { passive: false });
             window.addEventListener('touchend', onEnd);
+
+            const viewport = document.getElementById('sig-extract-viewport');
+            if (viewport) {
+                viewport.addEventListener('wheel', (e) => {
+                    if (e.ctrlKey || e.metaKey || Math.abs(e.deltaY) > 0) {
+                        e.preventDefault();
+                        adjustSigExtractZoom(e.deltaY < 0 ? 0.25 : -0.25);
+                    }
+                }, { passive: false });
+            }
         }
 
         function drawSigExtractSourceOverlay() {
@@ -8189,17 +8244,26 @@
                 const srcCanvas = document.getElementById('sig-extract-source-canvas');
                 if (!modal || !srcCanvas) return;
 
-                const maxW = 680;
-                const maxH = 420;
-                const scale = Math.min(1, maxW / img.width, maxH / img.height);
-                srcCanvas.width = Math.max(120, Math.round(img.width * scale));
-                srcCanvas.height = Math.max(80, Math.round(img.height * scale));
+                // Keep high backing resolution so zooming up to 450% stays sharp
+                const maxBacking = 1200;
+                const backingScale = Math.min(1, maxBacking / Math.max(img.width || 1, img.height || 1));
+                srcCanvas.width = Math.max(120, Math.round(img.width * backingScale));
+                srcCanvas.height = Math.max(80, Math.round(img.height * backingScale));
 
                 const blueCb = document.getElementById('sig-extract-blue-only');
                 if (blueCb) blueCb.checked = false;
 
                 modal.classList.remove('hidden');
                 bindSigExtractCanvasEvents();
+
+                // Compute 100% fit size inside viewport
+                const viewport = document.getElementById('sig-extract-viewport');
+                const fitMaxW = Math.max(260, (viewport?.clientWidth || 560) - 24);
+                const fitMaxH = Math.max(220, (viewport?.clientHeight || 300) - 24);
+                const fitScale = Math.min(fitMaxW / srcCanvas.width, fitMaxH / srcCanvas.height, 1);
+                sigExtractBaseDispW = Math.max(120, Math.round(srcCanvas.width * fitScale));
+                sigExtractBaseDispH = Math.max(80, Math.round(srcCanvas.height * fitScale));
+                setSigExtractZoom(1);
                 setSigExtractPreset('bottom');
             };
 
