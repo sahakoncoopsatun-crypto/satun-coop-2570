@@ -612,7 +612,7 @@
                                     <span id="supplement-idcard-badge" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800">จำเป็น</span>
                                 </label>
                                 <div class="flex items-center gap-1.5">
-                                    <input type="file" id="supplement-idcard-file" accept="image/*" class="hidden" onchange="handleSupplementIdCardUpload(event)">
+                                    <input type="file" id="supplement-idcard-file" accept="image/*" class="sr-only" onchange="handleSupplementIdCardUpload(event)">
                                     <button type="button" onclick="document.getElementById('supplement-idcard-file').click()" class="px-3 py-1 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-xs font-prompt font-semibold transition">
                                         <i class="fa-solid fa-camera mr-1"></i>เลือกรูป / ถ่ายรูป
                                     </button>
@@ -1088,7 +1088,7 @@
                                     </div>
 
                                     <div class="border-2 border-dashed border-slate-300 rounded-2xl p-3 bg-slate-50/70 flex flex-col items-center justify-center min-h-[195px]">
-                                        <input type="file" id="field-idCardFile" accept="image/*" class="hidden" onchange="handleIdCardUpload(event)">
+                                        <input type="file" id="field-idCardFile" accept="image/*" class="sr-only" onchange="handleIdCardUpload(event)">
 
                                         <!-- Empty State -->
                                         <div id="idcard-upload-prompt" class="text-center space-y-2 py-3">
@@ -3098,7 +3098,7 @@
                                 รูปสำเนาบัตรประจำตัวประชาชน (เจ้าหน้าที่อัปโหลดแทนสมาชิกได้)
                             </label>
                             <div class="flex flex-wrap items-center gap-1.5">
-                                <input type="file" id="edit-member-idCardFile" accept="image/*" class="hidden" onchange="handleAdminEditIdCardUpload(event)">
+                                <input type="file" id="edit-member-idCardFile" accept="image/*" class="sr-only" onchange="handleAdminEditIdCardUpload(event)">
                                 <button type="button" onclick="document.getElementById('edit-member-idCardFile').click()" class="px-3 py-1.5 rounded-lg bg-[#1e3a8a] hover:bg-[#1d4ed8] text-white text-[11px] font-prompt font-semibold transition flex items-center gap-1">
                                     <i class="fa-solid fa-upload"></i> เลือกรูป / ถ่ายรูปบัตร
                                 </button>
@@ -3111,10 +3111,16 @@
                             </div>
                         </div>
 
-                        <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer select-none">
-                            <input type="checkbox" id="edit-member-auto-stamp" checked onchange="renderAdminEditIdCardPreview()" class="w-3.5 h-3.5 rounded accent-[#1e3a8a]">
-                            <span>ประทับข้อความรับรองสำเนาถูกต้องอัตโนมัติ (ติ๊กออกหากรูปบัตรมีลายเซ็นรับรองด้วยปากกาอยู่แล้ว)</span>
-                        </label>
+                        <div class="space-y-1.5">
+                            <label class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer select-none">
+                                <input type="checkbox" id="edit-member-auto-stamp" checked onchange="syncAdminEditStampOptionsUI(); renderAdminEditIdCardPreview();" class="w-3.5 h-3.5 rounded accent-[#1e3a8a]">
+                                <span>ประทับข้อความ "สำเนาถูกต้อง" อัตโนมัติ (ติ๊กออกหากรูปบัตรมีรับรองด้วยปากกาอยู่แล้ว)</span>
+                            </label>
+                            <label id="edit-member-stamp-sig-wrap" class="flex items-center gap-2 text-[11px] text-slate-700 cursor-pointer select-none pl-5">
+                                <input type="checkbox" id="edit-member-stamp-sig" checked onchange="renderAdminEditIdCardPreview()" class="w-3.5 h-3.5 rounded accent-emerald-700">
+                                <span>แสดงลายเซ็นกำกับบนบัตรประชาชน (ติ๊กออกหากไม่ต้องการแสดงลายเซ็นทับบนรูปบัตร)</span>
+                            </label>
+                        </div>
 
                         <div id="edit-member-idcard-empty" class="py-4 text-center rounded-xl border border-dashed border-blue-300 bg-white/80 text-xs text-slate-400">
                             <i class="fa-regular fa-image mr-1"></i> ยังไม่มีรูปสำเนาบัตรประชาชนในระบบ — กดปุ่ม "เลือกรูป / ถ่ายรูปบัตร" ด้านบนเพื่ออัปโหลดแทนสมาชิก
@@ -3695,8 +3701,8 @@
         let detectedClientIp = '';
         let isSimulationMode = false;
         let simRealBackup = null;
-        let verifiedMemberSessionId = null;
-        let verifiedSessionNationalId = "";
+        let verifiedMemberSessionId = sessionStorage.getItem('satun_member_session_id') || null;
+        let verifiedSessionNationalId = sessionStorage.getItem('satun_member_session_nid') || "";
         let activeModalMember = null;
         let rawIdCardImageObj = null;
         let isLoadedFromSavedCertified = false;
@@ -4719,26 +4725,103 @@
             reader.readAsDataURL(file);
         };
 
+        // ==================== MEMORY-SAFE MOBILE IMAGE LOADER ====================
+        // Prevents mobile OOM crashes & tab reloads when attaching 12-48MP camera photos
+        async function loadResizedImageFromFile(file, maxDim = 960) {
+            if (!file) throw new Error('NO_FILE');
+            const isLikelyImage = (file.type && file.type.startsWith('image/')) || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(file.name || '');
+            if (!isLikelyImage) throw new Error('NOT_IMAGE');
+
+            // Helper: draw any source (ImageBitmap or HTMLImageElement) onto a compact canvas and return a lightweight Image
+            const shrinkToImage = (src, srcW, srcH) => new Promise((resolve, reject) => {
+                try {
+                    const safeW = Math.max(1, srcW || 800);
+                    const safeH = Math.max(1, srcH || 500);
+                    const scale = Math.min(1, maxDim / Math.max(safeW, safeH));
+                    const w = Math.max(1, Math.round(safeW * scale));
+                    const h = Math.max(1, Math.round(safeH * scale));
+                    const c = document.createElement('canvas');
+                    c.width = w;
+                    c.height = h;
+                    const ctx = c.getContext('2d');
+                    if (!ctx) throw new Error('NO_CANVAS_CTX');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(src, 0, 0, w, h);
+                    const compactUrl = c.toDataURL('image/jpeg', 0.88);
+                    // Free canvas memory immediately
+                    c.width = 1;
+                    c.height = 1;
+
+                    const outImg = new Image();
+                    outImg.onload = () => resolve(outImg);
+                    outImg.onerror = () => reject(new Error('DECODE_FAILED'));
+                    outImg.src = compactUrl;
+                } catch (err) {
+                    reject(err);
+                }
+            });
+
+            // 1. Prefer native createImageBitmap with downscale (zero 48MP bitmap allocation!)
+            if (typeof window.createImageBitmap === 'function') {
+                try {
+                    let bmp = null;
+                    try {
+                        bmp = await window.createImageBitmap(file, { resizeWidth: maxDim, resizeQuality: 'medium' });
+                    } catch {
+                        bmp = await window.createImageBitmap(file);
+                    }
+                    try {
+                        const resized = await shrinkToImage(bmp, bmp.width, bmp.height);
+                        return resized;
+                    } finally {
+                        if (bmp && typeof bmp.close === 'function') bmp.close();
+                    }
+                } catch (bmpErr) {
+                    console.warn('createImageBitmap fallback to ObjectURL:', bmpErr);
+                }
+            }
+
+            // 2. Fallback: ObjectURL (avoids duplicating huge file as base64 string in JS heap)
+            const objUrl = URL.createObjectURL(file);
+            try {
+                const rawImg = await new Promise((resolve, reject) => {
+                    const img = new Image();
+                    img.onload = () => resolve(img);
+                    img.onerror = () => reject(new Error('DECODE_FAILED'));
+                    img.src = objUrl;
+                });
+                return await shrinkToImage(rawImg, rawImg.naturalWidth || rawImg.width, rawImg.naturalHeight || rawImg.height);
+            } finally {
+                URL.revokeObjectURL(objUrl);
+            }
+        }
+
         // ==================== ELECTRONICALLY CERTIFIED ID CARD (NO DOUBLE STAMPING) ====================
-        window.handleIdCardUpload = function(event) {
-            const file = event.target.files[0];
+        window.handleIdCardUpload = async function(event) {
+            const inputEl = event?.target;
+            const file = inputEl?.files?.[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    rawIdCardImageObj = img;
-                    isLoadedFromSavedCertified = false;
-                    document.getElementById('idcard-upload-prompt').classList.add('hidden');
-                    document.getElementById('idcard-preview-box').classList.remove('hidden');
-                    document.getElementById('idcard-sliders-box').classList.remove('hidden');
-                    document.getElementById('idcard-saved-note').classList.add('hidden');
-                    renderCertifiedIdCardCanvas();
-                    showToast("อัปโหลดและประทับรับรองสำเนาถูกต้องอิเล็กทรอนิกส์แล้ว", "success");
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(file);
+            try {
+                showToast("กำลังประมวลผลรูปบัตรประชาชน กรุณารอสักครู่...", "info");
+                const img = await loadResizedImageFromFile(file, 960);
+                rawIdCardImageObj = img;
+                isLoadedFromSavedCertified = false;
+                document.getElementById('idcard-upload-prompt')?.classList.add('hidden');
+                document.getElementById('idcard-preview-box')?.classList.remove('hidden');
+                document.getElementById('idcard-sliders-box')?.classList.remove('hidden');
+                document.getElementById('idcard-saved-note')?.classList.add('hidden');
+                renderCertifiedIdCardCanvas();
+                showToast("อัปโหลดและประทับรับรองสำเนาถูกต้องอิเล็กทรอนิกส์แล้ว", "success");
+            } catch (err) {
+                console.error('handleIdCardUpload error:', err);
+                const msg = err?.message === 'NOT_IMAGE'
+                    ? "กรุณาเลือกไฟล์รูปภาพ (JPG / PNG) เท่านั้น"
+                    : "ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ (แนะนำเลือกจากคลังรูปภาพ หรือถ่ายภาพใหม่ด้วยความละเอียดปกติ)";
+                showToast(msg, "error");
+            } finally {
+                if (inputEl) inputEl.value = '';
+            }
         };
 
         window.loadSampleIdCard = function() {
@@ -5313,13 +5396,21 @@
 
             verifiedMemberSessionId = result.member.id;
             verifiedSessionNationalId = result.formattedNid || '';
-            renderVerifiedMemberView(result.member);
+            try {
+                sessionStorage.setItem('satun_member_session_id', verifiedMemberSessionId);
+                sessionStorage.setItem('satun_member_session_nid', verifiedSessionNationalId);
+            } catch {}
+            renderVerifiedMemberView(result.member, false);
             showToast(`ยืนยันตัวตนสำเร็จ: ${result.member.fullName}`, "success");
         };
 
         window.clearVerifiedMemberSession = function() {
             verifiedMemberSessionId = null;
             verifiedSessionNationalId = "";
+            try {
+                sessionStorage.removeItem('satun_member_session_id');
+                sessionStorage.removeItem('satun_member_session_nid');
+            } catch {}
             document.getElementById('member-verify-form').reset();
             document.getElementById('member-verify-form').classList.remove('hidden');
             document.getElementById('btn-logout-member').classList.add('hidden');
@@ -5743,8 +5834,10 @@
             roomListEl.innerHTML = buildSummaryHtml('room');
         }
 
-        function renderVerifiedMemberView(member) {
-            document.getElementById('member-verify-form').classList.add('hidden');
+        function renderVerifiedMemberView(member, isBackgroundRefresh = false) {
+            const verifyForm = document.getElementById('member-verify-form');
+            const wasAlreadyVerifiedVisible = verifyForm && verifyForm.classList.contains('hidden');
+            if (verifyForm) verifyForm.classList.add('hidden');
             document.getElementById('btn-logout-member').classList.remove('hidden');
 
             const banner = document.getElementById('verified-member-banner');
@@ -5806,20 +5899,27 @@
             renderIncomingPairingAlert(member);
 
             if (eligibility.allowed) {
+                const wasFormOpen = wasAlreadyVerifiedVisible && !formWrapper.classList.contains('hidden');
                 formWrapper.classList.remove('hidden');
                 if (supplementCard) supplementCard.classList.add('hidden');
                 if (managePairingCard) managePairingCard.classList.add('hidden');
-                populateVerifiedForm(member);
-                requestAnimationFrame(() => resizeSignatureCanvas(true));
+                // Do NOT wipe unsaved form inputs, signature, or uploaded ID card on background Firestore sync!
+                if (!(isBackgroundRefresh && wasFormOpen)) {
+                    populateVerifiedForm(member);
+                    requestAnimationFrame(() => resizeSignatureCanvas(true));
+                }
             } else {
                 formWrapper.classList.add('hidden');
                 if (supplementCard) {
                     const closedBanner = document.getElementById('reg-window-closed-banner');
                     if (isMemberMissingDocs(member)) {
+                        const wasSupplementOpen = wasAlreadyVerifiedVisible && !supplementCard.classList.contains('hidden');
                         supplementCard.classList.remove('hidden');
                         if (closedBanner) closedBanner.classList.add('hidden');
-                        populateSupplementDocsCard(member);
-                        setTimeout(() => supplementCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+                        if (!(isBackgroundRefresh && wasSupplementOpen)) {
+                            populateSupplementDocsCard(member);
+                            setTimeout(() => supplementCard.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+                        }
                     } else {
                         supplementCard.classList.add('hidden');
                     }
@@ -5932,20 +6032,26 @@
             }
         };
 
-        window.handleSupplementIdCardUpload = function(event) {
-            const file = event.target.files?.[0];
+        window.handleSupplementIdCardUpload = async function(event) {
+            const inputEl = event?.target;
+            const file = inputEl?.files?.[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                const img = new Image();
-                img.onload = function() {
-                    supplementRawIdCardImg = img;
-                    supplementIdCardChanged = true;
-                    renderSupplementIdCardPreview();
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
+            try {
+                showToast("กำลังประมวลผลรูปบัตรประชาชน กรุณารอสักครู่...", "info");
+                const img = await loadResizedImageFromFile(file, 960);
+                supplementRawIdCardImg = img;
+                supplementIdCardChanged = true;
+                renderSupplementIdCardPreview();
+                showToast("อัปโหลดรูปบัตรประชาชนเรียบร้อยแล้ว", "success");
+            } catch (err) {
+                console.error('handleSupplementIdCardUpload error:', err);
+                const msg = err?.message === 'NOT_IMAGE'
+                    ? "กรุณาเลือกไฟล์รูปภาพ (JPG / PNG) เท่านั้น"
+                    : "ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ (แนะนำเลือกจากคลังรูปภาพ หรือถ่ายภาพใหม่ด้วยความละเอียดปกติ)";
+                showToast(msg, "error");
+            } finally {
+                if (inputEl) inputEl.value = '';
+            }
         };
 
         function renderSupplementIdCardPreview() {
@@ -7788,30 +7894,37 @@
             }
         }
 
-        window.handleAdminEditIdCardUpload = function(event) {
-            const file = event.target?.files?.[0];
+        window.handleAdminEditIdCardUpload = async function(event) {
+            const inputEl = event?.target;
+            const file = inputEl?.files?.[0];
             if (!file) return;
-            if (!file.type.startsWith('image/')) {
-                showToast("กรุณาเลือกไฟล์รูปภาพ (JPG / PNG) เท่านั้น", "warning");
-                event.target.value = '';
-                return;
+            try {
+                const img = await loadResizedImageFromFile(file, 1100);
+                adminEditRawIdCardImg = img;
+                adminEditIdCardChanged = true;
+                renderAdminEditIdCardPreview();
+                showToast("โหลดรูปบัตรประชาชนเรียบร้อยแล้ว กด 'บันทึกการแก้ไข' เพื่อบันทึกลงระบบ", "success");
+            } catch (err) {
+                console.error('handleAdminEditIdCardUpload error:', err);
+                const msg = err?.message === 'NOT_IMAGE'
+                    ? "กรุณาเลือกไฟล์รูปภาพ (JPG / PNG) เท่านั้น"
+                    : "ไม่สามารถอ่านไฟล์รูปภาพนี้ได้ กรุณาลองเลือกไฟล์ภาพใหม่อีกครั้ง";
+                showToast(msg, "error");
+            } finally {
+                if (inputEl) inputEl.value = '';
             }
-            const reader = new FileReader();
-            reader.onload = (ev) => {
-                const img = new Image();
-                img.onload = () => {
-                    adminEditRawIdCardImg = img;
-                    adminEditIdCardChanged = true;
-                    renderAdminEditIdCardPreview();
-                    showToast("โหลดรูปบัตรประชาชนเรียบร้อยแล้ว กด 'บันทึกการแก้ไข' เพื่อบันทึกลงระบบ", "success");
-                };
-                img.src = ev.target.result;
-            };
-            reader.readAsDataURL(file);
-            event.target.value = '';
+        };
+
+        window.syncAdminEditStampOptionsUI = function() {
+            const autoStamp = !!document.getElementById('edit-member-auto-stamp')?.checked;
+            const sigCb = document.getElementById('edit-member-stamp-sig');
+            const sigWrap = document.getElementById('edit-member-stamp-sig-wrap');
+            if (sigCb) sigCb.disabled = !autoStamp;
+            if (sigWrap) sigWrap.classList.toggle('opacity-50', !autoStamp);
         };
 
         window.renderAdminEditIdCardPreview = function() {
+            syncAdminEditStampOptionsUI();
             if (!adminEditRawIdCardImg) return;
             const canvas = document.createElement('canvas');
             const { width: targetW, height: targetH } = computeCertifiedCardDimensions(
@@ -7827,6 +7940,7 @@
             convertCanvasToPrintGrayscale(ctx, targetW, targetH);
 
             const autoStamp = !!document.getElementById('edit-member-auto-stamp')?.checked;
+            const includeSigOnCard = !!document.getElementById('edit-member-stamp-sig')?.checked;
             if (autoStamp) {
                 const fullName = (document.getElementById('edit-member-fullName')?.value || '').trim() || 'สมาชิกสหกรณ์ฯ';
                 const now = new Date();
@@ -7839,18 +7953,18 @@
                     fullName,
                     dateLine,
                     ipText,
-                    signatureCanvas: adminEditHasSignature ? adminEditSigCanvas : null,
+                    signatureCanvas: (includeSigOnCard && adminEditHasSignature) ? adminEditSigCanvas : null,
                     showSignaturePlaceholder: false
                 });
             }
 
             adminEditCertifiedIdCardUrl = exportCompressedIdCardDataUrl(canvas, 220000);
-            updateAdminEditIdCardUI(
-                adminEditCertifiedIdCardUrl,
-                autoStamp
-                    ? 'พร้อมบันทึก (ปรับขาวดำคมชัด + ประทับข้อความรับรองสำเนาอัตโนมัติแล้ว — กดบันทึกการแก้ไขด้านล่าง)'
-                    : 'พร้อมบันทึก (ปรับขาวดำคมชัด ไม่ประทับข้อความซ้ำ — กดบันทึกการแก้ไขด้านล่าง)'
-            );
+            const statusMsg = !autoStamp
+                ? 'พร้อมบันทึก (ปรับขาวดำคมชัด ไม่ประทับข้อความและไม่แสดงลายเซ็นกำกับ — กดบันทึกการแก้ไขด้านล่าง)'
+                : (includeSigOnCard
+                    ? 'พร้อมบันทึก (ปรับขาวดำคมชัด + ประทับรับรองสำเนาพร้อมลายเซ็นกำกับแล้ว — กดบันทึกการแก้ไขด้านล่าง)'
+                    : 'พร้อมบันทึก (ปรับขาวดำคมชัด + ประทับข้อความรับรองสำเนา ไม่แสดงลายเซ็นกำกับ — กดบันทึกการแก้ไขด้านล่าง)');
+            updateAdminEditIdCardUI(adminEditCertifiedIdCardUrl, statusMsg);
         };
 
         window.clearAdminEditIdCard = function() {
@@ -8307,6 +8421,9 @@
             adminEditSigDataUrl = m.signatureDataUrl || '';
             const stampCb = document.getElementById('edit-member-auto-stamp');
             if (stampCb) stampCb.checked = true;
+            const stampSigCb = document.getElementById('edit-member-stamp-sig');
+            if (stampSigCb) stampSigCb.checked = true;
+            syncAdminEditStampOptionsUI();
             updateAdminEditIdCardUI(adminEditCertifiedIdCardUrl, adminEditCertifiedIdCardUrl ? 'แสดงรูปสำเนาบัตรประชาชนที่บันทึกไว้ในระบบ' : '');
 
             document.getElementById('edit-member-docId').value = m.id;
@@ -13190,7 +13307,7 @@
             // Refresh currently verified member view if data updated
             if (verifiedMemberSessionId) {
                 const updatedMember = membersData.find(m => m.id === verifiedMemberSessionId);
-                if (updatedMember) renderVerifiedMemberView(updatedMember);
+                if (updatedMember) renderVerifiedMemberView(updatedMember, true);
             }
 
             // Refresh dedicated status check card if user already checked a member
