@@ -13966,12 +13966,13 @@
                 showToast('ไม่มีรายชื่อผู้ที่ยังไม่มีที่นั่ง (จัดที่นั่งครบทุกคู่แล้ว)', 'info');
                 return;
             }
-            const buildBusTable = (busNum) => {
+            const hasBus1 = allPairs.some(r => r.busNumber === 1);
+            const buildBusTable = (busNum, forceNewPage = false) => {
                 const list = allPairs.filter(r => r.busNumber === busNum);
                 if (list.length === 0) return '';
                 const freePairs = getAvailablePairedSeatNumbers(busNum)
-                    .map(([a, b]) => `${String(a).padStart(2, '0')}-${String(b).padStart(2, '0')}`)
-                    .join(', ');
+                    .map(([a, b]) => `${a},${b}`)
+                    .join(' • ');
                 const rowsHtml = list.map((r, i) => `
                     <tr>
                         <td style="text-align:center;font-weight:700">${i + 1}</td>
@@ -13984,9 +13985,10 @@
                     </tr>
                 `).join('');
                 return `
-                    <div class="section">
-                        <h2>รถบัสคันที่ ${busNum} — รายชื่อผู้ยังไม่มีที่นั่ง (เรียงตามคู่ที่จับไว้: ${list.length} คู่ / ${list.length * 2} คน)</h2>
-                        <div class="sub">เลขที่นั่งคู่ว่างสำหรับจับฉลาก: <strong>${freePairs || '-'}</strong></div>
+                    <div class="section ${forceNewPage ? 'page-break' : ''}">
+                        <h1>รายงานรายชื่อสมาชิกที่ยังไม่มีที่นั่ง — รถบัสคันที่ ${busNum}</h1>
+                        <div class="meta">โครงการศึกษาดูงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด ประจำปี 2570 • เรียงตามคู่ที่จับไว้ (${list.length} คู่ / ${list.length * 2} คน)</div>
+                        <div class="sub">เลขที่นั่งคู่ว่างสำหรับจับฉลาก (บัส ${busNum}): <strong>${freePairs || '-'}</strong></div>
                         <table>
                             <thead>
                                 <tr>
@@ -14015,22 +14017,21 @@
 <style>
 @page { size: A4 portrait; margin: 12mm; }
 body { font-family: 'Sarabun', sans-serif; color: #0f172a; margin: 0; padding: 14px; font-size: 13px; }
-h1 { font-size: 18px; margin: 0 0 4px; text-align: center; color: #1e3a8a; }
-.meta { text-align: center; font-size: 12px; color: #475569; margin-bottom: 14px; }
-h2 { font-size: 15px; margin: 14px 0 4px; color: #1e3a8a; }
-.sub { font-size: 12px; color: #334155; margin-bottom: 6px; }
+h1 { font-size: 17px; margin: 0 0 3px; text-align: center; color: #1e3a8a; }
+.meta { text-align: center; font-size: 12px; color: #475569; margin-bottom: 10px; }
+.sub { font-size: 12px; color: #334155; margin-bottom: 8px; }
 table { width: 100%; border-collapse: collapse; margin-bottom: 14px; }
+tr { break-inside: avoid; page-break-inside: avoid; }
 th, td { border: 1px solid #94a3b8; padding: 6px 7px; }
 th { background: #eff6ff; color: #1e3a8a; font-weight: 700; text-align: center; }
+.page-break { page-break-before: always; break-before: page; }
 .toolbar { text-align: right; margin-bottom: 10px; }
 .toolbar button { padding: 7px 14px; background: #1e3a8a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; }
 @media print { .toolbar { display: none; } body { padding: 0; } }
 </style></head><body>
 <div class="toolbar"><button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button></div>
-<h1>รายงานรายชื่อสมาชิกที่ยังไม่มีที่นั่ง (เรียงตามคู่ที่จับไว้ — รอจับฉลาก)</h1>
-<div class="meta">โครงการศึกษาดูงานสหกรณ์ออมทรัพย์สาธารณสุขสตูล จำกัด ประจำปี 2570 • คงเหลือ ${allPairs.length} คู่ (${allPairs.length * 2} คน)</div>
-${buildBusTable(1)}
-${buildBusTable(2)}
+${buildBusTable(1, false)}
+${buildBusTable(2, hasBus1)}
 </body></html>`);
             win.document.close();
         };
