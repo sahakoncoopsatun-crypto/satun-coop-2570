@@ -1427,7 +1427,7 @@
                     </div>
 
                     <!-- Member / Admin Booking Control Panel -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <div id="bus-booking-control-panel" class="grid grid-cols-1 lg:grid-cols-12 gap-4">
                         <!-- Left: Member Identity & Self-Booking -->
                         <div class="lg:col-span-7 p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1536,6 +1536,14 @@
                                     <button type="button" onclick="applySheetBusSeatsPreset()" class="w-full px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                                         <i class="fa-solid fa-table-list"></i> อัปเดตที่นั่งตามชีต บัส 1 &amp; บัส 2 (40 ที่นั่ง)
                                     </button>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button type="button" onclick="copyGeneratedLink('bus')" class="px-3 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                            <i class="fa-solid fa-link"></i> คัดลอกลิงก์ดูผังรถ
+                                        </button>
+                                        <button type="button" onclick="copyLineTemplate('bus')" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                            <i class="fa-brands fa-line"></i> ข้อความไลน์ผังรถ
+                                        </button>
+                                    </div>
                                     <button type="button" onclick="autoAssignPairedBusSeats()" class="w-full px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                                         <i class="fa-solid fa-wand-magic-sparkles"></i> จัดที่นั่งคู่ที่จับคู่แล้วอัตโนมัติ
                                     </button>
@@ -2025,6 +2033,25 @@
                                         </button>
                                     </div>
                                     <input type="text" id="gen-link-board" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 font-mono text-[11px] text-slate-700">
+                                </div>
+
+                                <!-- Link 4: Bus Seat Map View Link -->
+                                <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-200 space-y-1.5">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="text-xs font-prompt font-bold text-teal-900 flex items-center gap-1.5">
+                                            <i class="fa-solid fa-bus text-teal-600"></i>
+                                            4. ลิงก์ดูผังที่นั่งรถบัส (คันที่ 1 และ คันที่ 2 • แบบดูอย่างเดียว)
+                                        </span>
+                                        <div class="flex items-center gap-1">
+                                            <button type="button" onclick="copyGeneratedLink('bus')" class="px-2.5 py-1 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-[11px] font-prompt font-medium transition">
+                                                <i class="fa-regular fa-copy mr-1"></i> คัดลอกลิงก์
+                                            </button>
+                                            <button type="button" onclick="copyLineTemplate('bus')" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-prompt font-medium transition">
+                                                <i class="fa-brands fa-line mr-1"></i> ข้อความไลน์
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="gen-link-bus" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-teal-200 font-mono text-[11px] text-slate-700">
                                 </div>
                             </div>
 
@@ -7245,15 +7272,19 @@
                 content.classList.add('hidden');
             }
 
-            // Show bus booking tab only to authenticated staff/admin (unless in standalone confirm/status URL mode)
+            // Show bus booking tab to authenticated staff/admin OR in standalone bus view link mode (?mode=bus)
             const btnBus = document.getElementById('tab-btn-bus');
             if (btnBus) {
-                const canShowBusTab = isAdminAuthenticated && activeUrlMode !== 'confirm' && activeUrlMode !== 'status';
+                const canShowBusTab = (isAdminAuthenticated && activeUrlMode !== 'confirm' && activeUrlMode !== 'status') || activeUrlMode === 'bus';
                 btnBus.classList.toggle('hidden', !canShowBusTab);
             }
             const tabBusSection = document.getElementById('tab-bus');
-            if (!isAdminAuthenticated && tabBusSection && !tabBusSection.classList.contains('hidden')) {
+            if (!isAdminAuthenticated && activeUrlMode !== 'bus' && tabBusSection && !tabBusSection.classList.contains('hidden')) {
                 switchTab('form');
+            }
+            const busControlPanel = document.getElementById('bus-booking-control-panel');
+            if (busControlPanel) {
+                busControlPanel.classList.toggle('hidden', activeUrlMode === 'bus' && !isAdminAuthenticated);
             }
 
             renderMemberTable();
@@ -10892,7 +10923,9 @@
 
             if (confirmInput) confirmInput.value = buildShareUrl('confirm');
             if (statusInput) statusInput.value = buildShareUrl('status');
+            const busInput = document.getElementById('gen-link-bus');
             if (boardInput) boardInput.value = buildShareUrl('board');
+            if (busInput) busInput.value = buildShareUrl('bus');
             if (personalInput) {
                 personalInput.value = selectedMid ? buildShareUrl('confirm', selectedMid) : '';
             }
@@ -10928,6 +10961,7 @@
                 confirm: { id: 'gen-link-confirm', label: 'คัดลอกลิงก์ยืนยันสิทธิเรียบร้อยแล้ว' },
                 status: { id: 'gen-link-status', label: 'คัดลอกลิงก์ตรวจสอบสถานะเรียบร้อยแล้ว' },
                 board: { id: 'gen-link-board', label: 'คัดลอกลิงก์ประกาศรายชื่อเรียบร้อยแล้ว' },
+                bus: { id: 'gen-link-bus', label: 'คัดลอกลิงก์ดูผังที่นั่งรถบัสเรียบร้อยแล้ว' },
                 personal: { id: 'gen-link-personal', label: 'คัดลอกลิงก์ยืนยันสิทธิเฉพาะบุคคลเรียบร้อยแล้ว' }
             };
             const target = map[kind];
@@ -10954,6 +10988,9 @@
             } else if (kind === 'status') {
                 const url = document.getElementById('gen-link-status')?.value || '';
                 msg = `🔍 ระบบตรวจสอบสถานะการยืนยันสิทธิ โครงการศึกษาดูงาน 2570\nสมาชิกสามารถตรวจสอบลำดับคิว สถานะการยืนยัน และพิมพ์เอกสาร A4 ได้ที่:\n👉 ${url}`;
+            } else if (kind === 'bus') {
+                const url = document.getElementById('gen-link-bus')?.value || buildShareUrl('bus');
+                msg = `🚌 ผังที่นั่งรถบัส โครงการศึกษาดูงานสหกรณ์ ประจำปี 2570\nสมาชิกสามารถตรวจสอบคันรถ (บัส 1 / บัส 2) เลขที่นั่ง ชั้นบน/ชั้นล่าง และรายชื่อผู้นั่งได้ที่:\n👉 ${url}`;
             } else if (kind === 'personal') {
                 const mid = document.getElementById('gen-personal-member-select')?.value || '';
                 const url = document.getElementById('gen-link-personal')?.value || '';
@@ -11123,11 +11160,19 @@
                 if (btnAdmin) btnAdmin.classList.add('hidden');
                 switchTab('list');
             } else if (mode === 'bus') {
-                if (isAdminAuthenticated) {
-                    switchTab('bus');
-                } else {
-                    switchTab('admin');
+                // Standalone Public Bus Seat Map View Mode (read-only for members, full control for admin)
+                if (!isAdminAuthenticated) {
+                    if (btnForm) btnForm.classList.add('hidden');
+                    if (btnStatus) btnStatus.classList.add('hidden');
+                    if (btnList) btnList.classList.add('hidden');
+                    if (btnAdmin) btnAdmin.classList.add('hidden');
                 }
+                if (btnBus) btnBus.classList.remove('hidden');
+                const busControlPanel = document.getElementById('bus-booking-control-panel');
+                if (busControlPanel) {
+                    busControlPanel.classList.toggle('hidden', !isAdminAuthenticated);
+                }
+                switchTab('bus');
             } else if (mode === 'admin') {
                 switchTab('admin');
             }
@@ -13123,15 +13168,11 @@
 
             const seatNumStr = String(seatNum).padStart(2, '0');
             if (occupant) {
-                const gender = getMemberGender(occupant);
                 const displayName = String(occupant.fullName || '').replace(/^(นางสาว|นาย|นาง|น\.ส\.)\s*/i, '').trim() || occupant.fullName || '-';
-                const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | เลขสมาชิก ${occupant.memberId} | ${occupant.fullName} (${gender})`;
+                const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | เลขสมาชิก ${occupant.memberId} | ${occupant.fullName}`;
                 return `
                     <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="${escapeHtml(tip)}"${makeStyleAttr(!isAdminAuthenticated ? 'cursor:default' : '')}>
-                        <div class="flex items-center justify-center gap-1 w-full">
-                            <span class="bus-seat-num">${seatNumStr}</span>
-                            ${getGenderBadgeHtml(gender, true)}
-                        </div>
+                        <span class="bus-seat-num">${seatNumStr}</span>
                         <div class="bus-seat-meta font-mono font-bold">เลขที่ ${escapeHtml(occupant.memberId)}</div>
                         <div class="bus-seat-name">${escapeHtml(displayName)}</div>
                     </button>
@@ -13551,7 +13592,7 @@
         });
 
         window.switchTab = function(tabName) {
-            if (tabName === 'bus' && !isAdminAuthenticated) {
+            if (tabName === 'bus' && !isAdminAuthenticated && activeUrlMode !== 'bus') {
                 showToast("ระบบจองที่นั่งรถบัสสงวนสิทธิ์เฉพาะเจ้าหน้าที่สหกรณ์ฯ เท่านั้น กรุณาเข้าสู่ระบบเจ้าหน้าที่ก่อน", "warning");
                 tabName = 'admin';
             }
