@@ -5827,8 +5827,17 @@
                 banner.className = "bg-rose-50 border-b border-rose-200 text-rose-900 no-print";
                 dot.className = "w-2.5 h-2.5 rounded-full bg-rose-600";
                 statusText.textContent = statusLabel;
-                closedAlert.classList.remove('hidden');
-                document.getElementById('reg-closed-reason').textContent = closedReason;
+                const supCard = document.getElementById('member-supplement-docs-card');
+                const formWrap = document.getElementById('agreement-form-wrapper');
+                const isMemberUploadingDocs = activeUrlMode === 'supplement'
+                    || activeUrlMode === 'confirm'
+                    || (supCard && !supCard.classList.contains('hidden'))
+                    || (formWrap && !formWrap.classList.contains('hidden'));
+                if (closedAlert) {
+                    closedAlert.classList.toggle('hidden', isMemberUploadingDocs);
+                }
+                const reasonEl = document.getElementById('reg-closed-reason');
+                if (reasonEl) reasonEl.textContent = closedReason;
                 if (adminBadge) {
                     adminBadge.className = "px-3 py-1 rounded-full text-xs font-prompt font-semibold bg-rose-100 text-rose-800";
                     adminBadge.textContent = "สถานะ: ปิดรับยืนยันสิทธิ";
@@ -6449,7 +6458,7 @@
             } else {
                 formWrapper.classList.add('hidden');
                 if (supplementCard) {
-                    const closedBanner = document.getElementById('reg-window-closed-banner');
+                    const closedBanner = document.getElementById('reg-closed-alert');
                     if (isMemberMissingDocs(member)) {
                         const wasSupplementOpen = wasAlreadyVerifiedVisible && !supplementCard.classList.contains('hidden');
                         supplementCard.classList.remove('hidden');
@@ -15161,7 +15170,14 @@ function setLabelStyle(style, btn) {
             return null;
         }
 
-        function updateStorageBadge(modeText, isCloud) {
+        let cloudConfirmedOffline = false;
+
+        function updateStorageBadge(modeText, isCloud, markHardOffline = false) {
+            if (isCloud) {
+                cloudConfirmedOffline = false;
+            } else if (markHardOffline) {
+                cloudConfirmedOffline = true;
+            }
             const badge = document.getElementById('storage-mode-badge');
             if (badge) {
                 badge.innerHTML = isCloud
@@ -15191,12 +15207,13 @@ function setLabelStyle(style, btn) {
 
             const offlineBanner = document.getElementById('cloud-offline-banner');
             if (offlineBanner) {
-                const shouldShowOffline = hasAttemptedCloudInit && !isCloud && !isSimulationMode && !manualOfflineMode;
+                // Show offline warning banner ONLY when Cloud genuinely failed to connect
+                const shouldShowOffline = hasAttemptedCloudInit && cloudConfirmedOffline && !isCloud && !isSimulationMode && !manualOfflineMode;
                 offlineBanner.classList.toggle('hidden', !shouldShowOffline);
             }
         }
 
-        async function loadFallbackFromLocalSnapshot(badgeText = "ข้อมูลสำรองในเครื่อง (Cloud ไม่ตอบสนอง)") {
+        async function loadFallbackFromLocalSnapshot(badgeText = "ข้อมูลสำรองในเครื่อง (รอเชื่อม Cloud)", markHardOffline = false) {
             if (Array.isArray(membersData) && membersData.length > 0) return true;
             try {
                 const localSnaps = await listLocalAutoBackupRecords();
@@ -15210,7 +15227,7 @@ function setLabelStyle(style, btn) {
                     if (Array.isArray(latest.payload.auditLogs)) {
                         auditLogs = latest.payload.auditLogs;
                     }
-                    updateStorageBadge(badgeText, false);
+                    updateStorageBadge(badgeText, false, markHardOffline);
                     refreshAllUI();
                     return true;
                 }
@@ -15219,7 +15236,7 @@ function setLabelStyle(style, btn) {
             }
             loadFromLocalStorage();
             if (Array.isArray(membersData) && membersData.length > 0) {
-                updateStorageBadge("LocalStorage (ออฟไลน์ชั่วคราว)", false);
+                updateStorageBadge("LocalStorage (ออฟไลน์ชั่วคราว)", false, markHardOffline);
                 refreshAllUI();
                 return true;
             }
@@ -15230,19 +15247,16 @@ function setLabelStyle(style, btn) {
             if (!db || !currentUser) return;
             clearFirestoreListeners();
 
-            // Safety fallback: if Firestore is quota-exhausted or stalls > 3.5s with empty UI, display latest local backup immediately
+            // Safety fallback: if Firestore stalls > 5s with empty UI, display local backup WITHOUT flashing red offline banner
             setTimeout(() => {
                 if (!Array.isArray(membersData) || membersData.length === 0) {
-                    loadFallbackFromLocalSnapshot("ข้อมูลสำรองในเครื่อง (รอเชื่อม Cloud)");
+                    loadFallbackFromLocalSnapshot("กำลังเชื่อมต่อ Cloud...", false);
                 }
-            }, 3500);
+            }, 5000);
 
             const participantsRef = collection(db, 'artifacts', appId, 'public', 'data', 'satun_participants');
             const unsubParticipants = onSnapshot(participantsRef, async (snapshot) => {
                 if (snapshot.empty) {
-                    // IMPORTANT: Never auto-seed or overwrite Firestore on snapshot.empty!
-                    // Cached/transient empty snapshots can occur on slow networks or during auth reconnect,
-                    // which previously overwrote confirmed member records and settings with defaults.
                     if (snapshot.metadata && snapshot.metadata.fromCache) {
                         console.warn("Ignoring empty cached Firestore snapshot while waiting for server sync.");
                         return;
@@ -15251,6 +15265,8 @@ function setLabelStyle(style, btn) {
                     refreshAllUI();
                     return;
                 }
+                isCloudMode = true;
+                updateStorageBadge("Cloud Firestore (เรียลไทม์)", true);
                 membersData = snapshot.docs.map(d => ({
                     id: d.id,
                     tier: d.data().tier || 'primary',
@@ -15280,9 +15296,10 @@ function setLabelStyle(style, btn) {
                         ? "โควต้าอ่านรายวันของ Firebase Cloud เต็มชั่วคราว — กำลังโหลดข้อมูลจากจุดสำรองล่าสุดในเครื่องแทน"
                         : "ไม่สามารถโหลดข้อมูลจากฐานข้อมูล Cloud ได้ — กำลังโหลดข้อมูลสำรองในเครื่องแทน");
                 showToast(msg, isQuota ? "warning" : "error");
+                updateStorageBadge("Cloud ไม่ตอบสนอง (ออฟไลน์)", false, true);
 
                 if (!Array.isArray(membersData) || membersData.length === 0) {
-                    await loadFallbackFromLocalSnapshot("ข้อมูลสำรองในเครื่อง (Cloud โควต้าเต็มชั่วคราว)");
+                    await loadFallbackFromLocalSnapshot("ข้อมูลสำรองในเครื่อง (Cloud โควต้าเต็มชั่วคราว)", true);
                 }
             });
 
@@ -15920,7 +15937,7 @@ function setLabelStyle(style, btn) {
                 if (verifiedMemberSessionId) {
                     const activeM = membersData.find(m => m.id === verifiedMemberSessionId);
                     if (activeM && (!canMemberSubmitNow(activeM).allowed || isCancelDeadlinePassed(activeM))) {
-                        renderVerifiedMemberView(activeM);
+                        renderVerifiedMemberView(activeM, true);
                     }
                 }
             }, 30000);
@@ -15941,7 +15958,7 @@ function setLabelStyle(style, btn) {
                 console.error("Firebase init fallback to LocalStorage:", err);
                 isCloudMode = false;
                 hasAttemptedCloudInit = true;
-                updateStorageBadge("LocalStorage (ออฟไลน์)", false);
+                updateStorageBadge("LocalStorage (ออฟไลน์)", false, true);
                 loadFromLocalStorage();
                 refreshAllUI();
                 if (err?.code === 'auth/operation-not-allowed') {
