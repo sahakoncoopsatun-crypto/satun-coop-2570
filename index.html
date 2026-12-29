@@ -1607,8 +1607,6 @@
                             <span class="px-2.5 py-1 rounded-lg bg-[#fee2e2] text-[#991b1b] border border-[#f87171]">ไม่ว่าง / จองแล้ว</span>
                             <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-[#2563eb] text-white">กำลังเลือก</span>
                             <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-[#4f46e5] text-white">คู่ที่นั่ง (จับคู่)</span>
-                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 border border-sky-200">♂ ชาย</span>
-                            <span class="bus-admin-only-legend hidden px-2.5 py-1 rounded-lg bg-pink-100 text-pink-800 border border-pink-200">♀ หญิง</span>
                         </div>
                     </div>
 
@@ -11715,74 +11713,74 @@
         // Preset seat assignments from official Bus 1 & Bus 2 sheets (only members with explicit seat numbers)
         const SHEET_BUS_SEATS_PRESET = [
             // รถบัสคันที่ 1 (16 ที่นั่ง: 01-12 และ 37-40)
-            { busNumber: 1, busSeat: 1,  memberId: '457'  }, // นายวรายุส วรรณวิไล
-            { busNumber: 1, busSeat: 2,  memberId: '820'  }, // นายเสรี พงศ์นฤเดช
-            { busNumber: 1, busSeat: 3,  memberId: '760'  }, // นางลักษณา เยรานี
-            { busNumber: 1, busSeat: 4,  memberId: '1075' }, // นางอัญชลี ชาชะ
-            { busNumber: 1, busSeat: 5,  memberId: '826'  }, // นางจงจิตต์ จันทร์อินทร์
-            { busNumber: 1, busSeat: 6,  memberId: '986'  }, // นางสุรัชดา อุมายี
-            { busNumber: 1, busSeat: 7,  memberId: '839'  }, // น.ส.ศศิธร หวันบิหลาย
-            { busNumber: 1, busSeat: 8,  memberId: '2503' }, // นางกานต์ธนี ปัญญายาว
-            { busNumber: 1, busSeat: 9,  memberId: '997'  }, // นางสุขมาลย์ พัฒนศิริ
-            { busNumber: 1, busSeat: 10, memberId: '2454' }, // นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน
-            { busNumber: 1, busSeat: 11, memberId: '2697' }, // น.ส.ณัฐสิมา ประทีปอนันต์
-            { busNumber: 1, busSeat: 12, memberId: '1486' }, // น.ส.ศิริมา ยุทธการกำธร
-            { busNumber: 1, busSeat: 37, memberId: '2618' }, // นายภาณุวัฒน์ ยี่สาคร (ล่าง)
-            { busNumber: 1, busSeat: 38, memberId: '3373' }, // นายดำรงค์ เหล่ทองคำ (ล่าง)
-            { busNumber: 1, busSeat: 39, memberId: '2339' }, // นายสุรศักดิ์ ยีมัสซา (ล่าง)
-            { busNumber: 1, busSeat: 40, memberId: '1263' }, // นางสุมาลี อรุณสวัสดิ์ (ล่าง)
+            { busNumber: 1, busSeat: 1,  memberId: '00457', fullName: 'นายวรายุส วรรณวิไล' },
+            { busNumber: 1, busSeat: 2,  memberId: '00820', fullName: 'นายเสรี พงศ์นฤเดช' },
+            { busNumber: 1, busSeat: 3,  memberId: '00760', fullName: 'นางลักษณา เยรานี' },
+            { busNumber: 1, busSeat: 4,  memberId: '01075', fullName: 'นางอัญชลี ชาชะ' },
+            { busNumber: 1, busSeat: 5,  memberId: '00826', fullName: 'นางจงจิตต์ จันทร์อินทร์' },
+            { busNumber: 1, busSeat: 6,  memberId: '00986', fullName: 'นางสุรัชดา อุมายี' },
+            { busNumber: 1, busSeat: 7,  memberId: '00839', fullName: 'น.ส.ศศิธร หวันบิหลาย' },
+            { busNumber: 1, busSeat: 8,  memberId: '02503', fullName: 'นางกานต์ธนี ปัญญายาว' },
+            { busNumber: 1, busSeat: 9,  memberId: '00997', fullName: 'นางสุขมาลย์ พัฒนศิริ' },
+            { busNumber: 1, busSeat: 10, memberId: '02454', fullName: 'นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน' },
+            { busNumber: 1, busSeat: 11, memberId: '02697', fullName: 'น.ส.ณัฐสิมา ประทีปอนันต์' },
+            { busNumber: 1, busSeat: 12, memberId: '01486', fullName: 'น.ส.ศิริมา ยุทธการกำธร' },
+            { busNumber: 1, busSeat: 37, memberId: '02618', fullName: 'นายภาณุวัฒน์ ยี่สาคร' },
+            { busNumber: 1, busSeat: 38, memberId: '03373', fullName: 'นายดำรงค์ เหล่ทองคำ' },
+            { busNumber: 1, busSeat: 39, memberId: '02339', fullName: 'นายสุรศักดิ์ ยีมัสซา' },
+            { busNumber: 1, busSeat: 40, memberId: '01263', fullName: 'นางสุมาลี อรุณสวัสดิ์' },
             // รถบัสคันที่ 2 (22 ที่นั่ง: 01-16 และ 37-42)
-            { busNumber: 2, busSeat: 1,  memberId: '612'  }, // นายประพันธ์ ด้วยกาแด
-            { busNumber: 2, busSeat: 2,  memberId: '836'  }, // นางอมรรัตน์ ด้วยกาแด
-            { busNumber: 2, busSeat: 3,  memberId: '934'  }, // นางทัณฑิมา เตียววิริยะกุล
-            { busNumber: 2, busSeat: 4,  memberId: '55'   }, // นางสุนิสา จิตต์วโรดม
-            { busNumber: 2, busSeat: 5,  memberId: '61'   }, // นางวาสนา ขจรเจริญกุล
-            { busNumber: 2, busSeat: 6,  memberId: '72'   }, // น.ส.ดารณี ดุลยาภรณ์
-            { busNumber: 2, busSeat: 7,  memberId: '191'  }, // นางกันยาพร ไชยศักดิ์
-            { busNumber: 2, busSeat: 8,  memberId: '192'  }, // นางจินตนา เรืองหิรัญ
-            { busNumber: 2, busSeat: 9,  memberId: '22'   }, // นางเสาวภา กาญจนวงศ์
-            { busNumber: 2, busSeat: 10, memberId: '1445' }, // นางเกศินี ดาหลาย
-            { busNumber: 2, busSeat: 11, memberId: '597'  }, // นางฮาวา สวาหลัง
-            { busNumber: 2, busSeat: 12, memberId: '2373' }, // น.ส.ภัทรวดี กาสา
-            { busNumber: 2, busSeat: 13, memberId: '588'  }, // นางนันทนา ศรีคำแท้
-            { busNumber: 2, busSeat: 14, memberId: '917'  }, // น.ส.นิศารัตน์ สำเร
-            { busNumber: 2, busSeat: 15, memberId: '2333' }, // นางสาวอัญชนิษา ไชยแก้ว
-            { busNumber: 2, busSeat: 16, memberId: '913'  }, // นางจิณัฐตา คงชะรัตน์
-            { busNumber: 2, busSeat: 37, memberId: '2795' }, // นางสาววิชุดา ชูระบำ (ล่าง)
-            { busNumber: 2, busSeat: 38, memberId: '2002' }, // นางสุจันทร์ดี วั่นซ้วน (ล่าง)
-            { busNumber: 2, busSeat: 39, memberId: '1362' }, // นางลภัชรฎา บัวผุด (ล่าง)
-            { busNumber: 2, busSeat: 40, memberId: '1036' }, // นางเกษร ถนอมศรีมงคล (ล่าง)
-            { busNumber: 2, busSeat: 41, memberId: '109'  }, // น.ส.ปิ่นทอง มามวลทรัพย์ (ล่าง)
-            { busNumber: 2, busSeat: 42, memberId: '125'  }  // นางศิริวรรณ ปิ่นละมัย (ล่าง)
+            { busNumber: 2, busSeat: 1,  memberId: '00612', fullName: 'นายประพันธ์ ด้วยกาแด' },
+            { busNumber: 2, busSeat: 2,  memberId: '00836', fullName: 'นางอมรรัตน์ ด้วยกาแด' },
+            { busNumber: 2, busSeat: 3,  memberId: '00934', fullName: 'นางทัณฑิมา เตียววิริยะกุล' },
+            { busNumber: 2, busSeat: 4,  memberId: '00055', fullName: 'นางสุนิสา จิตต์วโรดม' },
+            { busNumber: 2, busSeat: 5,  memberId: '00061', fullName: 'นางวาสนา ขจรเจริญกุล' },
+            { busNumber: 2, busSeat: 6,  memberId: '00072', fullName: 'น.ส.ดารณี ดุลยาภรณ์' },
+            { busNumber: 2, busSeat: 7,  memberId: '00191', fullName: 'นางกันยาพร ไชยศักดิ์' },
+            { busNumber: 2, busSeat: 8,  memberId: '00192', fullName: 'นางจินตนา เรืองหิรัญ' },
+            { busNumber: 2, busSeat: 9,  memberId: '00022', fullName: 'นางเสาวภา กาญจนวงศ์' },
+            { busNumber: 2, busSeat: 10, memberId: '01445', fullName: 'นางเกศินี ดาหลาย' },
+            { busNumber: 2, busSeat: 11, memberId: '00597', fullName: 'นางฮาวา สวาหลัง' },
+            { busNumber: 2, busSeat: 12, memberId: '02373', fullName: 'น.ส.ภัทรวดี กาสา' },
+            { busNumber: 2, busSeat: 13, memberId: '00588', fullName: 'นางนันทนา ศรีคำแท้' },
+            { busNumber: 2, busSeat: 14, memberId: '00917', fullName: 'น.ส.นิศารัตน์ สำเร' },
+            { busNumber: 2, busSeat: 15, memberId: '02333', fullName: 'นางสาวอัญชนิษา ไชยแก้ว' },
+            { busNumber: 2, busSeat: 16, memberId: '00913', fullName: 'นางจิณัฐตา คงชะรัตน์' },
+            { busNumber: 2, busSeat: 37, memberId: '02795', fullName: 'นางสาววิชุดา ชูระบำ' },
+            { busNumber: 2, busSeat: 38, memberId: '02002', fullName: 'นางสุจันทร์ดี วั่นซ้วน' },
+            { busNumber: 2, busSeat: 39, memberId: '01362', fullName: 'นางลภัชรฎา บัวผุด' },
+            { busNumber: 2, busSeat: 40, memberId: '01036', fullName: 'นางเกษร ถนอมศรีมงคล' },
+            { busNumber: 2, busSeat: 41, memberId: '00109', fullName: 'น.ส.ปิ่นทอง มามวลทรัพย์' },
+            { busNumber: 2, busSeat: 42, memberId: '00125', fullName: 'นางศิริวรรณ ปิ่นละมัย' }
         ];
 
         // Pre-paired unseated members in exact order from Bus 1 & Bus 2 sheets (for draw & quick seat entry)
         const SHEET_BUS_UNSEATED_PAIRS = [
             // รถบัสคันที่ 1 (13 คู่ = 26 คน | ที่นั่งว่างสำหรับจับฉลาก: 13-14, 15-16, ..., 35-36, 41-42)
-            { pairIndex: 1,  busNumber: 1, m1: '1236', m2: '689'  }, // นายนิติ ศรีอินทร์เกื้อ + นายรุ่งศักดิ์ จอสกุล
-            { pairIndex: 2,  busNumber: 1, m1: '1720', m2: '855'  }, // นายยุทธนา ยีเส็น + นายกอเฉ็ม บุญดาหา
-            { pairIndex: 3,  busNumber: 1, m1: '2738', m2: '1381' }, // นายสุทธินันท์ มานะกล้า + นางจุรีพร มานะกล้า
-            { pairIndex: 4,  busNumber: 1, m1: '1123', m2: '2684' }, // นางสุภาพรรณ ปาละสัน + น.ส.นรีรัตน์ หมันเส็น
-            { pairIndex: 5,  busNumber: 1, m1: '1497', m2: '2644' }, // นางสาววัชรี รุ่งรักษา + น.ส.จันทร์ศรี ควนข้อง
-            { pairIndex: 6,  busNumber: 1, m1: '1965', m2: '2540' }, // นายนัตพล หีมปอง + น.ส.กมลทิพย์ เกียรติจรูญเลิศ
-            { pairIndex: 7,  busNumber: 1, m1: '1976', m2: '2251' }, // นางฮาซียะห์ ดวงตา + น.ส.กัตติกา ไพเราะ
-            { pairIndex: 8,  busNumber: 1, m1: '1981', m2: '2617' }, // นายเลิศวิทย์ รัตนะ + นายนิธิศ สุธากุล
-            { pairIndex: 9,  busNumber: 1, m1: '2003', m2: '2681' }, // นายดนัย นราจร + นายสุวิทย์ เส็นสามารถ
-            { pairIndex: 10, busNumber: 1, m1: '2046', m2: '2191' }, // นางจัลวาตีย์ มามะ + นางจุวัยนีย์ กองบก
-            { pairIndex: 11, busNumber: 1, m1: '2052', m2: '2624' }, // น.ส.มัติกา บูเก็ม + นายรณชัย ทันยุภัก
-            { pairIndex: 12, busNumber: 1, m1: '2192', m2: '1371' }, // นายพันธการต์ สะอีด + นายจรูญ น้อยฤทธิ์
-            { pairIndex: 13, busNumber: 1, m1: '2295', m2: '2609' }, // น.ส.อารอฟ๊ะห์ ชาญน้ำ + น.ส.ฮาหยาด มรรคาเขต
+            { pairIndex: 1,  busNumber: 1, m1: '01236', name1: 'นายนิติ ศรีอินทร์เกื้อ',       m2: '00689', name2: 'นายรุ่งศักดิ์ จอสกุล' },
+            { pairIndex: 2,  busNumber: 1, m1: '01720', name1: 'นายยุทธนา ยีเส็น',            m2: '00855', name2: 'นายกอเฉ็ม บุญดาหา' },
+            { pairIndex: 3,  busNumber: 1, m1: '02738', name1: 'นายสุทธินันท์ มานะกล้า',       m2: '01381', name2: 'นางจุรีพร มานะกล้า' },
+            { pairIndex: 4,  busNumber: 1, m1: '01123', name1: 'นางสุภาพรรณ ปาละสัน',         m2: '02684', name2: 'น.ส.นรีรัตน์ หมันเส็น' },
+            { pairIndex: 5,  busNumber: 1, m1: '01497', name1: 'นางสาววัชรี รุ่งรักษา',        m2: '02644', name2: 'น.ส.จันทร์ศรี ควนข้อง' },
+            { pairIndex: 6,  busNumber: 1, m1: '01965', name1: 'นายนัตพล หีมปอง',             m2: '02540', name2: 'น.ส.กมลทิพย์ เกียรติจรูญเลิศ' },
+            { pairIndex: 7,  busNumber: 1, m1: '01976', name1: 'นางฮาซียะห์ ดวงตา',           m2: '02251', name2: 'น.ส.กัตติกา ไพเราะ' },
+            { pairIndex: 8,  busNumber: 1, m1: '01981', name1: 'นายเลิศวิทย์ รัตนะ',           m2: '02617', name2: 'นายนิธิศ สุธากุล' },
+            { pairIndex: 9,  busNumber: 1, m1: '02003', name1: 'นายดนัย นราจร',               m2: '02681', name2: 'นายสุวิทย์ เส็นสามารถ' },
+            { pairIndex: 10, busNumber: 1, m1: '02046', name1: 'นางจัลวาตีย์ มามะ',           m2: '02191', name2: 'นางจุวัยนีย์ กองบก' },
+            { pairIndex: 11, busNumber: 1, m1: '02052', name1: 'น.ส.มัติกา บูเก็ม',            m2: '02624', name2: 'นายรณชัย ทันยุภัก' },
+            { pairIndex: 12, busNumber: 1, m1: '02192', name1: 'นายพันธการต์ สะอีด',          m2: '01371', name2: 'นายจรูญ น้อยฤทธิ์' },
+            { pairIndex: 13, busNumber: 1, m1: '02295', name1: 'น.ส.อารอฟ๊ะห์ ชาญน้ำ',        m2: '02609', name2: 'น.ส.ฮาหยาด มรรคาเขต' },
             // รถบัสคันที่ 2 (10 คู่ = 20 คน | ที่นั่งว่างสำหรับจับฉลาก: 17-18, 19-20, ..., 35-36)
-            { pairIndex: 1,  busNumber: 2, m1: '930',  m2: '2639' }, // น.ส.สุนิสา เรืองสุข + น.ส.อนุสริน หวังกุหลำ
-            { pairIndex: 2,  busNumber: 2, m1: '2030', m2: '2031' }, // นางสาวนุสรีญา แดหวามาลัย + นางสาวชวนพิศ โสสนุ้ย
-            { pairIndex: 3,  busNumber: 2, m1: '1484', m2: '1962' }, // นางอนุรดี พลไทย + นางฮามีด๊ะ เจ๊ะเฮ็ง
-            { pairIndex: 4,  busNumber: 2, m1: '2594', m2: '2751' }, // น.ส.อัสมา ร่มโพธิ์ทอง + น.ส.อัซมี่ ร่มโพธิ์ทอง
-            { pairIndex: 5,  busNumber: 2, m1: '1022', m2: '1638' }, // นางอุบล เถื่อนทิม + น.ส.เปมิกรณ์ แก้วสงค์
-            { pairIndex: 6,  busNumber: 2, m1: '1899', m2: '1739' }, // นางสุไวยา สุวรรณกิจ + นายสมภพ สุวรรณกิจ
-            { pairIndex: 7,  busNumber: 2, m1: '1420', m2: '1105' }, // นางสดุดี ชื่นจิต + น.ส.ธัญธร บุญมิ่ง
-            { pairIndex: 8,  busNumber: 2, m1: '1053', m2: '1078' }, // นางสาวเนตรรวีร์ บุญรัตนไมตรี + นางรัชนี เตาวะโต
-            { pairIndex: 9,  busNumber: 2, m1: '1225', m2: '534'  }, // นางมณีพร เกปัน + นางยุพา ปังแลมาเส็น
-            { pairIndex: 10, busNumber: 2, m1: '983',  m2: '1370' }  // น.ส.อุศมาภรณ์ เพชรหนูเสด + นางสุพร หวันเก
+            { pairIndex: 1,  busNumber: 2, m1: '00930', name1: 'น.ส.สุนิสา เรืองสุข',          m2: '02639', name2: 'น.ส.อนุสริน หวังกุหลำ' },
+            { pairIndex: 2,  busNumber: 2, m1: '02030', name1: 'นางสาวนุสรีญา แดหวามาลัย',    m2: '02031', name2: 'นางสาวชวนพิศ โสสนุ้ย' },
+            { pairIndex: 3,  busNumber: 2, m1: '01484', name1: 'นางอนุรดี พลไทย',             m2: '01962', name2: 'นางฮามีด๊ะ เจ๊ะเฮ็ง' },
+            { pairIndex: 4,  busNumber: 2, m1: '02594', name1: 'น.ส.อัสมา ร่มโพธิ์ทอง',        m2: '02751', name2: 'น.ส.อัซมี่ ร่มโพธิ์ทอง' },
+            { pairIndex: 5,  busNumber: 2, m1: '01022', name1: 'นางอุบล เถื่อนทิม',            m2: '01638', name2: 'น.ส.เปมิกรณ์ แก้วสงค์' },
+            { pairIndex: 6,  busNumber: 2, m1: '01899', name1: 'นางสุไวยา สุวรรณกิจ',         m2: '01739', name2: 'นายสมภพ สุวรรณกิจ' },
+            { pairIndex: 7,  busNumber: 2, m1: '01420', name1: 'นางสดุดี ชื่นจิต',            m2: '01105', name2: 'น.ส.ธัญธร บุญมิ่ง' },
+            { pairIndex: 8,  busNumber: 2, m1: '01053', name1: 'นางสาวเนตรรวีร์ บุญรัตนไมตรี', m2: '01078', name2: 'นางรัชนี เตาวะโต' },
+            { pairIndex: 9,  busNumber: 2, m1: '01225', name1: 'นางมณีพร เกปัน',              m2: '00534', name2: 'นางยุพา ปังแลมาเส็น' },
+            { pairIndex: 10, busNumber: 2, m1: '00983', name1: 'น.ส.อุศมาภรณ์ เพชรหนูเสด',    m2: '01370', name2: 'นางสุพร หวันเก' }
         ];
 
         function ensureSheetBusSeatsLoadedIfEmpty() {
@@ -11804,10 +11802,28 @@
         function getBusSeatBookingsMap(busNum) {
             ensureSheetBusSeatsLoadedIfEmpty();
             const map = new Map();
-            for (const m of membersData) {
-                if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS) {
-                    if (m.status !== 'declined' && m.status !== 'expired') {
-                        map.set(Number(m.busSeat), m);
+            if (Array.isArray(membersData) && membersData.length > 0) {
+                for (const m of membersData) {
+                    if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS) {
+                        if (m.status !== 'declined' && m.status !== 'expired') {
+                            map.set(Number(m.busSeat), m);
+                        }
+                    }
+                }
+            }
+            // Fallback: if membersData hasn't loaded yet (e.g. Cloud quota exceeded / offline public bus view),
+            // still display the official Bus 1 & Bus 2 booked seats from SHEET_BUS_SEATS_PRESET immediately!
+            if (map.size === 0 && (!Array.isArray(membersData) || membersData.length === 0)) {
+                for (const item of SHEET_BUS_SEATS_PRESET) {
+                    if (Number(item.busNumber) === Number(busNum)) {
+                        map.set(Number(item.busSeat), {
+                            id: `preset_${item.memberId}`,
+                            memberId: item.memberId,
+                            fullName: item.fullName,
+                            busNumber: item.busNumber,
+                            busSeat: item.busSeat,
+                            status: 'confirmed'
+                        });
                     }
                 }
             }
@@ -11995,7 +12011,7 @@
                 const textEl = document.getElementById('bus-seat-inspect-text');
                 if (banner && textEl) {
                     const rolePrefix = !isAdminAuthenticated ? (isOwn ? '<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-prompt font-semibold mr-1">ที่นั่งของท่าน</span>' : '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 font-prompt font-semibold mr-1">คู่นั่งของท่าน</span>') : '';
-                    textEl.innerHTML = `${rolePrefix}<strong>รถบัสคันที่ ${activeBusNumber} • ที่นั่ง ${String(n).padStart(2, '0')}</strong> (${n <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(n)}) — เลขสมาชิก <span class="font-mono font-bold">${escapeHtml(occupant.memberId)}</span> • <strong>${escapeHtml(occupant.fullName)}</strong> ${getGenderBadgeHtml(g)}${pairStr}`;
+                    textEl.innerHTML = `${rolePrefix}<strong>รถบัสคันที่ ${activeBusNumber} • ที่นั่ง ${String(n).padStart(2, '0')}</strong> (${n <= BUS_UPPER_SEAT_COUNT ? 'ชั้นบน' : 'ชั้นล่าง'} • ${getSeatPositionLabel(n)}) — เลขสมาชิก <span class="font-mono font-bold">${escapeHtml(occupant.memberId)}</span> • <strong>${escapeHtml(occupant.fullName)}</strong>${pairStr}`;
                     banner.classList.remove('hidden');
                 }
                 return;
@@ -13056,8 +13072,6 @@
                         <span class="lg-item"><i class="lg-box lg-win"></i> ว่าง (ริมหน้าต่าง)</span>
                         <span class="lg-item"><i class="lg-box lg-free"></i> ว่าง (ริมทางเดิน)</span>
                         <span class="lg-item"><i class="lg-box lg-booked"></i> จองแล้ว</span>
-                        <span class="lg-item"><span class="p-g p-gm">♂</span> ชาย</span>
-                        <span class="lg-item"><span class="p-g p-gf">♀</span> หญิง</span>
                     </div>
                 `;
 
@@ -13073,7 +13087,6 @@
                             <div class="kpi"><span>จองแล้ว</span><strong>${list.length} / ${BUS_SEATS_PER_BUS}</strong></div>
                             <div class="kpi"><span>ที่นั่งว่าง</span><strong>${BUS_SEATS_PER_BUS - list.length}</strong></div>
                             <div class="kpi"><span>ชั้นบน / ชั้นล่าง</span><strong>${upperCount} / ${lowerCount}</strong></div>
-                            <div class="kpi"><span>ชาย / หญิง</span><strong>${maleCount} / ${femaleCount}</strong></div>
                         </div>
                         ${decksHtml}
                     </div>
@@ -13536,7 +13549,6 @@
                                 <span class="text-indigo-700 font-prompt font-semibold"><i class="fa-solid fa-user-group mr-1"></i>คู่ที่นั่ง:</span>
                                 <span class="font-mono font-bold text-slate-800">${escapeHtml(p.memberId)}</span>
                                 <span class="font-semibold text-slate-900">${escapeHtml(p.fullName)}</span>
-                                ${getGenderBadgeHtml(pGender)}
                                 ${partnerSeatBadge}
                             </div>
                             <span class="px-2 py-0.5 rounded-full text-[11px] font-prompt font-semibold ${willAutoPair ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100 text-slate-600'}">
@@ -13552,7 +13564,6 @@
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="px-2 py-0.5 rounded-md bg-slate-100 font-mono font-bold text-slate-800">${escapeHtml(activeBooker.memberId)}</span>
                                 <span class="font-bold text-slate-900">${escapeHtml(activeBooker.fullName)}</span>
-                                ${getGenderBadgeHtml(gender)}
                             </div>
                             <div>${currentSeatHtml}</div>
                         </div>
@@ -13719,8 +13730,8 @@
             }
 
             tbody.innerHTML = visibleRows.map(r => {
-                const name1 = r.m1 ? `${escapeHtml(r.m1.fullName)}` : `ไม่พบข้อมูล (${escapeHtml(r.m1Id)})`;
-                const name2 = r.m2 ? `${escapeHtml(r.m2.fullName)}` : `ไม่พบข้อมูล (${escapeHtml(r.m2Id)})`;
+                const name1 = r.m1 ? `${escapeHtml(r.m1.fullName)}` : escapeHtml(SHEET_BUS_UNSEATED_PAIRS.find(x => normalizeMemberId(x.m1) === normalizeMemberId(r.m1Id))?.name1 || r.m1Id);
+                const name2 = r.m2 ? `${escapeHtml(r.m2.fullName)}` : escapeHtml(SHEET_BUS_UNSEATED_PAIRS.find(x => normalizeMemberId(x.m2) === normalizeMemberId(r.m2Id))?.name2 || r.m2Id);
                 const mid1 = r.m1 ? escapeHtml(r.m1.memberId) : escapeHtml(r.m1Id);
                 const mid2 = r.m2 ? escapeHtml(r.m2.memberId) : escapeHtml(r.m2Id);
                 const rowBg = r.isFullySeated ? 'bg-emerald-50/40' : 'hover:bg-slate-50';
@@ -13965,9 +13976,9 @@
                     <tr>
                         <td style="text-align:center;font-weight:700">${i + 1}</td>
                         <td style="text-align:center;font-family:monospace">${escapeHtml(r.m1 ? r.m1.memberId : r.m1Id)}</td>
-                        <td>${escapeHtml(r.m1 ? r.m1.fullName : r.m1Id)}</td>
+                        <td>${escapeHtml(r.m1 ? r.m1.fullName : (SHEET_BUS_UNSEATED_PAIRS.find(x => normalizeMemberId(x.m1) === normalizeMemberId(r.m1Id))?.name1 || r.m1Id))}</td>
                         <td style="text-align:center;font-family:monospace">${escapeHtml(r.m2 ? r.m2.memberId : r.m2Id)}</td>
-                        <td>${escapeHtml(r.m2 ? r.m2.fullName : r.m2Id)}</td>
+                        <td>${escapeHtml(r.m2 ? r.m2.fullName : (SHEET_BUS_UNSEATED_PAIRS.find(x => normalizeMemberId(x.m2) === normalizeMemberId(r.m2Id))?.name2 || r.m2Id))}</td>
                         <td style="text-align:center;font-weight:700">${r.s1 ? String(r.s1).padStart(2, '0') : '______'} / ${r.s2 ? String(r.s2).padStart(2, '0') : '______'}</td>
                         <td></td>
                     </tr>
