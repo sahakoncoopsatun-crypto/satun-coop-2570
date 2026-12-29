@@ -1519,6 +1519,9 @@
                                     </label>
                                 </div>
                                 <div class="space-y-2 pt-1">
+                                    <button type="button" onclick="applySheetBusSeatsPreset()" class="w-full px-3 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-table-list"></i> อัปเดตที่นั่งตามชีต บัส 1 &amp; บัส 2 (40 ที่นั่ง)
+                                    </button>
                                     <button type="button" onclick="autoAssignPairedBusSeats()" class="w-full px-3 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
                                         <i class="fa-solid fa-wand-magic-sparkles"></i> จัดที่นั่งคู่ที่จับคู่แล้วอัตโนมัติ
                                     </button>
@@ -12065,6 +12068,124 @@
                         showToast('เกิดข้อผิดพลาดในการยกเลิกที่นั่ง', 'error');
                     }
                 }
+            );
+        };
+
+        // Preset seat assignments from official Bus 1 & Bus 2 sheets (only members with explicit seat numbers)
+        const SHEET_BUS_SEATS_PRESET = [
+            // รถบัสคันที่ 1 (18 ที่นั่ง: 01-13 และ 37-41)
+            { busNumber: 1, busSeat: 1,  memberId: '457'  }, // นายวรายุส วรรณวิไล
+            { busNumber: 1, busSeat: 2,  memberId: '820'  }, // นายเสรี พงศ์นฤเดช
+            { busNumber: 1, busSeat: 3,  memberId: '689'  }, // นายรุ่งศักดิ์ จอสกุล
+            { busNumber: 1, busSeat: 4,  memberId: '760'  }, // นางลักษณา เยรานี
+            { busNumber: 1, busSeat: 5,  memberId: '1075' }, // นางอัญชลี ชาชะ
+            { busNumber: 1, busSeat: 6,  memberId: '826'  }, // นางจงจิตต์ จันทร์อินทร์
+            { busNumber: 1, busSeat: 7,  memberId: '986'  }, // นางสุรัชดา อุมายี
+            { busNumber: 1, busSeat: 8,  memberId: '839'  }, // น.ส.ศศิธร หวันบิหลาย
+            { busNumber: 1, busSeat: 9,  memberId: '2503' }, // นางกานต์ธนี ปัญญายาว
+            { busNumber: 1, busSeat: 10, memberId: '997'  }, // นางสุขมาลย์ พัฒนศิริ
+            { busNumber: 1, busSeat: 11, memberId: '2454' }, // นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน
+            { busNumber: 1, busSeat: 12, memberId: '2697' }, // น.ส.ณัฐสิมา ประทีปอนันต์
+            { busNumber: 1, busSeat: 13, memberId: '1486' }, // น.ส.ศิริมา ยุทธการกำธร
+            { busNumber: 1, busSeat: 37, memberId: '2618' }, // นายภาณุวัฒน์ ยี่สาคร
+            { busNumber: 1, busSeat: 38, memberId: '1236' }, // นายนิติ ศรีอินทร์เกื้อ
+            { busNumber: 1, busSeat: 39, memberId: '2339' }, // นายสุรศักดิ์ ยีมัสซา
+            { busNumber: 1, busSeat: 40, memberId: '3373' }, // นายดำรงค์ เหล่ทองคำ
+            { busNumber: 1, busSeat: 41, memberId: '1263' }, // นางสุมาลี อรุณสวัสดิ์
+            // รถบัสคันที่ 2 (22 ที่นั่ง: 01-16 และ 37-42)
+            { busNumber: 2, busSeat: 1,  memberId: '612'  }, // นายประพันธ์ ด้วยกาแด
+            { busNumber: 2, busSeat: 2,  memberId: '836'  }, // นางอมรรัตน์ ด้วยกาแด
+            { busNumber: 2, busSeat: 3,  memberId: '934'  }, // นางทัณฑิมา เตียววิริยะกุล
+            { busNumber: 2, busSeat: 4,  memberId: '55'   }, // นางสุนิสา จิตต์วโรดม
+            { busNumber: 2, busSeat: 5,  memberId: '61'   }, // นางวาสนา ขจรเจริญกุล
+            { busNumber: 2, busSeat: 6,  memberId: '72'   }, // น.ส.ดารณี ดุลยาภรณ์
+            { busNumber: 2, busSeat: 7,  memberId: '191'  }, // นางกันยาพร ไชยศักดิ์
+            { busNumber: 2, busSeat: 8,  memberId: '192'  }, // นางจินตนา เรืองหิรัญ
+            { busNumber: 2, busSeat: 9,  memberId: '22'   }, // นางเสาวภา กาญจนวงศ์
+            { busNumber: 2, busSeat: 10, memberId: '1445' }, // นางเกศินี ดาหลาย
+            { busNumber: 2, busSeat: 11, memberId: '597'  }, // นางฮาวา สวาหลัง
+            { busNumber: 2, busSeat: 12, memberId: '2373' }, // น.ส.ภัทรวดี กาสา
+            { busNumber: 2, busSeat: 13, memberId: '588'  }, // นางนันทนา ศรีคำแท้
+            { busNumber: 2, busSeat: 14, memberId: '917'  }, // น.ส.นิศารัตน์ สำเร
+            { busNumber: 2, busSeat: 15, memberId: '109'  }, // น.ส.ปิ่นทอง มามวลทรัพย์
+            { busNumber: 2, busSeat: 16, memberId: '125'  }, // นางศิริวรรณ ปิ่นละมัย
+            { busNumber: 2, busSeat: 37, memberId: '2333' }, // นางสาวอัญชนิษา ไชยแก้ว (ล่าง)
+            { busNumber: 2, busSeat: 38, memberId: '913'  }, // นางจิณัฐตา คงชะรัตน์ (ล่าง)
+            { busNumber: 2, busSeat: 39, memberId: '1362' }, // นางลภัชรฎา บัวผุด (ล่าง)
+            { busNumber: 2, busSeat: 40, memberId: '1036' }, // นางเกษร ถนอมศรีมงคล (ล่าง)
+            { busNumber: 2, busSeat: 41, memberId: '2795' }, // นางสาววิชุดา ชูระบำ (ล่าง)
+            { busNumber: 2, busSeat: 42, memberId: '2002' }  // นางสุจันทร์ดี วั่นซ้วน (ล่าง)
+        ];
+
+        window.applySheetBusSeatsPreset = function() {
+            if (!isAdminAuthenticated) return;
+            openConfirmModal(
+                'อัปเดตที่นั่งตามชีต บัส 1 & บัส 2',
+                'ระบบจะกำหนดที่นั่งเฉพาะผู้ที่มีเลขที่นั่งในชีต (บัส 1: ที่นั่ง 01–13 และ 37–41 จำนวน 18 คน, บัส 2: ที่นั่ง 01–16 และ 37–42 จำนวน 22 คน รวม 40 คน) และล้างที่นั่งของผู้ที่ยังไม่มีเลขที่นั่งในชีตให้เป็นว่าง ยืนยันดำเนินการหรือไม่?',
+                async () => {
+                    const presetByMid = new Map(
+                        SHEET_BUS_SEATS_PRESET.map(item => [normalizeMemberId(item.memberId), item])
+                    );
+                    const nowIso = new Date().toISOString();
+                    const updates = [];
+                    let assignedCount = 0;
+                    let clearedCount = 0;
+
+                    for (const m of membersData) {
+                        const hit = presetByMid.get(normalizeMemberId(m.memberId));
+                        if (hit) {
+                            if (Number(m.busNumber) !== hit.busNumber || Number(m.busSeat) !== hit.busSeat) {
+                                updates.push({
+                                    ...m,
+                                    busNumber: hit.busNumber,
+                                    busSeat: hit.busSeat,
+                                    busBookedAt: nowIso,
+                                    updatedAt: nowIso
+                                });
+                            }
+                            assignedCount++;
+                        } else if (m.busSeat || m.busNumber) {
+                            updates.push({
+                                ...m,
+                                busNumber: null,
+                                busSeat: null,
+                                busBookedAt: '',
+                                updatedAt: nowIso
+                            });
+                            clearedCount++;
+                        }
+                    }
+
+                    if (updates.length === 0) {
+                        showToast(`ที่นั่งทั้ง ${assignedCount} คน ตรงตามชีต บัส 1 & บัส 2 อยู่แล้ว`, 'info');
+                        return;
+                    }
+
+                    try {
+                        if (isCloudMode && db && currentUser) {
+                            const batch = writeBatch(db);
+                            for (const u of updates) {
+                                const { id, ...payload } = u;
+                                batch.set(doc(db, 'artifacts', appId, 'public', 'data', 'satun_participants', id), { ...payload, _clientVersion: 2 }, { merge: true });
+                            }
+                            await batch.commit();
+                        } else {
+                            for (const u of updates) {
+                                const idx = membersData.findIndex(x => x.id === u.id);
+                                if (idx >= 0) membersData[idx] = u;
+                            }
+                            saveToLocalStorage();
+                        }
+                        await addAuditLog('เจ้าหน้าที่', 'อัปเดตที่นั่งตามชีต บัส 1 & บัส 2', `กำหนดที่นั่ง ${assignedCount} คน (อัปเดต ${updates.length} รายการ, ล้างที่นั่งเดิม ${clearedCount} รายการ)`);
+                        renderBusSeatSystem();
+                        renderMemberTable();
+                        showToast(`อัปเดตที่นั่งตามชีตสำเร็จ: บัส 1 (18 คน) + บัส 2 (22 คน) รวม ${assignedCount} ที่นั่ง`, 'success');
+                    } catch (err) {
+                        console.error('applySheetBusSeatsPreset error:', err);
+                        showToast('บันทึกที่นั่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'error');
+                    }
+                },
+                'bg-sky-700 hover:bg-sky-800'
             );
         };
 
