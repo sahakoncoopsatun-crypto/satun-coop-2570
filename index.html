@@ -222,8 +222,8 @@
             background: #f8fafc;
         }
         .bus-seat {
-            padding: 4px 2px;
-            min-height: 70px;
+            padding: 4px 3px;
+            min-height: 78px;
             border-radius: 9px;
             background: #dcfce7;
             border: 1.5px solid #86efac;
@@ -286,6 +286,20 @@
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
+            padding: 0 2px;
+        }
+        .bus-seat-name {
+            font-size: 9.5px;
+            line-height: 1.15;
+            font-weight: 500;
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            white-space: normal;
+            word-break: break-word;
+            text-align: center;
             padding: 0 2px;
         }
         .bus-facility {
@@ -11593,7 +11607,70 @@
             return first.length > 9 ? first.slice(0, 8) + '…' : first;
         }
 
+        // Preset seat assignments from official Bus 1 & Bus 2 sheets (only members with explicit seat numbers)
+        const SHEET_BUS_SEATS_PRESET = [
+            // รถบัสคันที่ 1 (18 ที่นั่ง: 01-13 และ 37-41)
+            { busNumber: 1, busSeat: 1,  memberId: '457'  }, // นายวรายุส วรรณวิไล
+            { busNumber: 1, busSeat: 2,  memberId: '820'  }, // นายเสรี พงศ์นฤเดช
+            { busNumber: 1, busSeat: 3,  memberId: '689'  }, // นายรุ่งศักดิ์ จอสกุล
+            { busNumber: 1, busSeat: 4,  memberId: '760'  }, // นางลักษณา เยรานี
+            { busNumber: 1, busSeat: 5,  memberId: '1075' }, // นางอัญชลี ชาชะ
+            { busNumber: 1, busSeat: 6,  memberId: '826'  }, // นางจงจิตต์ จันทร์อินทร์
+            { busNumber: 1, busSeat: 7,  memberId: '986'  }, // นางสุรัชดา อุมายี
+            { busNumber: 1, busSeat: 8,  memberId: '839'  }, // น.ส.ศศิธร หวันบิหลาย
+            { busNumber: 1, busSeat: 9,  memberId: '2503' }, // นางกานต์ธนี ปัญญายาว
+            { busNumber: 1, busSeat: 10, memberId: '997'  }, // นางสุขมาลย์ พัฒนศิริ
+            { busNumber: 1, busSeat: 11, memberId: '2454' }, // นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน
+            { busNumber: 1, busSeat: 12, memberId: '2697' }, // น.ส.ณัฐสิมา ประทีปอนันต์
+            { busNumber: 1, busSeat: 13, memberId: '1486' }, // น.ส.ศิริมา ยุทธการกำธร
+            { busNumber: 1, busSeat: 37, memberId: '2618' }, // นายภาณุวัฒน์ ยี่สาคร (ล่าง)
+            { busNumber: 1, busSeat: 38, memberId: '1236' }, // นายนิติ ศรีอินทร์เกื้อ (ล่าง)
+            { busNumber: 1, busSeat: 39, memberId: '2339' }, // นายสุรศักดิ์ ยีมัสซา (ล่าง)
+            { busNumber: 1, busSeat: 40, memberId: '3373' }, // นายดำรงค์ เหล่ทองคำ (ล่าง)
+            { busNumber: 1, busSeat: 41, memberId: '1263' }, // นางสุมาลี อรุณสวัสดิ์ (ล่าง)
+            // รถบัสคันที่ 2 (22 ที่นั่ง: 01-16 และ 37-42)
+            { busNumber: 2, busSeat: 1,  memberId: '612'  }, // นายประพันธ์ ด้วยกาแด
+            { busNumber: 2, busSeat: 2,  memberId: '836'  }, // นางอมรรัตน์ ด้วยกาแด
+            { busNumber: 2, busSeat: 3,  memberId: '934'  }, // นางทัณฑิมา เตียววิริยะกุล
+            { busNumber: 2, busSeat: 4,  memberId: '55'   }, // นางสุนิสา จิตต์วโรดม
+            { busNumber: 2, busSeat: 5,  memberId: '61'   }, // นางวาสนา ขจรเจริญกุล
+            { busNumber: 2, busSeat: 6,  memberId: '72'   }, // น.ส.ดารณี ดุลยาภรณ์
+            { busNumber: 2, busSeat: 7,  memberId: '191'  }, // นางกันยาพร ไชยศักดิ์
+            { busNumber: 2, busSeat: 8,  memberId: '192'  }, // นางจินตนา เรืองหิรัญ
+            { busNumber: 2, busSeat: 9,  memberId: '22'   }, // นางเสาวภา กาญจนวงศ์
+            { busNumber: 2, busSeat: 10, memberId: '1445' }, // นางเกศินี ดาหลาย
+            { busNumber: 2, busSeat: 11, memberId: '597'  }, // นางฮาวา สวาหลัง
+            { busNumber: 2, busSeat: 12, memberId: '2373' }, // น.ส.ภัทรวดี กาสา
+            { busNumber: 2, busSeat: 13, memberId: '588'  }, // นางนันทนา ศรีคำแท้
+            { busNumber: 2, busSeat: 14, memberId: '917'  }, // น.ส.นิศารัตน์ สำเร
+            { busNumber: 2, busSeat: 15, memberId: '109'  }, // น.ส.ปิ่นทอง มามวลทรัพย์
+            { busNumber: 2, busSeat: 16, memberId: '125'  }, // นางศิริวรรณ ปิ่นละมัย
+            { busNumber: 2, busSeat: 37, memberId: '2333' }, // นางสาวอัญชนิษา ไชยแก้ว (ล่าง)
+            { busNumber: 2, busSeat: 38, memberId: '913'  }, // นางจิณัฐตา คงชะรัตน์ (ล่าง)
+            { busNumber: 2, busSeat: 39, memberId: '1362' }, // นางลภัชรฎา บัวผุด (ล่าง)
+            { busNumber: 2, busSeat: 40, memberId: '1036' }, // นางเกษร ถนอมศรีมงคล (ล่าง)
+            { busNumber: 2, busSeat: 41, memberId: '2795' }, // นางสาววิชุดา ชูระบำ (ล่าง)
+            { busNumber: 2, busSeat: 42, memberId: '2002' }  // นางสุจันทร์ดี วั่นซ้วน (ล่าง)
+        ];
+
+        function ensureSheetBusSeatsLoadedIfEmpty() {
+            if (!Array.isArray(membersData) || membersData.length === 0) return;
+            const anySeated = membersData.some(m => Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS);
+            if (anySeated) return;
+            const presetByMid = new Map(
+                SHEET_BUS_SEATS_PRESET.map(item => [normalizeMemberId(item.memberId), item])
+            );
+            for (const m of membersData) {
+                const hit = presetByMid.get(normalizeMemberId(m.memberId));
+                if (hit) {
+                    m.busNumber = hit.busNumber;
+                    m.busSeat = hit.busSeat;
+                }
+            }
+        }
+
         function getBusSeatBookingsMap(busNum) {
+            ensureSheetBusSeatsLoadedIfEmpty();
             const map = new Map();
             for (const m of membersData) {
                 if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS) {
@@ -12071,52 +12148,6 @@
             );
         };
 
-        // Preset seat assignments from official Bus 1 & Bus 2 sheets (only members with explicit seat numbers)
-        const SHEET_BUS_SEATS_PRESET = [
-            // รถบัสคันที่ 1 (18 ที่นั่ง: 01-13 และ 37-41)
-            { busNumber: 1, busSeat: 1,  memberId: '457'  }, // นายวรายุส วรรณวิไล
-            { busNumber: 1, busSeat: 2,  memberId: '820'  }, // นายเสรี พงศ์นฤเดช
-            { busNumber: 1, busSeat: 3,  memberId: '689'  }, // นายรุ่งศักดิ์ จอสกุล
-            { busNumber: 1, busSeat: 4,  memberId: '760'  }, // นางลักษณา เยรานี
-            { busNumber: 1, busSeat: 5,  memberId: '1075' }, // นางอัญชลี ชาชะ
-            { busNumber: 1, busSeat: 6,  memberId: '826'  }, // นางจงจิตต์ จันทร์อินทร์
-            { busNumber: 1, busSeat: 7,  memberId: '986'  }, // นางสุรัชดา อุมายี
-            { busNumber: 1, busSeat: 8,  memberId: '839'  }, // น.ส.ศศิธร หวันบิหลาย
-            { busNumber: 1, busSeat: 9,  memberId: '2503' }, // นางกานต์ธนี ปัญญายาว
-            { busNumber: 1, busSeat: 10, memberId: '997'  }, // นางสุขมาลย์ พัฒนศิริ
-            { busNumber: 1, busSeat: 11, memberId: '2454' }, // นางเจ๊ะใหมซาเราะห์ ง๊ะสมัน
-            { busNumber: 1, busSeat: 12, memberId: '2697' }, // น.ส.ณัฐสิมา ประทีปอนันต์
-            { busNumber: 1, busSeat: 13, memberId: '1486' }, // น.ส.ศิริมา ยุทธการกำธร
-            { busNumber: 1, busSeat: 37, memberId: '2618' }, // นายภาณุวัฒน์ ยี่สาคร
-            { busNumber: 1, busSeat: 38, memberId: '1236' }, // นายนิติ ศรีอินทร์เกื้อ
-            { busNumber: 1, busSeat: 39, memberId: '2339' }, // นายสุรศักดิ์ ยีมัสซา
-            { busNumber: 1, busSeat: 40, memberId: '3373' }, // นายดำรงค์ เหล่ทองคำ
-            { busNumber: 1, busSeat: 41, memberId: '1263' }, // นางสุมาลี อรุณสวัสดิ์
-            // รถบัสคันที่ 2 (22 ที่นั่ง: 01-16 และ 37-42)
-            { busNumber: 2, busSeat: 1,  memberId: '612'  }, // นายประพันธ์ ด้วยกาแด
-            { busNumber: 2, busSeat: 2,  memberId: '836'  }, // นางอมรรัตน์ ด้วยกาแด
-            { busNumber: 2, busSeat: 3,  memberId: '934'  }, // นางทัณฑิมา เตียววิริยะกุล
-            { busNumber: 2, busSeat: 4,  memberId: '55'   }, // นางสุนิสา จิตต์วโรดม
-            { busNumber: 2, busSeat: 5,  memberId: '61'   }, // นางวาสนา ขจรเจริญกุล
-            { busNumber: 2, busSeat: 6,  memberId: '72'   }, // น.ส.ดารณี ดุลยาภรณ์
-            { busNumber: 2, busSeat: 7,  memberId: '191'  }, // นางกันยาพร ไชยศักดิ์
-            { busNumber: 2, busSeat: 8,  memberId: '192'  }, // นางจินตนา เรืองหิรัญ
-            { busNumber: 2, busSeat: 9,  memberId: '22'   }, // นางเสาวภา กาญจนวงศ์
-            { busNumber: 2, busSeat: 10, memberId: '1445' }, // นางเกศินี ดาหลาย
-            { busNumber: 2, busSeat: 11, memberId: '597'  }, // นางฮาวา สวาหลัง
-            { busNumber: 2, busSeat: 12, memberId: '2373' }, // น.ส.ภัทรวดี กาสา
-            { busNumber: 2, busSeat: 13, memberId: '588'  }, // นางนันทนา ศรีคำแท้
-            { busNumber: 2, busSeat: 14, memberId: '917'  }, // น.ส.นิศารัตน์ สำเร
-            { busNumber: 2, busSeat: 15, memberId: '109'  }, // น.ส.ปิ่นทอง มามวลทรัพย์
-            { busNumber: 2, busSeat: 16, memberId: '125'  }, // นางศิริวรรณ ปิ่นละมัย
-            { busNumber: 2, busSeat: 37, memberId: '2333' }, // นางสาวอัญชนิษา ไชยแก้ว (ล่าง)
-            { busNumber: 2, busSeat: 38, memberId: '913'  }, // นางจิณัฐตา คงชะรัตน์ (ล่าง)
-            { busNumber: 2, busSeat: 39, memberId: '1362' }, // นางลภัชรฎา บัวผุด (ล่าง)
-            { busNumber: 2, busSeat: 40, memberId: '1036' }, // นางเกษร ถนอมศรีมงคล (ล่าง)
-            { busNumber: 2, busSeat: 41, memberId: '2795' }, // นางสาววิชุดา ชูระบำ (ล่าง)
-            { busNumber: 2, busSeat: 42, memberId: '2002' }  // นางสุจันทร์ดี วั่นซ้วน (ล่าง)
-        ];
-
         window.applySheetBusSeatsPreset = function() {
             if (!isAdminAuthenticated) return;
             openConfirmModal(
@@ -12134,7 +12165,7 @@
                     for (const m of membersData) {
                         const hit = presetByMid.get(normalizeMemberId(m.memberId));
                         if (hit) {
-                            if (Number(m.busNumber) !== hit.busNumber || Number(m.busSeat) !== hit.busSeat) {
+                            if (Number(m.busNumber) !== hit.busNumber || Number(m.busSeat) !== hit.busSeat || !m.busBookedAt) {
                                 updates.push({
                                     ...m,
                                     busNumber: hit.busNumber,
@@ -13092,27 +13123,17 @@
 
             const seatNumStr = String(seatNum).padStart(2, '0');
             if (occupant) {
-                if (canSeeDetails) {
-                    const gender = getMemberGender(occupant);
-                    const shortName = getShortDisplayName(occupant.fullName);
-                    const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | ${occupant.memberId} | ${occupant.fullName} (${gender})`;
-                    return `
-                        <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="${escapeHtml(tip)}"${makeStyleAttr()}>
-                            <div class="flex items-center gap-1">
-                                <span class="bus-seat-num">${seatNumStr}</span>
-                                ${getGenderBadgeHtml(gender, true)}
-                            </div>
-                            <div class="bus-seat-meta font-mono font-bold">${escapeHtml(occupant.memberId)}</div>
-                            <div class="bus-seat-meta">${escapeHtml(shortName)}</div>
-                        </button>
-                    `;
-                }
-                // Member view of another person's booked seat: privacy-protected ("ไม่ว่าง" only)
+                const gender = getMemberGender(occupant);
+                const displayName = String(occupant.fullName || '').replace(/^(นางสาว|นาย|นาง|น\.ส\.)\s*/i, '').trim() || occupant.fullName || '-';
+                const tip = `คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} | เลขสมาชิก ${occupant.memberId} | ${occupant.fullName} (${gender})`;
                 return `
-                    <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="คันที่ ${activeBusNumber} ที่นั่ง ${seatNumStr} - ไม่ว่าง"${makeStyleAttr('cursor:default')}>
-                        <span class="bus-seat-num">${seatNumStr}</span>
-                        <i class="fa-solid fa-lock text-[11px] opacity-75 my-0.5"></i>
-                        <span class="bus-seat-meta font-semibold">ไม่ว่าง</span>
+                    <button type="button" class="${cls}" onclick="handleBusSeatClick(${seatNum})" title="${escapeHtml(tip)}"${makeStyleAttr(!isAdminAuthenticated ? 'cursor:default' : '')}>
+                        <div class="flex items-center justify-center gap-1 w-full">
+                            <span class="bus-seat-num">${seatNumStr}</span>
+                            ${getGenderBadgeHtml(gender, true)}
+                        </div>
+                        <div class="bus-seat-meta font-mono font-bold">เลขที่ ${escapeHtml(occupant.memberId)}</div>
+                        <div class="bus-seat-name">${escapeHtml(displayName)}</div>
                     </button>
                 `;
             }
@@ -13669,9 +13690,46 @@
             }
         }
 
+        async function loadFallbackFromLocalSnapshot(badgeText = "ข้อมูลสำรองในเครื่อง (Cloud ไม่ตอบสนอง)") {
+            if (Array.isArray(membersData) && membersData.length > 0) return true;
+            try {
+                const localSnaps = await listLocalAutoBackupRecords();
+                const latest = localSnaps.find(s => s?.payload?.members?.length > 0);
+                if (latest) {
+                    membersData = latest.payload.members.map(m => ({ ...m }));
+                    if (latest.payload.settings) {
+                        projectSettings = { ...projectSettings, ...latest.payload.settings };
+                        ensureRoundSchedules();
+                    }
+                    if (Array.isArray(latest.payload.auditLogs)) {
+                        auditLogs = latest.payload.auditLogs;
+                    }
+                    updateStorageBadge(badgeText, false);
+                    refreshAllUI();
+                    return true;
+                }
+            } catch (fbErr) {
+                console.warn('IndexedDB fallback load failed:', fbErr);
+            }
+            loadFromLocalStorage();
+            if (Array.isArray(membersData) && membersData.length > 0) {
+                updateStorageBadge("LocalStorage (ออฟไลน์ชั่วคราว)", false);
+                refreshAllUI();
+                return true;
+            }
+            return false;
+        }
+
         function subscribeToFirestore() {
             if (!db || !currentUser) return;
             clearFirestoreListeners();
+
+            // Safety fallback: if Firestore is quota-exhausted or stalls > 3.5s with empty UI, display latest local backup immediately
+            setTimeout(() => {
+                if (!Array.isArray(membersData) || membersData.length === 0) {
+                    loadFallbackFromLocalSnapshot("ข้อมูลสำรองในเครื่อง (รอเชื่อม Cloud)");
+                }
+            }, 3500);
 
             const participantsRef = collection(db, 'artifacts', appId, 'public', 'data', 'satun_participants');
             const unsubParticipants = onSnapshot(participantsRef, async (snapshot) => {
@@ -13707,12 +13765,19 @@
                         scheduleAutoBackupOnDataChange('สำรองอัตโนมัติเมื่อข้อมูลสมาชิกเปลี่ยนแปลง');
                     }
                 }
-            }, (err) => {
+            }, async (err) => {
                 console.error("Participants snapshot error:", err);
+                const isQuota = err?.code === 'resource-exhausted';
                 const msg = err?.code === 'permission-denied'
                     ? "ถูกปฏิเสธสิทธิ์ Firestore (permission-denied) กรุณาวางกฎจากไฟล์ firestore.rules แล้วกด Publish"
-                    : "ไม่สามารถโหลดข้อมูลจากฐานข้อมูล Cloud ได้";
-                showToast(msg, "error");
+                    : (isQuota
+                        ? "โควต้าอ่านรายวันของ Firebase Cloud เต็มชั่วคราว — กำลังโหลดข้อมูลจากจุดสำรองล่าสุดในเครื่องแทน"
+                        : "ไม่สามารถโหลดข้อมูลจากฐานข้อมูล Cloud ได้ — กำลังโหลดข้อมูลสำรองในเครื่องแทน");
+                showToast(msg, isQuota ? "warning" : "error");
+
+                if (!Array.isArray(membersData) || membersData.length === 0) {
+                    await loadFallbackFromLocalSnapshot("ข้อมูลสำรองในเครื่อง (Cloud โควต้าเต็มชั่วคราว)");
+                }
             });
 
             const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'satun_settings', 'agreementConfig');
