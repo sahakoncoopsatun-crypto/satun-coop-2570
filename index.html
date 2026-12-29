@@ -1555,6 +1555,9 @@
                                             <i class="fa-solid fa-file-excel"></i> ส่งออก Excel
                                         </button>
                                     </div>
+                                    <button type="button" onclick="printBusSeatLabels()" class="w-full px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-prompt font-semibold text-xs transition flex items-center justify-center gap-1.5 shadow-sm">
+                                        <i class="fa-solid fa-tags"></i> พิมพ์ป้ายติดเลขที่นั่งคู่บนรถบัส (ตามผัง)
+                                    </button>
                                 </div>
                             </div>
 
@@ -14073,11 +14076,11 @@ ${buildBusTable(2, hasBus1)}
 body { font-family: 'Sarabun', sans-serif; color: #0f172a; margin: 0; padding: 14px; }
 h1 { font-size: 18px; text-align: center; color: #1e3a8a; margin: 0 0 10px; }
 h2 { font-size: 15px; color: #1e3a8a; margin: 12px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #cbd5e1; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.coupon { border: 2px dashed #475569; border-radius: 10px; padding: 14px 10px; text-align: center; background: #fff; break-inside: avoid; }
-.bus-tag { font-size: 12px; font-weight: 700; color: #334155; }
-.seat-big { font-size: 32px; font-weight: 700; color: #1e3a8a; margin: 8px 0 4px; letter-spacing: 1px; font-family: 'Sarabun', monospace; }
-.note { font-size: 11px; color: #64748b; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.coupon { border: 2.5px dashed #475569; border-radius: 14px; padding: 22px 14px; text-align: center; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+.bus-tag { font-size: 16px; font-weight: 700; color: #334155; }
+.seat-big { font-size: 48px; font-weight: 700; color: #1e3a8a; margin: 10px 0 6px; letter-spacing: 2px; font-family: 'Sarabun', monospace; line-height: 1.1; }
+.note { font-size: 13px; color: #64748b; }
 .page-break { page-break-before: always; break-before: page; }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 10px 12px; background: #f1f5f9; border-radius: 10px; }
 .toolbar button { padding: 7px 14px; background: #1e3a8a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; }
@@ -14105,6 +14108,146 @@ function filterBus(mode, btn) {
     el.style.display = (mode === 'all' || mode === b) ? '' : 'none';
     el.classList.toggle('page-break', mode === 'all' && b === '2');
   });
+}
+<\/script>
+</body></html>`);
+            win.document.close();
+        };
+
+        window.printBusSeatLabels = function() {
+            if (!isAdminAuthenticated) return;
+            // All 21 seat pairs following the exact physical left-to-right orientation of the bus layout
+            const BUS_LABEL_PAIRS = [
+                // ชั้นบน (18 คู่ = 36 ที่นั่ง) — แสดงซ้ายไปขวาตามตำแหน่งจริงบนรถ
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [2, 1] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [4, 3] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [6, 5] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [8, 7] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [10, 9] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [12, 11] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [14, 13] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [16, 15] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [18, 17] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [20, 19] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [22, 21] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [24, 23] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [26, 25] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [28, 27] },
+                { floor: 'ชั้นบน', side: 'ฝั่งขวา (หน้าต่างขวา)',   seats: [30, 29] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [32, 31] },
+                { floor: 'ชั้นบน', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)',   seats: [34, 33] },
+                { floor: 'ชั้นบน', side: 'แถวหลังสุด',               seats: [36, 35] },
+                // ชั้นล่าง (3 คู่ = 6 ที่นั่ง)
+                { floor: 'ชั้นล่าง', side: 'ฝั่งขวา (หน้าต่างขวา)', seats: [38, 37] },
+                { floor: 'ชั้นล่าง', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)', seats: [40, 39] },
+                { floor: 'ชั้นล่าง', side: 'ฝั่งซ้าย (หน้าต่างซ้าย)', seats: [42, 41] }
+            ];
+
+            const buildBusLabelsHtml = (busNum, isSecond) => {
+                const seatMap = getBusSeatBookingsMap(busNum);
+                const cardsHtml = BUS_LABEL_PAIRS.map(p => {
+                    const [leftSeat, rightSeat] = p.seats;
+                    const renderHalf = (sNum) => {
+                        const occ = seatMap.get(sNum);
+                        const posLabel = BUS_WINDOW_SEATS.has(sNum) ? 'ริมหน้าต่าง' : 'ริมทางเดิน';
+                        const nameStr = occ ? escapeHtml(occ.fullName || '') : 'ที่นั่งว่าง';
+                        const midStr = occ ? `เลขที่ ${escapeHtml(occ.memberId || '')}` : '—';
+                        return `
+                            <div class="half">
+                                <div class="pos-tag">${posLabel}</div>
+                                <div class="seat-num">${String(sNum).padStart(2, '0')}</div>
+                                <div class="passenger-info ${occ ? '' : 'empty'}">
+                                    <div class="p-name">${nameStr}</div>
+                                    <div class="p-mid">${midStr}</div>
+                                </div>
+                            </div>
+                        `;
+                    };
+                    return `
+                        <div class="label-card">
+                            <div class="card-head">
+                                <span>รถบัสคันที่ ${busNum} • ${p.floor}</span>
+                                <span class="side-lbl">${p.side}</span>
+                            </div>
+                            <div class="pair-body">
+                                ${renderHalf(leftSeat)}
+                                <div class="divider"></div>
+                                ${renderHalf(rightSeat)}
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+                return `
+                    <div class="bus-section ${isSecond ? 'page-break' : ''}" data-bus-section="${busNum}">
+                        <div class="sec-title">ป้ายติดเลขที่นั่งคู่บนรถบัส — รถบัสคันที่ ${busNum} (ครบทั้ง 21 คู่ / 42 ที่นั่ง)</div>
+                        <div class="grid">${cardsHtml}</div>
+                    </div>
+                `;
+            };
+
+            const win = window.open('', '_blank', 'width=960,height=820');
+            if (!win) {
+                showToast('เบราว์เซอร์บล็อกหน้าต่างพิมพ์ กรุณาอนุญาต Pop-up', 'warning');
+                return;
+            }
+            win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>ป้ายติดเลขที่นั่งคู่บนรถบัส (ตามผัง)</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: A4 portrait; margin: 10mm; }
+body { font-family: 'Sarabun', sans-serif; color: #0f172a; margin: 0; padding: 12px; background: #fff; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 10px 12px; background: #f1f5f9; border-radius: 10px; }
+.toolbar .grp { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.toolbar button { padding: 7px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; }
+.toolbar button.active { background: #0284c7; color: #fff; border-color: #0284c7; }
+.toolbar button.btn-print { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+.sec-title { font-size: 15px; font-weight: 700; color: #1e3a8a; margin: 0 0 8px; padding-bottom: 4px; border-bottom: 2px solid #cbd5e1; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.label-card { border: 2px dashed #475569; border-radius: 12px; overflow: hidden; background: #fff; break-inside: avoid; page-break-inside: avoid; }
+.card-head { background: #1e3a8a; color: #fff; padding: 5px 10px; font-size: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+.side-lbl { font-size: 10.5px; font-weight: 600; color: #bfdbfe; }
+.pair-body { display: flex; align-items: stretch; }
+.half { flex: 1; padding: 10px 6px 12px; text-align: center; min-width: 0; }
+.divider { width: 1.5px; background: repeating-linear-gradient(to bottom, #94a3b8 0, #94a3b8 4px, transparent 4px, transparent 8px); }
+.pos-tag { font-size: 10.5px; color: #64748b; font-weight: 600; }
+.seat-num { font-size: 46px; font-weight: 800; color: #1e3a8a; line-height: 1.05; margin: 4px 0; letter-spacing: 1px; }
+.passenger-info { margin-top: 4px; padding-top: 4px; border-top: 1px solid #e2e8f0; }
+.passenger-info.empty .p-name { color: #94a3b8; font-weight: 400; }
+.p-name { font-size: 12.5px; font-weight: 700; color: #0f172a; line-height: 1.25; }
+.p-mid { font-size: 11px; color: #475569; font-family: monospace; margin-top: 1px; }
+body.numbers-only .passenger-info { display: none; }
+body.numbers-only .seat-num { font-size: 56px; margin: 10px 0; }
+.page-break { page-break-before: always; break-before: page; }
+@media print { .toolbar { display: none; } body { padding: 0; } }
+</style></head><body>
+<div class="toolbar">
+  <div class="grp">
+    <button type="button" class="btn-bus active" onclick="setBusMode('all', this)">ทั้ง 2 คัน</button>
+    <button type="button" class="btn-bus" onclick="setBusMode('1', this)">เฉพาะบัส 1</button>
+    <button type="button" class="btn-bus" onclick="setBusMode('2', this)">เฉพาะบัส 2</button>
+  </div>
+  <div class="grp">
+    <button type="button" class="btn-style active" onclick="setLabelStyle('with-names', this)">เลขที่นั่ง + ชื่อผู้นั่ง</button>
+    <button type="button" class="btn-style" onclick="setLabelStyle('numbers-only', this)">เฉพาะเลขที่นั่ง (ตัวใหญ่)</button>
+  </div>
+  <button type="button" class="btn-print" onclick="window.print()">พิมพ์ / บันทึก PDF</button>
+</div>
+${buildBusLabelsHtml(1, false)}
+${buildBusLabelsHtml(2, true)}
+<script>
+function setBusMode(mode, btn) {
+  document.querySelectorAll('.btn-bus').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('[data-bus-section]').forEach(el => {
+    const b = el.getAttribute('data-bus-section');
+    el.style.display = (mode === 'all' || mode === b) ? '' : 'none';
+    el.classList.toggle('page-break', mode === 'all' && b === '2');
+  });
+}
+function setLabelStyle(style, btn) {
+  document.querySelectorAll('.btn-style').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.body.classList.toggle('numbers-only', style === 'numbers-only');
 }
 <\/script>
 </body></html>`);
