@@ -1655,7 +1655,7 @@
                             <i class="fa-solid fa-print"></i> พิมพ์รายงานเฉพาะคนไม่มีที่นั่ง
                         </button>
                         <button type="button" onclick="printBusSeatDrawSlips()" class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-prompt font-semibold text-xs transition flex items-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-ticket"></i> พิมพ์สลากเลขที่นั่งคู่ว่าง
+                            <i class="fa-solid fa-ticket"></i> พิมพ์คูปองเลขที่นั่งคู่ (เช่น 13,14)
                         </button>
                     </div>
                 </div>
@@ -12965,16 +12965,12 @@
                 const isWin = BUS_WINDOW_SEATS.has(seatNum);
                 const numStr = String(seatNum).padStart(2, '0');
                 if (occ) {
-                    const g = getMemberGender(occ);
-                    const gBadge = g === 'ชาย'
-                        ? '<span class="p-g p-gm">♂</span>'
-                        : (g === 'หญิง' ? '<span class="p-g p-gf">♀</span>' : '');
-                    const shortName = getShortDisplayName(occ.fullName);
+                    const displayName = String(occ.fullName || '').replace(/^(นางสาว|นาย|นาง|น\.ส\.)\s*/i, '').trim() || occ.fullName || '-';
                     return `
                         <div class="p-seat booked"${spanAttr}>
-                            <div class="p-seat-top"><span class="p-num">${numStr}</span>${gBadge}</div>
-                            <div class="p-mid">${escapeHtml(occ.memberId || '')}</div>
-                            <div class="p-name">${escapeHtml(shortName)}</div>
+                            <div class="p-num">${numStr}</div>
+                            <div class="p-mid">เลขที่ ${escapeHtml(occ.memberId || '')}</div>
+                            <div class="p-name">${escapeHtml(displayName)}</div>
                         </div>
                     `;
                 }
@@ -13631,12 +13627,20 @@
         // ==================== UNSEATED PAIRED MEMBERS & QUICK SEAT ENTRY ====================
         function getAvailablePairedSeatNumbers(busNum) {
             const seatMap = getBusSeatBookingsMap(busNum);
+            const allPairs = [...BUS_ADJACENT_PAIRS, [35, 36]];
+            const seen = new Set();
             const freePairs = [];
-            for (const [a, b] of BUS_ADJACENT_PAIRS) {
+            for (const [rawA, rawB] of allPairs) {
+                const a = Math.min(rawA, rawB);
+                const b = Math.max(rawA, rawB);
+                const key = `${a},${b}`;
+                if (seen.has(key)) continue;
+                seen.add(key);
                 if (!seatMap.has(a) && !seatMap.has(b)) {
                     freePairs.push([a, b]);
                 }
             }
+            freePairs.sort((x, y) => x[0] - y[0]);
             return freePairs;
         }
 
@@ -14025,21 +14029,23 @@ ${buildBusTable(2)}
             const free1 = getAvailablePairedSeatNumbers(1);
             const free2 = getAvailablePairedSeatNumbers(2);
             if (free1.length === 0 && free2.length === 0) {
-                showToast('ไม่มีคู่ที่นั่งว่างเหลือสำหรับพิมพ์สลากแล้ว', 'info');
+                showToast('ไม่มีคู่ที่นั่งว่างเหลือสำหรับพิมพ์คูปองแล้ว', 'info');
                 return;
             }
-            const buildSlips = (busNum, pairs) => {
+            const buildCoupons = (busNum, pairs, isSecond) => {
                 if (!pairs.length) return '';
                 return `
-                    <h2>สลากเลขที่นั่งคู่ว่าง — รถบัสคันที่ ${busNum} (${pairs.length} คู่)</h2>
-                    <div class="grid">
-                        ${pairs.map(([a, b]) => `
-                            <div class="slip">
-                                <div class="bus-tag">รถบัสคันที่ ${busNum} ${a >= 37 ? '(ชั้นล่าง)' : '(ชั้นบน)'}</div>
-                                <div class="seat-big">${String(a).padStart(2, '0')} - ${String(b).padStart(2, '0')}</div>
-                                <div class="note">ที่นั่งคู่ติดกัน</div>
-                            </div>
-                        `).join('')}
+                    <div class="bus-block ${isSecond ? 'page-break' : ''}" data-bus-block="${busNum}">
+                        <h2>คูปองเลขที่นั่งคู่ (สำหรับจับฉลาก) — รถบัสคันที่ ${busNum} (จำนวน ${pairs.length} คู่)</h2>
+                        <div class="grid">
+                            ${pairs.map(([a, b]) => `
+                                <div class="coupon">
+                                    <div class="bus-tag">รถบัสคันที่ ${busNum} • ${a >= 37 ? 'ชั้นล่าง' : 'ชั้นบน'}</div>
+                                    <div class="seat-big">${a},${b}</div>
+                                    <div class="note">ที่นั่งคู่ติดกัน (ศึกษาดูงาน 2570)</div>
+                                </div>
+                            `).join('')}
+                        </div>
                     </div>
                 `;
             };
@@ -14048,26 +14054,47 @@ ${buildBusTable(2)}
                 showToast('เบราว์เซอร์บล็อกหน้าต่างพิมพ์ กรุณาอนุญาต Pop-up', 'warning');
                 return;
             }
-            win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>สลากเลขที่นั่งคู่ว่าง บัส 1 & บัส 2</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+            win.document.write(`<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><title>คูปองเลขที่นั่งคู่ บัส 1 & บัส 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 @page { size: A4 portrait; margin: 12mm; }
 body { font-family: 'Sarabun', sans-serif; color: #0f172a; margin: 0; padding: 14px; }
-h1 { font-size: 18px; text-align: center; color: #1e3a8a; margin: 0 0 12px; }
-h2 { font-size: 15px; color: #1e3a8a; margin: 14px 0 8px; }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.slip { border: 2px dashed #64748b; border-radius: 10px; padding: 12px 8px; text-align: center; background: #fff; }
+h1 { font-size: 18px; text-align: center; color: #1e3a8a; margin: 0 0 10px; }
+h2 { font-size: 15px; color: #1e3a8a; margin: 12px 0 8px; padding-bottom: 4px; border-bottom: 1.5px solid #cbd5e1; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.coupon { border: 2px dashed #475569; border-radius: 10px; padding: 14px 10px; text-align: center; background: #fff; break-inside: avoid; }
 .bus-tag { font-size: 12px; font-weight: 700; color: #334155; }
-.seat-big { font-size: 26px; font-weight: 700; color: #1e3a8a; margin: 6px 0 2px; letter-spacing: 1px; }
+.seat-big { font-size: 32px; font-weight: 700; color: #1e3a8a; margin: 8px 0 4px; letter-spacing: 1px; font-family: 'Sarabun', monospace; }
 .note { font-size: 11px; color: #64748b; }
-.toolbar { text-align: right; margin-bottom: 10px; }
-.toolbar button { padding: 7px 14px; background: #1e3a8a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; }
+.page-break { page-break-before: always; break-before: page; }
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding: 10px 12px; background: #f1f5f9; border-radius: 10px; }
+.toolbar button { padding: 7px 14px; background: #1e3a8a; color: #fff; border: 0; border-radius: 8px; cursor: pointer; font-family: inherit; font-weight: 600; font-size: 13px; }
+.toolbar .btn-sub { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+.toolbar .btn-sub.active { background: #0284c7; color: #fff; border-color: #0284c7; }
 @media print { .toolbar { display: none; } body { padding: 0; } }
 </style></head><body>
-<div class="toolbar"><button onclick="window.print()">พิมพ์สลากเลขที่นั่ง</button></div>
-<h1>สลากเลขที่นั่งคู่ว่างสำหรับจับฉลาก (โครงการศึกษาดูงาน 2570)</h1>
-${buildSlips(1, free1)}
-${buildSlips(2, free2)}
+<div class="toolbar">
+  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+    <button type="button" class="btn-sub active" onclick="filterBus('all', this)">ทั้ง 2 คัน</button>
+    <button type="button" class="btn-sub" onclick="filterBus('1', this)">เฉพาะบัส 1 (${free1.length} คู่)</button>
+    <button type="button" class="btn-sub" onclick="filterBus('2', this)">เฉพาะบัส 2 (${free2.length} คู่)</button>
+  </div>
+  <button type="button" onclick="window.print()">พิมพ์คูปองเลขที่นั่งคู่</button>
+</div>
+<h1>คูปองเลขที่นั่งคู่สำหรับจับฉลาก — โครงการศึกษาดูงาน 2570</h1>
+${buildCoupons(1, free1, false)}
+${buildCoupons(2, free2, free1.length > 0)}
+<script>
+function filterBus(mode, btn) {
+  document.querySelectorAll('.btn-sub').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.querySelectorAll('[data-bus-block]').forEach(el => {
+    const b = el.getAttribute('data-bus-block');
+    el.style.display = (mode === 'all' || mode === b) ? '' : 'none';
+    el.classList.toggle('page-break', mode === 'all' && b === '2');
+  });
+}
+<\/script>
 </body></html>`);
             win.document.close();
         };
