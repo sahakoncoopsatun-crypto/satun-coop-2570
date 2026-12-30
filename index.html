@@ -1277,6 +1277,7 @@
                             <option value="pending">รอดำเนินการ (ตัวจริง)</option>
                             <option value="waitlist">รายชื่อสำรอง</option>
                             <option value="declined">สละสิทธิ</option>
+                            <option value="late_cancelled">งดสิทธิ (ยกเลิกหลังกำหนด)</option>
                             <option value="expired">พ้นกำหนดเวลา</option>
                         </select>
                         <button type="button" id="btn-print-roster-public" onclick="openRosterPrintModal()" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-prompt font-semibold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-1.5 whitespace-nowrap">
@@ -1824,9 +1825,9 @@
                         <div id="stat-waitlist" class="text-2xl font-bold font-prompt text-sky-700 mt-1">0</div>
                     </div>
                     <div class="bg-white rounded-2xl p-4 sm:p-5 border border-rose-200 shadow-sm col-span-2 lg:col-span-1">
-                        <div class="text-xs font-prompt text-rose-700">สละสิทธิ / พ้นกำหนด</div>
+                        <div class="text-xs font-prompt text-rose-700">สละสิทธิ / งดสิทธิ / พ้นกำหนด</div>
                         <div class="text-2xl font-bold font-prompt text-rose-600 mt-1">
-                            <span id="stat-declined">0</span> <span class="text-sm font-normal text-slate-400">/ <span id="stat-expired" class="text-slate-600 font-semibold">0</span></span>
+                            <span id="stat-declined" title="สละสิทธิ">0</span> <span class="text-sm font-normal text-slate-400">/ <span id="stat-late-cancelled" class="text-purple-700 font-bold" title="งดสิทธิ (ยกเลิกหลังกำหนด)">0</span> / <span id="stat-expired" class="text-slate-600 font-semibold" title="พ้นกำหนดเวลา">0</span></span>
                         </div>
                     </div>
                 </div>
@@ -2253,9 +2254,10 @@
                                 <select id="csv-export-filter" class="px-2.5 py-2 text-xs font-prompt text-emerald-900 bg-emerald-50/70 focus:bg-white outline-none border-r border-emerald-200 cursor-pointer" title="เลือกกลุ่มรายชื่อที่ต้องการส่งออกเป็นไฟล์ CSV">
                                     <option value="confirmed" selected>ยืนยันสิทธิแล้ว</option>
                                     <option value="declined">สละสิทธิ</option>
+                                    <option value="late_cancelled">งดสิทธิ (ยกเลิกหลังกำหนด)</option>
                                     <option value="pending">รอดำเนินการ</option>
                                     <option value="expired">พ้นกำหนดเวลา</option>
-                                    <option value="active">ทั้งหมด (ไม่รวมสละสิทธิ)</option>
+                                    <option value="active">ทั้งหมด (ไม่รวมสละสิทธิ/งดสิทธิ)</option>
                                     <option value="all">ทั้งหมดทุกรายการ</option>
                                     <option value="primary">เฉพาะตัวจริง</option>
                                     <option value="waitlist">เฉพาะสำรอง</option>
@@ -2346,6 +2348,7 @@
                                 <option value="waitlist">เฉพาะสำรอง</option>
                                 <option value="pending">รอดำเนินการ</option>
                                 <option value="declined">สละสิทธิ</option>
+                                <option value="late_cancelled">งดสิทธิ (ยกเลิกหลังกำหนด)</option>
                                 <option value="expired">พ้นกำหนดเวลา</option>
                                 <option value="hidden_public">ซ่อนจากหน้าประกาศ</option>
                             </select>
@@ -3085,6 +3088,7 @@
                             <option value="pending">รอดำเนินการ</option>
                             <option value="confirmed">ยืนยันสิทธิแล้ว</option>
                             <option value="declined">สละสิทธิ</option>
+                            <option value="late_cancelled">งดสิทธิ (ยกเลิกหลังกำหนด — ถือว่าใช้สิทธิแล้ว)</option>
                             <option value="expired">พ้นกำหนดเวลา</option>
                         </select>
                     </div>
@@ -3162,8 +3166,8 @@
                         </div>
                     </div>
                     <div class="sm:col-span-2">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผลกรณีสละสิทธิ (หากเลือกสถานะสละสิทธิ)</label>
-                        <input type="text" id="edit-member-declineReason" placeholder="ระบุเหตุผลที่สละสิทธิ (ถ้ามี)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">เหตุผลกรณีสละสิทธิ / งดสิทธิ (ยกเลิกหลังกำหนด)</label>
+                        <input type="text" id="edit-member-declineReason" placeholder="ระบุเหตุผลที่สละสิทธิ หรือยกเลิกภายหลังกำหนดเวลา (ถ้ามี)..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm">
                     </div>
                     <div class="sm:col-span-2">
                         <div class="flex items-center justify-between mb-1">
@@ -3476,6 +3480,68 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL 4.5: LATE CANCELLATION (งดสิทธิ — ยกเลิกหลังกำหนด) ==================== -->
+    <div id="late-cancel-modal" class="fixed inset-0 z-[85] hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 no-print">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full overflow-hidden border border-purple-200">
+            <div class="bg-gradient-to-r from-purple-900 via-purple-800 to-fuchsia-800 text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                        <i class="fa-solid fa-user-slash text-base text-purple-100"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-prompt font-bold text-sm sm:text-base">บันทึกงดสิทธิ (ยกเลิกหลังกำหนดเวลา)</h3>
+                        <p class="text-[11px] text-purple-200">สำหรับสมาชิกที่ยกเลิกการดูงานภายหลังเวลาที่สหกรณ์กำหนด (ข้อ ๓)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeLateCancelModal()" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="submitLateCancelModal(event)" class="p-5 space-y-4 text-xs sm:text-sm">
+                <input type="hidden" id="late-cancel-docId">
+
+                <!-- Member Info Summary -->
+                <div id="late-cancel-member-summary" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1"></div>
+
+                <!-- Clause 3 Rule Notice -->
+                <div class="p-3 rounded-xl bg-purple-50 border border-purple-200 text-purple-950 text-xs leading-relaxed flex items-start gap-2.5">
+                    <i class="fa-solid fa-scale-balanced text-purple-700 mt-0.5 flex-shrink-0"></i>
+                    <div>
+                        <div class="font-prompt font-bold text-purple-900">เงื่อนไขตามบันทึกข้อตกลง ข้อ ๓</div>
+                        <p id="late-cancel-clause3-note" class="mt-0.5 text-purple-900/90">
+                            สมาชิกที่ยืนยันสิทธิแล้วและแจ้งยกเลิกภายหลังกำหนดเวลาของสหกรณ์ฯ ถือเสมือนว่าสมาชิกได้ใช้สิทธิในครั้งนี้แล้ว
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Auto-release summary (bus seat & pairings) -->
+                <div id="late-cancel-release-preview" class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs space-y-1"></div>
+
+                <!-- Reason Input -->
+                <div class="space-y-1.5">
+                    <label for="late-cancel-reason" class="block font-prompt font-semibold text-slate-700 text-xs">
+                        เหตุผลการแจ้งยกเลิกหลังกำหนด (ไม่บังคับ — บันทึกเก็บเป็นหลักฐาน)
+                    </label>
+                    <input type="text" id="late-cancel-reason" placeholder="เช่น ป่วยกะทันหัน, ติดภารกิจราชการด่วน, ไม่สะดวกเดินทาง..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-purple-600 outline-none text-xs sm:text-sm">
+                    <div class="flex flex-wrap gap-1.5 pt-0.5">
+                        <button type="button" onclick="setLateCancelReasonPreset('ติดภารกิจราชการด่วนหลังพ้นกำหนดแจ้งยกเลิก')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 text-[11px] font-prompt transition">ติดภารกิจด่วน</button>
+                        <button type="button" onclick="setLateCancelReasonPreset('ปัญหาสุขภาพ / เจ็บป่วยกะทันหัน')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 text-[11px] font-prompt transition">เจ็บป่วยกะทันหัน</button>
+                        <button type="button" onclick="setLateCancelReasonPreset('เหตุจำเป็นทางครอบครัว')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 text-[11px] font-prompt transition">เหตุจำเป็นครอบครัว</button>
+                        <button type="button" onclick="setLateCancelReasonPreset('แจ้งยกเลิกการดูงานภายหลังกำหนดเวลาที่สหกรณ์กำหนด')" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-purple-100 text-slate-700 hover:text-purple-800 text-[11px] font-prompt transition">ยกเลิกหลังกำหนด</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+                    <button type="button" onclick="closeLateCancelModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 text-xs font-prompt font-medium hover:bg-slate-50 transition">ยกเลิก</button>
+                    <button type="submit" id="btn-submit-late-cancel" class="px-5 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-prompt font-semibold shadow-sm transition inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-ban"></i> ยืนยันงดสิทธิ (ยกเลิกหลังกำหนด)
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- ==================== MODAL 5: OFFICIAL PARTICIPANT ROSTER ANNOUNCEMENT PRINT (A4) ==================== -->
     <div id="roster-print-modal" class="fixed inset-0 z-[60] hidden bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
         <div class="min-h-screen px-2 sm:px-6 py-6 flex flex-col items-center">
@@ -3516,6 +3582,7 @@
                             <option value="bus_2">แยกตามรถบัส: รถบัสคันที่ 2</option>
                             <option value="pending">แยกตามสถานะ: รอดำเนินการ</option>
                             <option value="declined">แยกตามสถานะ: สละสิทธิ</option>
+                            <option value="late_cancelled">แยกตามสถานะ: งดสิทธิ (ยกเลิกหลังกำหนด / ถือว่าใช้สิทธิแล้ว)</option>
                             <option value="expired">แยกตามสถานะ: พ้นกำหนดเวลา</option>
                             <option value="primary_active">ผู้มีสิทธิตัวจริงทั้งหมด (ยืนยันแล้ว + รอดำเนินการ)</option>
                             <option value="primary_and_waitlist">ผู้มีสิทธิตัวจริง + รายชื่อสำรองทั้งหมด</option>
@@ -4051,6 +4118,17 @@
             if (!s) return '';
             if (/^\d+$/.test(s)) return s.replace(/^0+/, '') || '0';
             return s;
+        }
+        function isMemberInactiveStatus(member) {
+            if (!member) return true;
+            return member.status === 'declined' || member.status === 'expired' || member.status === 'late_cancelled';
+        }
+        function getMemberStatusLabel(status) {
+            if (status === 'confirmed') return 'ยืนยันสิทธิแล้ว';
+            if (status === 'declined') return 'สละสิทธิ';
+            if (status === 'late_cancelled') return 'งดสิทธิ (ยกเลิกหลังกำหนด)';
+            if (status === 'expired') return 'พ้นกำหนดเวลา';
+            return 'รอดำเนินการ';
         }
         function escapeHtml(str) {
             return String(str ?? '')
@@ -5688,6 +5766,9 @@
             if (member.status === 'expired') {
                 return { allowed: false, reason: 'พ้นกำหนดระยะเวลาการยืนยันสิทธิแล้ว กรุณาติดต่อเจ้าหน้าที่สหกรณ์ฯ' };
             }
+            if (member.status === 'late_cancelled') {
+                return { allowed: false, reason: 'ท่านได้แจ้งยกเลิกการดูงานภายหลังกำหนดเวลาของสหกรณ์ฯ ระบบบันทึกสถานะ "งดสิทธิ (ยกเลิกหลังกำหนด)" และถือเสมือนว่าได้ใช้สิทธิในครั้งนี้แล้วตามข้อ ๓ ของบันทึกข้อตกลง' };
+            }
             if (member.submittedLocked) {
                 return { allowed: false, reason: 'ท่านได้ส่งข้อมูลแล้วและระบบล็อกข้อมูลเพื่อความปลอดภัย หากต้องแก้ไขกรุณาติดต่อเจ้าหน้าที่' };
             }
@@ -5990,11 +6071,11 @@
                 return { status: 'not_found', partner: null, message: `ไม่พบเลขสมาชิก "${code}" ในฐานข้อมูลผู้มีสิทธิศึกษาดูงาน` };
             }
 
-            if (partner.status === 'declined' || partner.status === 'expired') {
+            if (isMemberInactiveStatus(partner)) {
                 return {
                     status: 'ineligible_status',
                     partner,
-                    message: `${partner.fullName} (${partner.affiliation || 'ไม่ระบุสังกัด'}) มีสถานะ "${partner.status === 'declined' ? 'สละสิทธิ' : 'พ้นกำหนดเวลา'}" จึงไม่สามารถจับคู่ได้`
+                    message: `${partner.fullName} (${partner.affiliation || 'ไม่ระบุสังกัด'}) มีสถานะ "${getMemberStatusLabel(partner.status)}" จึงไม่สามารถจับคู่ได้`
                 };
             }
 
@@ -6063,20 +6144,20 @@
             const code = normalizeMemberId(member?.[field]);
             if (!code) return 'none';
             const partner = findMemberByMemberId(code);
-            if (!partner || partner.status === 'declined' || partner.status === 'expired') return 'invalid';
+            if (!partner || isMemberInactiveStatus(partner)) return 'invalid';
             const backCode = normalizeMemberId(partner[field]);
             if (backCode && backCode === normalizeMemberId(member.memberId)) return 'mutual';
             return 'one_way';
         }
 
         function getIncomingPartnerRequests(member) {
-            if (!member || member.tier === 'waitlist' || member.status === 'declined' || member.status === 'expired') return [];
+            if (!member || member.tier === 'waitlist' || isMemberInactiveStatus(member)) return [];
             const myCode = normalizeMemberId(member.memberId);
             const mySeat = normalizeMemberId(member.seatPartnerMemberId);
             const myRoom = normalizeMemberId(member.roomPartnerMemberId);
 
             return membersData
-                .filter(other => other.id !== member.id && other.status !== 'declined' && other.status !== 'expired')
+                .filter(other => other.id !== member.id && !isMemberInactiveStatus(other))
                 .map(other => {
                     const otherCode = normalizeMemberId(other.memberId);
                     const wantsSeat = normalizeMemberId(other.seatPartnerMemberId) === myCode && mySeat !== otherCode;
@@ -6305,7 +6386,7 @@
             const roomListEl = document.getElementById('admin-room-pairing-list');
             if (!seatListEl || !roomListEl) return;
 
-            const activeEligible = membersData.filter(m => m.tier !== 'waitlist' && m.status !== 'declined' && m.status !== 'expired');
+            const activeEligible = membersData.filter(m => m.tier !== 'waitlist' && !isMemberInactiveStatus(m));
 
             const buildSummaryHtml = (kind) => {
                 const idField = kind === 'seat' ? 'seatPartnerMemberId' : 'roomPartnerMemberId';
@@ -6399,6 +6480,7 @@
             let statusPill = '';
             if (member.status === 'confirmed') statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-prompt font-semibold bg-emerald-100 text-emerald-800">ยืนยันสิทธิแล้ว</span>';
             else if (member.status === 'declined') statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-prompt font-semibold bg-rose-100 text-rose-800">แจ้งสละสิทธิแล้ว</span>';
+            else if (member.status === 'late_cancelled') statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-prompt font-semibold bg-purple-100 text-purple-800"><i class="fa-solid fa-ban mr-1"></i>งดสิทธิ (ยกเลิกหลังกำหนด)</span>';
             else if (member.status === 'expired') statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-prompt font-semibold bg-slate-200 text-slate-700">พ้นกำหนดเวลา</span>';
             else statusPill = '<span class="px-2.5 py-1 rounded-full text-xs font-prompt font-semibold bg-amber-100 text-amber-800">รอดำเนินการ</span>';
 
@@ -7414,6 +7496,13 @@
                 statusIcon = 'fa-solid fa-circle-xmark text-rose-600';
                 statusTitle = 'แจ้งสละสิทธิการเข้าร่วมโครงการแล้ว';
                 statusSub = m.declineReason ? `เหตุผล: ${m.declineReason}` : 'ท่านได้บันทึกแจ้งสละสิทธิเรียบร้อยแล้ว';
+            } else if (m.status === 'late_cancelled') {
+                statusBg = 'bg-purple-50 border-purple-300 text-purple-950';
+                statusIcon = 'fa-solid fa-ban text-purple-700';
+                statusTitle = 'งดสิทธิการเข้าร่วมโครงการ (ยกเลิกหลังกำหนดเวลา)';
+                const lateReason = m.lateCancelReason || m.declineReason || '';
+                const lateAtText = m.lateCancelledAt ? ` (บันทึกเมื่อ ${formatThaiDateTime(m.lateCancelledAt)})` : '';
+                statusSub = `ตามข้อ ๓ ของบันทึกข้อตกลง การยกเลิกภายหลังกำหนดเวลาของสหกรณ์ฯ ถือเสมือนว่าสมาชิกได้ใช้สิทธิในครั้งนี้แล้ว${lateAtText}${lateReason ? ` • เหตุผล: ${lateReason}` : ''}`;
             } else if (m.status === 'expired' || isMemberOverdue(m)) {
                 statusBg = 'bg-slate-100 border-slate-300 text-slate-800';
                 statusIcon = 'fa-solid fa-hourglass-end text-slate-600';
@@ -7638,6 +7727,7 @@
                 if (statusFilter === 'waitlist') return m.tier === 'waitlist';
                 if (statusFilter === 'confirmed') return m.status === 'confirmed';
                 if (statusFilter === 'declined') return m.status === 'declined';
+                if (statusFilter === 'late_cancelled') return m.status === 'late_cancelled';
                 if (statusFilter === 'expired') return m.status === 'expired';
                 if (statusFilter === 'pending') return m.tier !== 'waitlist' && m.status === 'pending';
                 return true;
@@ -7661,6 +7751,8 @@
                     statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-prompt bg-emerald-100 text-emerald-800"><i class="fa-solid fa-circle-check"></i> ยืนยันสิทธิแล้ว</span>`;
                 } else if (m.status === 'declined') {
                     statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-prompt bg-rose-100 text-rose-800"><i class="fa-solid fa-circle-xmark"></i> สละสิทธิ</span>`;
+                } else if (m.status === 'late_cancelled') {
+                    statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-prompt bg-purple-100 text-purple-800"><i class="fa-solid fa-ban"></i> งดสิทธิ (ยกเลิกหลังกำหนด)</span>`;
                 } else if (m.status === 'expired') {
                     statusBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-prompt bg-slate-200 text-slate-700"><i class="fa-solid fa-hourglass-end"></i> พ้นกำหนดเวลา</span>`;
                 }
@@ -8301,22 +8393,30 @@
                 let statusHtml = `<span class="text-amber-600 text-xs font-semibold">รอดำเนินการ</span>`;
                 if (m.status === 'confirmed') statusHtml = `<span class="text-emerald-600 text-xs font-bold">ยืนยันสิทธิแล้ว</span>`;
                 else if (m.status === 'declined') statusHtml = `<span class="text-rose-600 text-xs font-bold">สละสิทธิ</span>`;
+                else if (m.status === 'late_cancelled') statusHtml = `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[11px] font-prompt font-bold"><i class="fa-solid fa-ban"></i> งดสิทธิ (ยกเลิกหลังกำหนด)</span>`;
                 else if (m.status === 'expired') statusHtml = `<span class="text-slate-600 text-xs font-bold">พ้นกำหนดเวลา</span>`;
 
                 const lockTag = m.submittedLocked
                     ? `<span class="ml-1 text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500" title="ล็อกการแก้ไขแล้ว"><i class="fa-solid fa-lock"></i></span>`
                     : '';
 
-                const overdueTag = isMemberOverdue(m)
-                    ? `<div class="text-[10px] text-rose-600 font-semibold mt-0.5"><i class="fa-solid fa-clock"></i> เลยกำหนดเวลา</div>`
-                    : (m.individualDeadlineAt ? `<div class="text-[10px] text-sky-700 mt-0.5">ถึง ${escapeHtml(formatThaiDateTime(m.individualDeadlineAt))}</div>` : '');
+                const lateCancelNoteTag = m.status === 'late_cancelled'
+                    ? `<div class="text-[10px] text-purple-700 font-medium mt-0.5">ถือว่าใช้สิทธิแล้ว (ข้อ ๓)${m.lateCancelledAt ? ' • ' + escapeHtml(formatThaiDateTime(m.lateCancelledAt)) : ''}</div>`
+                        + ((m.lateCancelReason || m.declineReason) ? `<div class="text-[10px] text-slate-500 mt-0.5 max-w-[200px] truncate" title="${escapeHtml(m.lateCancelReason || m.declineReason)}">เหตุผล: ${escapeHtml(m.lateCancelReason || m.declineReason)}</div>` : '')
+                    : '';
+
+                const overdueTag = m.status === 'late_cancelled'
+                    ? lateCancelNoteTag
+                    : (isMemberOverdue(m)
+                        ? `<div class="text-[10px] text-rose-600 font-semibold mt-0.5"><i class="fa-solid fa-clock"></i> เลยกำหนดเวลา</div>`
+                        : (m.individualDeadlineAt ? `<div class="text-[10px] text-sky-700 mt-0.5">ถึง ${escapeHtml(formatThaiDateTime(m.individualDeadlineAt))}</div>` : ''));
 
                 const hiddenPublicTag = m.hiddenFromPublicRoster
                     ? `<span class="ml-1 inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-prompt font-semibold"><i class="fa-solid fa-eye-slash"></i> ซ่อนจากหน้าประกาศ</span>`
                     : '';
 
                 return `
-                    <tr class="hover:bg-slate-50 transition ${isWaitlist ? 'bg-amber-50/20' : ''} ${m.hiddenFromPublicRoster ? 'bg-amber-50/30' : ''}">
+                    <tr class="hover:bg-slate-50 transition ${isWaitlist ? 'bg-amber-50/20' : ''} ${m.status === 'late_cancelled' ? 'bg-purple-50/30' : ''} ${m.hiddenFromPublicRoster ? 'bg-amber-50/30' : ''}">
                         <td class="py-2.5 px-3 whitespace-nowrap">
                             ${groupBadge}
                             ${m.replacedFromName ? `<div class="text-[10px] text-amber-700 mt-0.5">แทน: ${escapeHtml(m.replacedFromName)}</div>` : ''}
@@ -8352,6 +8452,11 @@
                             ${m.status === 'confirmed' ? `
                                 <button type="button" onclick="openAgreementModalById('${escapeHtml(m.id)}')" title="ดู/ลงนามรับรอง A4" class="p-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs">
                                     <i class="fa-solid fa-file-signature"></i>
+                                </button>
+                            ` : ''}
+                            ${(!isWaitlist && m.status !== 'late_cancelled') ? `
+                                <button type="button" onclick="openLateCancelModal('${escapeHtml(m.id)}')" title="งดสิทธิ (ยกเลิกหลังกำหนด — ถือว่าใช้สิทธิแล้วตามข้อ ๓)" class="p-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs transition">
+                                    <i class="fa-solid fa-user-slash"></i>
                                 </button>
                             ` : ''}
                             <button type="button" onclick="toggleMemberHiddenFromPublic('${escapeHtml(m.id)}')" title="${m.hiddenFromPublicRoster ? 'แสดงรายชื่อนี้ในหน้าประกาศรายชื่อ' : 'ซ่อนรายชื่อนี้จากหน้าประกาศรายชื่อ (ยังคงสิทธิเข้าร่วมปกติ)'}" class="p-1.5 rounded-lg ${m.hiddenFromPublicRoster ? 'bg-amber-100 hover:bg-amber-200 text-amber-800' : 'bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-700'} text-xs transition">
@@ -8406,6 +8511,207 @@
             } catch (err) {
                 console.error('Toggle hiddenFromPublicRoster error:', err);
                 showToast('เกิดข้อผิดพลาดในการเปลี่ยนสถานะการแสดงรายชื่อ', 'error');
+            }
+        };
+
+        // ==================== LATE CANCELLATION (งดสิทธิ — ยกเลิกหลังกำหนด) ====================
+        function buildPartnerCleanupUpdatesForMember(targetMember, nowIso) {
+            const targetCode = normalizeMemberId(targetMember?.memberId);
+            if (!targetCode) return { partnerUpdates: [], clearedPartnerNames: [] };
+            const partnerUpdates = [];
+            const clearedPartnerNames = [];
+
+            for (const other of membersData) {
+                if (!other || other.id === targetMember.id) continue;
+                const matchSeat = normalizeMemberId(other.seatPartnerMemberId) === targetCode;
+                const matchRoom = normalizeMemberId(other.roomPartnerMemberId) === targetCode;
+                if (!matchSeat && !matchRoom) continue;
+
+                const patched = {
+                    ...other,
+                    updatedAt: nowIso
+                };
+                if (matchSeat) {
+                    patched.seatPartnerMemberId = '';
+                    patched.seatPartnerName = '';
+                }
+                if (matchRoom) {
+                    patched.roomPartnerMemberId = '';
+                    patched.roomPartnerName = '';
+                }
+                partnerUpdates.push(patched);
+                const kinds = [matchSeat ? 'คู่ที่นั่ง' : '', matchRoom ? 'คู่ห้องพัก' : ''].filter(Boolean).join('/');
+                clearedPartnerNames.push(`${other.fullName} (${kinds})`);
+            }
+            return { partnerUpdates, clearedPartnerNames };
+        }
+
+        async function commitMemberWithPartnerCleanup(updatedMember, partnerUpdates = []) {
+            await persistMemberRecord(updatedMember.id, updatedMember);
+            for (const partnerRecord of partnerUpdates) {
+                await persistMemberRecord(partnerRecord.id, partnerRecord);
+            }
+            if (busAdminSelectedMemberId && busAdminSelectedMemberId === updatedMember.id) {
+                busAdminSelectedMemberId = '';
+            }
+            if (verifiedMemberSessionId && verifiedMemberSessionId === updatedMember.id && typeof renderBusSeatSystem === 'function') {
+                selectedBusSeatNum = null;
+                selectedBusPartnerSeatNum = null;
+            }
+        }
+
+        window.openLateCancelModal = function(docId) {
+            if (!isAdminAuthenticated) return;
+            const m = membersData.find(x => x.id === docId);
+            if (!m) return;
+
+            document.getElementById('late-cancel-docId').value = m.id;
+            const reasonEl = document.getElementById('late-cancel-reason');
+            if (reasonEl) reasonEl.value = m.lateCancelReason || '';
+
+            const roundKey = getNormalizedRoundKey(m);
+            const clause3 = getMemberClause3Deadlines(m);
+            const summaryEl = document.getElementById('late-cancel-member-summary');
+            if (summaryEl) {
+                summaryEl.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="font-prompt font-bold text-slate-900 text-sm">${escapeHtml(m.fullName)}</div>
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-prompt font-semibold bg-sky-100 text-sky-800">
+                            ${m.tier === 'waitlist' ? `สำรอง #${escapeHtml(m.queueOrder)}` : `ตัวจริง #${escapeHtml(m.queueOrder)}`} • รอบ ${escapeHtml(roundKey)}
+                        </span>
+                    </div>
+                    <div class="text-xs text-slate-600">
+                        เลขสมาชิก <span class="font-mono font-semibold">${escapeHtml(m.memberId)}</span> • ${escapeHtml(m.affiliation || '-')}
+                    </div>
+                    <div class="text-[11px] text-slate-500">
+                        สถานะปัจจุบัน: <strong class="text-slate-800">${escapeHtml(getMemberStatusLabel(m.status))}</strong>
+                    </div>
+                `;
+            }
+
+            const clauseEl = document.getElementById('late-cancel-clause3-note');
+            if (clauseEl) {
+                clauseEl.textContent = `ตามข้อ ๓ แนบท้ายบันทึกข้อตกลง (รอบที่ ${roundKey} กำหนดแจ้งยกเลิกภายใน ${clause3.cancelText}) หากยกเลิกภายหลังกำหนดเวลาดังกล่าว ถือเสมือนว่าสมาชิกได้ใช้สิทธิในครั้งนี้แล้ว (งดสิทธิ)`;
+            }
+
+            const releaseLines = [];
+            if (m.busNumber && m.busSeat) {
+                releaseLines.push(`<li>ปล่อยที่นั่งรถบัสอัตโนมัติ: <strong>รถบัสคันที่ ${escapeHtml(m.busNumber)} ที่นั่ง ${String(m.busSeat).padStart(2, '0')}</strong></li>`);
+            } else {
+                releaseLines.push(`<li>ไม่มีที่นั่งรถบัสที่จองไว้ (ตัดสิทธิ์การเลือก/จัดที่นั่งรถบัส)</li>`);
+            }
+
+            const affectedPartners = [];
+            if (m.seatPartnerMemberId) affectedPartners.push(`คู่ที่นั่ง: ${m.seatPartnerName || m.seatPartnerMemberId}`);
+            if (m.roomPartnerMemberId) affectedPartners.push(`คู่ห้องพัก: ${m.roomPartnerName || m.roomPartnerMemberId}`);
+            const targetCode = normalizeMemberId(m.memberId);
+            const reversePartners = membersData.filter(other =>
+                other.id !== m.id &&
+                (normalizeMemberId(other.seatPartnerMemberId) === targetCode || normalizeMemberId(other.roomPartnerMemberId) === targetCode)
+            );
+            reversePartners.forEach(other => {
+                const label = `${other.fullName} (${other.memberId})`;
+                if (!affectedPartners.some(t => t.includes(other.fullName))) {
+                    affectedPartners.push(`คู่ที่ผูกไว้กับ: ${label}`);
+                }
+            });
+            if (affectedPartners.length > 0) {
+                releaseLines.push(`<li>ยกเลิกการจับคู่ที่นั่ง/ห้องพักทั้งสองฝ่าย: <strong>${escapeHtml(affectedPartners.join(' , '))}</strong></li>`);
+            } else {
+                releaseLines.push(`<li>ไม่มีคู่ที่นั่ง/ห้องพักที่ผูกอยู่</li>`);
+            }
+            releaseLines.push(`<li>ตัดออกจากยอดผู้ยืนยันสิทธิ รายชื่อผู้เดินทางจริง และผังรถบัส (เก็บประวัติงดสิทธิ/ถือว่าใช้สิทธิแล้วในระบบและส่งออก CSV ได้)</li>`);
+
+            const previewEl = document.getElementById('late-cancel-release-preview');
+            if (previewEl) {
+                previewEl.innerHTML = `
+                    <div class="font-prompt font-bold text-amber-900 flex items-center gap-1.5">
+                        <i class="fa-solid fa-bolt text-amber-600"></i>
+                        <span>การดำเนินการอัตโนมัติของระบบ:</span>
+                    </div>
+                    <ul class="list-disc list-inside space-y-0.5 text-amber-900/90 mt-1">
+                        ${releaseLines.join('')}
+                    </ul>
+                `;
+            }
+
+            document.getElementById('late-cancel-modal')?.classList.remove('hidden');
+            setTimeout(() => reasonEl?.focus(), 60);
+        };
+
+        window.closeLateCancelModal = function() {
+            document.getElementById('late-cancel-modal')?.classList.add('hidden');
+        };
+
+        window.setLateCancelReasonPreset = function(text) {
+            const el = document.getElementById('late-cancel-reason');
+            if (el) {
+                el.value = text;
+                el.focus();
+            }
+        };
+
+        window.submitLateCancelModal = async function(e) {
+            if (e) e.preventDefault();
+            if (!isAdminAuthenticated) return;
+
+            const docId = document.getElementById('late-cancel-docId')?.value || '';
+            const existing = membersData.find(x => x.id === docId);
+            if (!existing) return;
+
+            const reason = (document.getElementById('late-cancel-reason')?.value || '').trim();
+            const nowIso = new Date().toISOString();
+            const prevSeatDesc = (existing.busNumber && existing.busSeat)
+                ? `คันที่ ${existing.busNumber} ที่นั่ง ${String(existing.busSeat).padStart(2, '0')}`
+                : '';
+
+            const { partnerUpdates, clearedPartnerNames } = buildPartnerCleanupUpdatesForMember(existing, nowIso);
+
+            const updated = {
+                ...existing,
+                status: 'late_cancelled',
+                submittedLocked: true,
+                usedRightForfeited: true,
+                lateCancelledAt: nowIso,
+                lateCancelledBy: 'เจ้าหน้าที่',
+                lateCancelReason: reason,
+                declineReason: reason || existing.declineReason || '',
+                replacementHandled: true,
+                busNumber: null,
+                busSeat: null,
+                busBookedAt: '',
+                seatPartnerMemberId: '',
+                seatPartnerName: '',
+                roomPartnerMemberId: '',
+                roomPartnerName: '',
+                updatedAt: nowIso
+            };
+
+            const btn = document.getElementById('btn-submit-late-cancel');
+            if (btn) btn.disabled = true;
+
+            try {
+                await commitMemberWithPartnerCleanup(updated, partnerUpdates);
+                const auditParts = [
+                    `${updated.fullName} (${updated.memberId}) — งดสิทธิ (ยกเลิกหลังกำหนด/ถือว่าใช้สิทธิแล้วตามข้อ ๓)`
+                ];
+                if (reason) auditParts.push(`เหตุผล: ${reason}`);
+                if (prevSeatDesc) auditParts.push(`ปล่อยที่นั่งรถบัส: ${prevSeatDesc}`);
+                if (clearedPartnerNames.length > 0) auditParts.push(`ยกเลิกคู่: ${clearedPartnerNames.join(', ')}`);
+                await addAuditLog('เจ้าหน้าที่', 'บันทึกงดสิทธิ (ยกเลิกหลังกำหนด)', auditParts.join(' | '));
+
+                closeLateCancelModal();
+                showToast(
+                    `บันทึกงดสิทธิ ${updated.fullName} เรียบร้อยแล้ว`
+                    + (prevSeatDesc ? ` (ปล่อยที่นั่ง ${prevSeatDesc})` : '')
+                    + (clearedPartnerNames.length > 0 ? ` (ยกเลิกคู่ ${clearedPartnerNames.length} ราย)` : ''),
+                    'success'
+                );
+            } catch (err) {
+                console.error('Late cancel error:', err);
+                showToast('เกิดข้อผิดพลาดในการบันทึกงดสิทธิ กรุณาลองใหม่อีกครั้ง', 'error');
+            } finally {
+                if (btn) btn.disabled = false;
             }
         };
 
@@ -9384,7 +9690,7 @@
             document.getElementById('edit-member-district').value = m.district || '';
             document.getElementById('edit-member-province').value = m.province || 'สตูล';
             const editDeclineReasonEl = document.getElementById('edit-member-declineReason');
-            if (editDeclineReasonEl) editDeclineReasonEl.value = m.declineReason || '';
+            if (editDeclineReasonEl) editDeclineReasonEl.value = m.lateCancelReason || m.declineReason || '';
             setThaiDateTimePickerValue('edit-member-deadline', m.individualDeadlineAt || '');
             document.getElementById('edit-member-seatPartnerId').value = m.seatPartnerMemberId || '';
             document.getElementById('edit-member-roomPartnerId').value = m.roomPartnerMemberId || '';
@@ -9482,12 +9788,52 @@
                 ? editAgeInput
                 : (calcAgeFromBirthDate(newBirthDate) || existing.age || '');
 
+            const newStatus = document.getElementById('edit-member-status').value;
+            const isLateCancelled = newStatus === 'late_cancelled';
+            const editReasonText = (document.getElementById('edit-member-declineReason')?.value || '').trim();
+            const nowIso = new Date().toISOString();
+            const prevSeatDesc = (existing.busNumber && existing.busSeat)
+                ? `คันที่ ${existing.busNumber} ที่นั่ง ${String(existing.busSeat).padStart(2, '0')}`
+                : '';
+
+            const { partnerUpdates, clearedPartnerNames } = isLateCancelled
+                ? buildPartnerCleanupUpdatesForMember({ ...existing, memberId: newMemberId }, nowIso)
+                : { partnerUpdates: [], clearedPartnerNames: [] };
+
+            const lateCancelFields = isLateCancelled
+                ? {
+                    usedRightForfeited: true,
+                    lateCancelledAt: existing.lateCancelledAt || nowIso,
+                    lateCancelledBy: existing.lateCancelledBy || 'เจ้าหน้าที่',
+                    lateCancelReason: editReasonText,
+                    replacementHandled: true,
+                    busNumber: null,
+                    busSeat: null,
+                    busBookedAt: '',
+                    seatPartnerMemberId: '',
+                    seatPartnerName: '',
+                    roomPartnerMemberId: '',
+                    roomPartnerName: '',
+                    submittedLocked: true
+                }
+                : {
+                    usedRightForfeited: false,
+                    lateCancelledAt: '',
+                    lateCancelledBy: '',
+                    lateCancelReason: '',
+                    seatPartnerMemberId: editSeatObj ? editSeatObj.memberId : '',
+                    seatPartnerName: editSeatObj ? editSeatObj.fullName : '',
+                    roomPartnerMemberId: editRoomObj ? editRoomObj.memberId : '',
+                    roomPartnerName: editRoomObj ? editRoomObj.fullName : '',
+                    submittedLocked: document.getElementById('edit-member-locked').checked
+                };
+
             const updated = {
                 ...existing,
                 ...signMetaPatch,
                 round: parseInt(getNormalizedRoundKey(document.getElementById('edit-member-round')?.value || existing.round || '1'), 10) || 1,
                 tier: document.getElementById('edit-member-tier').value,
-                status: document.getElementById('edit-member-status').value,
+                status: newStatus,
                 memberId: newMemberId,
                 fullName: document.getElementById('edit-member-fullName').value.trim(),
                 nationalId: formatThaiNationalId(newNid),
@@ -9503,30 +9849,34 @@
                 subdistrict: (document.getElementById('edit-member-subdistrict')?.value || '').trim(),
                 district: (document.getElementById('edit-member-district')?.value || '').trim(),
                 province: (document.getElementById('edit-member-province')?.value || '').trim() || 'สตูล',
-                declineReason: (document.getElementById('edit-member-declineReason')?.value || '').trim(),
+                declineReason: editReasonText,
                 individualDeadlineAt: getThaiDateTimePickerValue('edit-member-deadline'),
-                seatPartnerMemberId: editSeatObj ? editSeatObj.memberId : '',
-                seatPartnerName: editSeatObj ? editSeatObj.fullName : '',
-                roomPartnerMemberId: editRoomObj ? editRoomObj.memberId : '',
-                roomPartnerName: editRoomObj ? editRoomObj.fullName : '',
                 pairingNote: document.getElementById('edit-member-pairingNote').value.trim(),
                 signatureDataUrl: finalSignatureDataUrl,
                 certifiedIdCardDataUrl: adminEditIdCardChanged ? adminEditCertifiedIdCardUrl : (existing.certifiedIdCardDataUrl || ''),
-                submittedLocked: document.getElementById('edit-member-locked').checked,
                 hiddenFromPublicRoster: !!document.getElementById('edit-member-hiddenPublic')?.checked,
-                updatedAt: new Date().toISOString()
+                ...lateCancelFields,
+                updatedAt: nowIso
             };
 
-            await persistMemberRecord(docId, updated);
+            await commitMemberWithPartnerCleanup(updated, partnerUpdates);
             const idCardAuditNote = adminEditIdCardChanged
                 ? (adminEditCertifiedIdCardUrl ? ', อัปโหลดรูปบัตร ปชช. แทนสมาชิก' : ', ลบรูปบัตร ปชช.')
                 : '';
             const sigAuditNote = adminEditSigChanged
                 ? (finalSignatureDataUrl ? ', บันทึกลายมือชื่อผ่านหน้าเจ้าหน้าที่' : ', ล้างลายมือชื่อ')
                 : '';
-            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${updated.status}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}${idCardAuditNote}${sigAuditNote}`);
+            const lateCancelAuditNote = isLateCancelled
+                ? `, งดสิทธิ (ยกเลิกหลังกำหนด/ข้อ ๓)${prevSeatDesc ? `, ปล่อยที่นั่ง ${prevSeatDesc}` : ''}${clearedPartnerNames.length ? `, ยกเลิกคู่ ${clearedPartnerNames.join(', ')}` : ''}`
+                : '';
+            await addAuditLog('เจ้าหน้าที่', 'แก้ไขข้อมูลสมาชิก', `${updated.fullName} (${updated.memberId}) สถานะ: ${getMemberStatusLabel(updated.status)}, ล็อก: ${updated.submittedLocked ? 'ล็อก' : 'ปลดล็อก'}${idCardAuditNote}${sigAuditNote}${lateCancelAuditNote}`);
             closeAdminEditModal();
-            showToast("บันทึกการแก้ไขข้อมูลสมาชิกเรียบร้อยแล้ว", "success");
+            showToast(
+                isLateCancelled
+                    ? `บันทึกงดสิทธิ (ยกเลิกหลังกำหนด) สำหรับ ${updated.fullName} เรียบร้อยแล้ว`
+                    : "บันทึกการแก้ไขข้อมูลสมาชิกเรียบร้อยแล้ว",
+                "success"
+            );
         };
 
         window.moveQueueOrder = async function(memberDocId, direction) {
@@ -9738,26 +10088,28 @@
                 "เลขประจำตัวประชาชน", "จุดขึ้นรถ", "โรคประจำตัว/ยา", "ผู้ติดต่อฉุกเฉิน",
                 "เลขสมาชิกคู่ที่นั่ง", "ชื่อคู่ที่นั่ง", "สถานะคู่ที่นั่ง",
                 "เลขสมาชิกคู่ห้องพัก", "ชื่อคู่ห้องพัก", "สถานะคู่ห้องพัก", "หมายเหตุที่นั่ง/ที่พัก",
-                "สถานะยืนยัน", "เหตุผลสละสิทธิ", "เรียกทดแทนใคร", "กำหนดเวลายืนยันรายบุคคล",
+                "สถานะยืนยัน", "เหตุผลสละสิทธิ/งดสิทธิ", "เรียกทดแทนใคร", "กำหนดเวลายืนยันรายบุคคล",
                 "วันที่และเวลาลงนาม", "IP Address ผู้ลงนาม", "เจ้าหน้าที่รับรอง"
             ];
 
             const statusLabels = {
                 confirmed: 'ยืนยันสิทธิ',
                 declined: 'สละสิทธิ',
+                late_cancelled: 'งดสิทธิ (ยกเลิกหลังกำหนด / ถือว่าใช้สิทธิแล้ว)',
                 expired: 'พ้นกำหนดเวลา',
                 pending: 'รอดำเนินการ'
             };
 
-            const matchLabel = (st) => st === 'mutual' ? 'ตรงกัน 2 ฝ่าย' : (st === 'one_way' ? 'รออีกฝ่าย' : (st === 'invalid' ? 'คู่สละสิทธิ/ไม่พร้อม' : '-'));
+            const matchLabel = (st) => st === 'mutual' ? 'ตรงกัน 2 ฝ่าย' : (st === 'one_way' ? 'รออีกฝ่าย' : (st === 'invalid' ? 'คู่สละสิทธิ/งดสิทธิ/ไม่พร้อม' : '-'));
 
             const exportScope = document.getElementById('csv-export-filter')?.value || 'confirmed';
             const scopeLabels = {
                 confirmed: { label: 'ยืนยันสิทธิแล้ว', fileTag: 'ยืนยันสิทธิแล้ว' },
                 declined: { label: 'สละสิทธิ', fileTag: 'สละสิทธิ' },
+                late_cancelled: { label: 'งดสิทธิ (ยกเลิกหลังกำหนด)', fileTag: 'งดสิทธิ_ยกเลิกหลังกำหนด' },
                 pending: { label: 'รอดำเนินการ', fileTag: 'รอดำเนินการ' },
                 expired: { label: 'พ้นกำหนดเวลา', fileTag: 'พ้นกำหนดเวลา' },
-                active: { label: 'ทั้งหมด (ไม่รวมสละสิทธิ)', fileTag: 'ไม่รวมสละสิทธิ' },
+                active: { label: 'ทั้งหมด (ไม่รวมสละสิทธิ/งดสิทธิ)', fileTag: 'ไม่รวมสละสิทธิและงดสิทธิ' },
                 all: { label: 'ทั้งหมดทุกรายการ', fileTag: 'ทั้งหมด' },
                 primary: { label: 'เฉพาะตัวจริง', fileTag: 'เฉพาะตัวจริง' },
                 waitlist: { label: 'เฉพาะสำรอง', fileTag: 'เฉพาะสำรอง' },
@@ -9781,6 +10133,7 @@
                         (m.affiliation && m.affiliation.toLowerCase().includes(q));
                     if (!matchText) return false;
                     if (tableFilter === 'all') return true;
+                    if (tableFilter === 'missing_docs') return isMemberMissingDocs(m);
                     if (tableFilter === 'primary') return m.tier !== 'waitlist';
                     if (tableFilter === 'waitlist') return m.tier === 'waitlist';
                     if (tableFilter === 'hidden_public') return !!m.hiddenFromPublicRoster;
@@ -9789,7 +10142,7 @@
             } else if (exportScope === 'all') {
                 exportList = sortedAll;
             } else if (exportScope === 'active') {
-                exportList = sortedAll.filter(m => m.status !== 'declined');
+                exportList = sortedAll.filter(m => !isMemberInactiveStatus(m));
             } else if (exportScope === 'primary') {
                 exportList = sortedAll.filter(m => m.tier !== 'waitlist');
             } else if (exportScope === 'waitlist') {
@@ -9841,7 +10194,9 @@
                 matchLabel(getPairingMatchStatus(m, 'room')),
                 m.pairingNote || '',
                 statusLabels[m.status] || 'รอดำเนินการ',
-                m.declineReason || '',
+                m.status === 'late_cancelled'
+                    ? [m.lateCancelReason || m.declineReason || 'ยกเลิกหลังกำหนด (ถือว่าใช้สิทธิแล้วตามข้อ ๓)', m.lateCancelledAt ? `บันทึกเมื่อ ${formatThaiDateTime(m.lateCancelledAt)}` : ''].filter(Boolean).join(' • ')
+                    : (m.declineReason || ''),
                 m.replacedFromName || '',
                 m.individualDeadlineAt ? formatThaiDateTime(m.individualDeadlineAt) : '',
                 m.signDay ? `${m.signDay} ${m.signMonth} ${m.signYear}${m.signTime ? ' เวลา ' + m.signTime : ''}` : '',
@@ -10748,7 +11103,7 @@
                     const adminSearch = (document.getElementById('admin-search-input')?.value || '').trim();
                     if (adminSearch) {
                         scopeEl.value = 'admin_current_filter';
-                    } else if (['confirmed', 'missing_docs', 'pending', 'declined', 'expired'].includes(adminFilter)) {
+                    } else if (['confirmed', 'missing_docs', 'pending', 'declined', 'late_cancelled', 'expired'].includes(adminFilter)) {
                         scopeEl.value = adminFilter;
                     } else {
                         scopeEl.value = 'admin_current_filter';
@@ -10818,7 +11173,7 @@
             } else if (scope === 'bus_1' || scope === 'bus_2') {
                 const targetBus = scope === 'bus_1' ? 1 : 2;
                 list = visibleMembers
-                    .filter(m => Number(m.busNumber) === targetBus && m.status !== 'declined' && m.status !== 'expired')
+                    .filter(m => Number(m.busNumber) === targetBus && !isMemberInactiveStatus(m))
                     .sort((a, b) => (Number(a.busSeat) || 999) - (Number(b.busSeat) || 999));
                 titleText = `เรื่อง รายชื่อผู้เดินทางโครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐ (เฉพาะรถบัสคันที่ ${targetBus === 1 ? '๑' : '๒'})`;
             } else if (scope === 'pending') {
@@ -10827,6 +11182,9 @@
             } else if (scope === 'declined') {
                 list = primaryList.filter(m => m.status === 'declined');
                 titleText = 'เรื่อง รายชื่อสมาชิกที่แจ้งสละสิทธิ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
+            } else if (scope === 'late_cancelled') {
+                list = primaryList.filter(m => m.status === 'late_cancelled');
+                titleText = 'เรื่อง รายชื่อสมาชิกที่งดสิทธิ (ยกเลิกหลังกำหนด — ถือว่าใช้สิทธิแล้วตามข้อ ๓) โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
             } else if (scope === 'expired') {
                 list = primaryList.filter(m => m.status === 'expired');
                 titleText = 'เรื่อง รายชื่อสมาชิกที่พ้นกำหนดเวลายืนยันสิทธิ โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
@@ -10834,7 +11192,7 @@
                 list = primaryList.filter(m => m.status === 'confirmed' || m.status === 'pending');
                 titleText = 'เรื่อง ประกาศรายชื่อผู้มีสิทธิเข้าร่วมโครงการศึกษาดูงานแลกเปลี่ยนประสบการณ์สหกรณ์ ประจำปี ๒๕๗๐';
             } else if (scope === 'primary_and_waitlist') {
-                list = [...primaryList.filter(m => m.status !== 'declined' && m.status !== 'expired'), ...waitlistList];
+                list = [...primaryList.filter(m => !isMemberInactiveStatus(m)), ...waitlistList];
                 titleText = 'เรื่อง ประกาศรายชื่อผู้มีสิทธิตัวจริงและรายชื่อสำรอง โครงการศึกษาดูงานฯ ประจำปี ๒๕๗๐';
             } else if (scope === 'admin_current_filter') {
                 const q = (document.getElementById('admin-search-input')?.value || '').toLowerCase().trim();
@@ -10865,6 +11223,7 @@
                     if (tabFilter === 'waitlist') return m.tier === 'waitlist';
                     if (tabFilter === 'confirmed') return m.status === 'confirmed';
                     if (tabFilter === 'declined') return m.status === 'declined';
+                    if (tabFilter === 'late_cancelled') return m.status === 'late_cancelled';
                     if (tabFilter === 'expired') return m.status === 'expired';
                     if (tabFilter === 'pending') return m.tier !== 'waitlist' && m.status === 'pending';
                     return true;
@@ -10885,6 +11244,7 @@
                     confirmed: 'ยืนยันสิทธิแล้ว',
                     pending: 'รอดำเนินการ',
                     declined: 'สละสิทธิ',
+                    late_cancelled: 'งดสิทธิ (ยกเลิกหลังกำหนด)',
                     expired: 'พ้นกำหนดเวลา'
                 };
                 tbody.innerHTML = list.map((m, i) => {
@@ -10900,6 +11260,10 @@
                     }
                     if ((scope === 'bus_1' || scope === 'bus_2') && m.busSeat) {
                         noteParts.push(`ที่นั่ง ${m.busSeat}`);
+                    }
+                    if (m.status === 'late_cancelled') {
+                        noteParts.push('ถือว่าใช้สิทธิแล้ว (ข้อ ๓)');
+                        if (m.lateCancelReason || m.declineReason) noteParts.push(m.lateCancelReason || m.declineReason);
                     }
                     if (m.replacedFromName) noteParts.push(`แทน ${m.replacedFromName}`);
                     if (m.tier === 'waitlist') noteParts.push('รอเรียกสิทธิ');
@@ -12376,6 +12740,7 @@
             const confirmed = primaryList.filter(m => m.status === 'confirmed').length;
             const pending = primaryList.filter(m => m.status === 'pending').length;
             const declined = primaryList.filter(m => m.status === 'declined').length;
+            const lateCancelled = primaryList.filter(m => m.status === 'late_cancelled').length;
             const expired = primaryList.filter(m => m.status === 'expired').length;
             const activePrimary = confirmed + pending;
 
@@ -12385,6 +12750,8 @@
             document.getElementById('stat-pending').textContent = pending;
             document.getElementById('stat-waitlist').textContent = waitlistList.length;
             document.getElementById('stat-declined').textContent = declined;
+            const lateCancelledEl = document.getElementById('stat-late-cancelled');
+            if (lateCancelledEl) lateCancelledEl.textContent = lateCancelled;
             document.getElementById('stat-expired').textContent = expired;
         }
 
@@ -12554,6 +12921,7 @@
                 SHEET_BUS_SEATS_PRESET.map(item => [normalizeMemberId(item.memberId), item])
             );
             for (const m of membersData) {
+                if (isMemberInactiveStatus(m)) continue;
                 const hit = presetByMid.get(normalizeMemberId(m.memberId));
                 if (hit) {
                     m.busNumber = hit.busNumber;
@@ -12568,7 +12936,7 @@
             if (Array.isArray(membersData) && membersData.length > 0) {
                 for (const m of membersData) {
                     if (Number(m.busNumber) === Number(busNum) && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS) {
-                        if (m.status !== 'declined' && m.status !== 'expired') {
+                        if (!isMemberInactiveStatus(m)) {
                             map.set(Number(m.busSeat), m);
                         }
                     }
@@ -12619,11 +12987,11 @@
         }
 
         function getPairedSeatPartnerForBooking(member) {
-            if (!member) return null;
+            if (!member || isMemberInactiveStatus(member)) return null;
             const status = getPairingMatchStatus(member, 'seat');
             if (status === 'mutual' || status === 'one_way') {
                 const partner = findMemberByMemberId(member.seatPartnerMemberId);
-                if (partner && partner.id !== member.id && partner.status !== 'declined' && partner.status !== 'expired') {
+                if (partner && partner.id !== member.id && !isMemberInactiveStatus(partner)) {
                     return { partner, matchStatus: status };
                 }
             }
@@ -12632,8 +13000,7 @@
             if (!normalizeMemberId(member.seatPartnerMemberId)) {
                 const incoming = membersData.find(other =>
                     other.id !== member.id &&
-                    other.status !== 'declined' &&
-                    other.status !== 'expired' &&
+                    !isMemberInactiveStatus(other) &&
                     normalizeMemberId(other.seatPartnerMemberId) === myCode
                 );
                 if (incoming) return { partner: incoming, matchStatus: 'one_way' };
@@ -12702,8 +13069,8 @@
                 showToast(res.error, 'error');
                 return;
             }
-            if (res.member.status === 'declined' || res.member.status === 'expired') {
-                showToast('สมาชิกท่านนี้สละสิทธิหรือพ้นกำหนดเวลาแล้ว ไม่สามารถจองที่นั่งได้', 'warning');
+            if (isMemberInactiveStatus(res.member)) {
+                showToast(`สมาชิกท่านนี้มีสถานะ "${getMemberStatusLabel(res.member.status)}" ไม่สามารถจองที่นั่งได้`, 'warning');
                 return;
             }
             verifiedMemberSessionId = res.member.id;
@@ -13075,7 +13442,7 @@
 
                     for (const m of membersData) {
                         const hit = presetByMid.get(normalizeMemberId(m.memberId));
-                        if (hit) {
+                        if (hit && !isMemberInactiveStatus(m)) {
                             if (Number(m.busNumber) !== hit.busNumber || Number(m.busSeat) !== hit.busSeat || !m.busBookedAt) {
                                 updates.push({
                                     ...m,
@@ -13138,7 +13505,7 @@
             const seenPairs = new Set();
             const pairsToSeat = [];
             const activeMembers = membersData
-                .filter(m => m.tier !== 'waitlist' && m.status !== 'declined' && m.status !== 'expired')
+                .filter(m => m.tier !== 'waitlist' && !isMemberInactiveStatus(m))
                 .sort((a, b) => {
                     if (a.status === 'confirmed' && b.status !== 'confirmed') return -1;
                     if (b.status === 'confirmed' && a.status !== 'confirmed') return 1;
@@ -13235,7 +13602,7 @@
             const q = v => '"' + String(v ?? '').replace(/^[\s]*[=+@-]/, m => "'" + m).replaceAll('"', '""') + '"';
             const rows = [['รถบัสคันที่', 'ที่นั่ง', 'ชั้น', 'ตำแหน่ง', 'เลขที่สมาชิก', 'ชื่อ-สกุล', 'เพศ', 'สังกัด', 'คู่ที่นั่ง']];
             const seated = membersData
-                .filter(m => m.busNumber && m.busSeat && m.status !== 'declined' && m.status !== 'expired')
+                .filter(m => m.busNumber && m.busSeat && !isMemberInactiveStatus(m))
                 .sort((a, b) => (Number(a.busNumber) - Number(b.busNumber)) || (Number(a.busSeat) - Number(b.busSeat)));
 
             for (const m of seated) {
@@ -13268,7 +13635,7 @@
             const byBus = {};
             for (const b of targetBuses) {
                 byBus[b] = membersData
-                    .filter(m => Number(m.busNumber) === b && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS && m.status !== 'declined' && m.status !== 'expired')
+                    .filter(m => Number(m.busNumber) === b && Number(m.busSeat) >= 1 && Number(m.busSeat) <= BUS_SEATS_PER_BUS && !isMemberInactiveStatus(m))
                     .sort((a, bItem) => Number(a.busSeat) - Number(bItem.busSeat));
             }
             return { targetBuses, byBus };
@@ -14104,7 +14471,7 @@
             const q = (document.getElementById('bus-roster-search')?.value || '').toLowerCase().trim();
 
             const seated = membersData
-                .filter(m => m.busNumber && m.busSeat && m.status !== 'declined' && m.status !== 'expired')
+                .filter(m => m.busNumber && m.busSeat && !isMemberInactiveStatus(m))
                 .filter(m => {
                     if (filterVal === 'active') return Number(m.busNumber) === activeBusNumber;
                     if (filterVal === '1') return Number(m.busNumber) === 1;
@@ -14262,7 +14629,7 @@
                 if (sel) {
                     const prevVal = busAdminSelectedMemberId || sel.value;
                     const eligible = membersData
-                        .filter(m => m.tier !== 'waitlist' && m.status !== 'declined' && m.status !== 'expired')
+                        .filter(m => m.tier !== 'waitlist' && !isMemberInactiveStatus(m))
                         .sort((a, b) => (a.queueOrder || 999) - (b.queueOrder || 999));
                     sel.innerHTML = '<option value="">-- เลือกรายชื่อสมาชิกเพื่อจัดที่นั่ง --</option>' + eligible.map(m => {
                         const g = getMemberGender(m);
@@ -14422,10 +14789,12 @@
             return SHEET_BUS_UNSEATED_PAIRS.map((p, idx) => {
                 const m1 = membersData.find(x => normalizeMemberId(x.memberId) === normalizeMemberId(p.m1)) || null;
                 const m2 = membersData.find(x => normalizeMemberId(x.memberId) === normalizeMemberId(p.m2)) || null;
-                const s1 = m1 && Number(m1.busSeat) >= 1 ? Number(m1.busSeat) : null;
-                const s2 = m2 && Number(m2.busSeat) >= 1 ? Number(m2.busSeat) : null;
-                const effectiveBus = (m1 && Number(m1.busNumber)) || (m2 && Number(m2.busNumber)) || p.busNumber;
-                const isFullySeated = Boolean(s1 && s2);
+                const m1Inactive = m1 ? isMemberInactiveStatus(m1) : false;
+                const m2Inactive = m2 ? isMemberInactiveStatus(m2) : false;
+                const s1 = m1 && !m1Inactive && Number(m1.busSeat) >= 1 ? Number(m1.busSeat) : null;
+                const s2 = m2 && !m2Inactive && Number(m2.busSeat) >= 1 ? Number(m2.busSeat) : null;
+                const effectiveBus = (!m1Inactive && m1 && Number(m1.busNumber)) || (!m2Inactive && m2 && Number(m2.busNumber)) || p.busNumber;
+                const isFullySeated = Boolean((s1 || m1Inactive) && (s2 || m2Inactive));
                 return {
                     rowKey: `pair_${idx}`,
                     pairIndex: p.pairIndex,
@@ -14435,6 +14804,8 @@
                     m2Id: p.m2,
                     m1,
                     m2,
+                    m1Inactive,
+                    m2Inactive,
                     s1,
                     s2,
                     isFullySeated
@@ -14456,7 +14827,7 @@
 
             const allPairs = resolveUnseatedPairRecords();
             const unseatedOnly = allPairs.filter(r => !r.isFullySeated);
-            const unseatedPeopleCount = unseatedOnly.reduce((sum, r) => sum + (r.s1 ? 0 : 1) + (r.s2 ? 0 : 1), 0);
+            const unseatedPeopleCount = unseatedOnly.reduce((sum, r) => sum + ((r.s1 || r.m1Inactive) ? 0 : 1) + ((r.s2 || r.m2Inactive) ? 0 : 1), 0);
             if (badge) {
                 badge.textContent = `ยังไม่มีที่นั่ง ${unseatedOnly.length} คู่ (${unseatedPeopleCount} คน)`;
             }
@@ -14497,6 +14868,8 @@
                 const name2 = r.m2 ? `${escapeHtml(r.m2.fullName)}` : escapeHtml(SHEET_BUS_UNSEATED_PAIRS.find(x => normalizeMemberId(x.m2) === normalizeMemberId(r.m2Id))?.name2 || r.m2Id);
                 const mid1 = r.m1 ? escapeHtml(r.m1.memberId) : escapeHtml(r.m1Id);
                 const mid2 = r.m2 ? escapeHtml(r.m2.memberId) : escapeHtml(r.m2Id);
+                const badge1 = r.m1Inactive ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-prompt font-semibold">${escapeHtml(getMemberStatusLabel(r.m1.status))}</span>` : '';
+                const badge2 = r.m2Inactive ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[10px] font-prompt font-semibold">${escapeHtml(getMemberStatusLabel(r.m2.status))}</span>` : '';
                 const rowBg = r.isFullySeated ? 'bg-emerald-50/40' : 'hover:bg-slate-50';
                 return `
                     <tr class="${rowBg}" data-pair-row="${r.rowKey}">
@@ -14508,21 +14881,21 @@
                             </select>
                         </td>
                         <td class="py-2.5 px-3">
-                            <div class="font-medium text-slate-800">${name1}</div>
+                            <div class="font-medium ${r.m1Inactive ? 'text-slate-400 line-through' : 'text-slate-800'}">${name1}${badge1}</div>
                             <div class="text-[11px] font-mono text-slate-500">เลขที่ ${mid1}</div>
                         </td>
                         <td class="py-2.5 px-2 text-center">
-                            <input type="number" id="pair-s1-${r.rowKey}" min="1" max="42" value="${r.s1 || ''}" placeholder="เลขที่นั่ง"
+                            <input type="number" id="pair-s1-${r.rowKey}" min="1" max="42" value="${r.s1 || ''}" placeholder="${r.m1Inactive ? '-' : 'เลขที่นั่ง'}" ${r.m1Inactive ? 'disabled' : ''}
                                 oninput="onPairSeat1Input('${r.rowKey}')"
-                                class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-mono font-bold text-sm text-[#1e3a8a] focus:border-[#1e3a8a] outline-none bg-white">
+                                class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-mono font-bold text-sm text-[#1e3a8a] focus:border-[#1e3a8a] outline-none ${r.m1Inactive ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-white'}">
                         </td>
                         <td class="py-2.5 px-3">
-                            <div class="font-medium text-slate-800">${name2}</div>
+                            <div class="font-medium ${r.m2Inactive ? 'text-slate-400 line-through' : 'text-slate-800'}">${name2}${badge2}</div>
                             <div class="text-[11px] font-mono text-slate-500">เลขที่ ${mid2}</div>
                         </td>
                         <td class="py-2.5 px-2 text-center">
-                            <input type="number" id="pair-s2-${r.rowKey}" min="1" max="42" value="${r.s2 || ''}" placeholder="เลขที่นั่ง"
-                                class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-mono font-bold text-sm text-[#1e3a8a] focus:border-[#1e3a8a] outline-none bg-white">
+                            <input type="number" id="pair-s2-${r.rowKey}" min="1" max="42" value="${r.s2 || ''}" placeholder="${r.m2Inactive ? '-' : 'เลขที่นั่ง'}" ${r.m2Inactive ? 'disabled' : ''}
+                                class="w-20 px-2 py-1.5 rounded-lg border border-slate-300 text-center font-mono font-bold text-sm text-[#1e3a8a] focus:border-[#1e3a8a] outline-none ${r.m2Inactive ? 'bg-slate-100 text-slate-400 cursor-not-allowed' : 'bg-white'}">
                         </td>
                         <td class="py-2.5 px-2 text-center">
                             <div class="flex items-center justify-center gap-1">
@@ -14585,8 +14958,8 @@
             const busNum = parseInt(document.getElementById(`pair-bus-${rowKey}`)?.value || String(r.busNumber), 10) || 1;
             const s1Raw = (document.getElementById(`pair-s1-${rowKey}`)?.value || '').trim();
             const s2Raw = (document.getElementById(`pair-s2-${rowKey}`)?.value || '').trim();
-            const s1 = s1Raw ? parseInt(s1Raw, 10) : null;
-            const s2 = s2Raw ? parseInt(s2Raw, 10) : null;
+            const s1 = (!r.m1Inactive && s1Raw) ? parseInt(s1Raw, 10) : null;
+            const s2 = (!r.m2Inactive && s2Raw) ? parseInt(s2Raw, 10) : null;
 
             if (!s1 && !s2) {
                 showToast('กรุณาพิมพ์เลขที่นั่งอย่างน้อย 1 ช่องก่อนกดบันทึก', 'warning');
@@ -14674,8 +15047,8 @@
                 if (!busEl || !s1El || !s2El || !r.m1 || !r.m2) continue;
 
                 const busNum = parseInt(busEl.value || String(r.busNumber), 10) || 1;
-                const s1 = s1El.value.trim() ? parseInt(s1El.value.trim(), 10) : null;
-                const s2 = s2El.value.trim() ? parseInt(s2El.value.trim(), 10) : null;
+                const s1 = (!r.m1Inactive && s1El.value.trim()) ? parseInt(s1El.value.trim(), 10) : null;
+                const s2 = (!r.m2Inactive && s2El.value.trim()) ? parseInt(s2El.value.trim(), 10) : null;
                 if (!s1 && !s2) continue;
                 if (s1 === r.s1 && s2 === r.s2 && busNum === r.busNumber) continue;
 
